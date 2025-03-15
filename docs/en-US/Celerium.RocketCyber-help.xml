@@ -2427,14 +2427,14 @@
         <maml:title>-------------------------- EXAMPLE 1 --------------------------</maml:title>
         <dev:code>Get-RocketCyberApiKey</dev:code>
         <dev:remarks>
-          <maml:para>Gets the RocketCyber API key and returns it as a SecureString</maml:para>
+          <maml:para>Gets the API key and returns it as a SecureString</maml:para>
         </dev:remarks>
       </command:example>
       <command:example>
         <maml:title>-------------------------- EXAMPLE 2 --------------------------</maml:title>
         <dev:code>Get-RocketCyberApiKey -AsPlainText</dev:code>
         <dev:remarks>
-          <maml:para>Gets and decrypts the API key from the global variable and returns the API key in plain text</maml:para>
+          <maml:para>Gets and decrypts the API key from the global variable and returns the API key as plain text</maml:para>
         </dev:remarks>
       </command:example>
     </command:examples>

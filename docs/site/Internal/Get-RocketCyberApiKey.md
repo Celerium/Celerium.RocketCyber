@@ -30,7 +30,7 @@ global variable and returns it as a SecureString
 Get-RocketCyberApiKey
 ```
 
-Gets the RocketCyber API key and returns it as a SecureString
+Gets the API key and returns it as a SecureString
 
 ### EXAMPLE 2
 ```powershell
@@ -38,7 +38,7 @@ Get-RocketCyberApiKey -AsPlainText
 ```
 
 Gets and decrypts the API key from the global variable and
-returns the API key in plain text
+returns the API key as plain text
 
 ## PARAMETERS
 

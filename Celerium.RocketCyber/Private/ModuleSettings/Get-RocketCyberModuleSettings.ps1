@@ -5,6 +5,7 @@ function Get-RocketCyberModuleSettings {
 
     .DESCRIPTION
         The Get-RocketCyberModuleSettings cmdlet gets the saved RocketCyber configuration settings
+        from the local system
 
         By default the configuration file is stored in the following location:
             $env:USERPROFILE\Celerium.RocketCyber
@@ -21,7 +22,7 @@ function Get-RocketCyberModuleSettings {
         By default the configuration file is named:
             config.psd1
 
-    .PARAMETER OpenConfFile
+    .PARAMETER OpenConfigFile
         Opens the RocketCyber configuration file
 
     .EXAMPLE
@@ -34,7 +35,7 @@ function Get-RocketCyberModuleSettings {
             $env:USERPROFILE\Celerium.RocketCyber\config.psd1
 
     .EXAMPLE
-        Get-RocketCyberModuleSettings -RocketCyberConfigPath C:\Celerium.RocketCyber -RocketCyberConfigFile MyConfig.psd1 -OpenConfFile
+        Get-RocketCyberModuleSettings -RocketCyberConfigPath C:\Celerium.RocketCyber -RocketCyberConfigFile MyConfig.psd1 -OpenConfigFile
 
         Opens the configuration file from the defined location in the default editor
 
@@ -42,23 +43,26 @@ function Get-RocketCyberModuleSettings {
             C:\Celerium.RocketCyber\MyConfig.psd1
 
     .NOTES
-        N\A
+        N/A
 
     .LINK
         https://celerium.github.io/Celerium.RocketCyber/site/Internal/Get-RocketCyberModuleSettings.html
 #>
 
     [CmdletBinding(DefaultParameterSetName = 'Index')]
-    [alias("Export-RCModuleSettings")]
+    [Alias('Get-RCModuleSettings')]
     Param (
-        [Parameter(Mandatory = $false, ParameterSetName = 'Index')]
-        [String]$RocketCyberConfigPath = $(Join-Path -Path $home -ChildPath $(if ($IsWindows -or $PSEdition -eq 'Desktop') {"Celerium.RocketCyber"}else{".Celerium.RocketCyber"}) ),
+        [Parameter()]
+        [Alias('RocketCyberConfPath')]
+        [string]$RocketCyberConfigPath = $(Join-Path -Path $home -ChildPath $(if ($IsWindows -or $PSEdition -eq 'Desktop') {"Celerium.RocketCyber"}else{".Celerium.RocketCyber"}) ),
 
-        [Parameter(Mandatory = $false, ParameterSetName = 'Index')]
-        [String]$RocketCyberConfigFile = 'config.psd1',
+        [Parameter()]
+        [Alias('RocketCyberConfFile')]
+        [string]$RocketCyberConfigFile = 'config.psd1',
 
-        [Parameter(Mandatory = $false, ParameterSetName = 'Show')]
-        [Switch]$OpenConfFile
+        [Parameter()]
+        [Alias('OpenConfFile')]
+        [switch]$OpenConfigFile
     )
 
     begin {
@@ -67,13 +71,13 @@ function Get-RocketCyberModuleSettings {
 
     process {
 
-        if ( Test-Path -Path $RocketCyberConfig ) {
+        if (Test-Path -Path $RocketCyberConfig) {
 
-            if($OpenConfFile) {
+            if ($OpenConfigFile) {
                 Invoke-Item -Path $RocketCyberConfig
             }
-            else{
-                Import-LocalizedData -BaseDirectory $RocketCyberConfigPath -FileName $RocketCyberConfigFile
+            else {
+                Import-PowerShellDataFile -Path $RocketCyberConfig
             }
 
         }
@@ -83,6 +87,6 @@ function Get-RocketCyberModuleSettings {
 
     }
 
-    end{}
+    end {}
 
 }

@@ -1,27 +1,29 @@
 function Get-RocketCyberAccount {
 <#
     .SYNOPSIS
-        Gets account information for a given ID
+        Gets account information from the RocketCyber API
 
     .DESCRIPTION
-        The Get-RocketCyberAccount cmdlet gets account information all
-        accounts or for a given ID from the RocketCyber API
+        The Get-RocketCyberAccount cmdlet gets account information for all
+        accounts or for a given account ID from the RocketCyber API
+
+        The Get-RocketCyberAccount cmdlet invokes the GET method of the /v3/account endpoint
 
     .PARAMETER AccountId
         The account ID to pull data for
 
         If not provided, data will be pulled for all accounts
-        accessible by the key
+        accessible by the API key
 
     .PARAMETER Details
-        Should additional Details for each sub-accounts be displayed
+        Should additional details for each sub-account be displayed
         in the return data
 
     .EXAMPLE
         Get-RocketCyberAccount
 
         Account data will be retrieved from all accounts accessible
-        by the key
+        by the API key
 
     .EXAMPLE
         Get-RocketCyberAccount -AccountId 12345
@@ -29,59 +31,52 @@ function Get-RocketCyberAccount {
         Account data will be retrieved for the account with the AccountId 12345
 
     .EXAMPLE
-        12345 | Get-RocketCyberAccount
+        12345 | Get-RocketCyberAccount -Details
 
-        Account data will be retrieved for the account with the AccountId 12345
+        Account data, including the details of each sub-account, will be retrieved
+        for the account with the AccountId 12345
 
     .NOTES
-        N\A
+        Endpoint : GET /v3/account
 
     .LINK
         https://celerium.github.io/Celerium.RocketCyber/site/Account/Get-RocketCyberAccount.html
 #>
 
     [CmdletBinding(DefaultParameterSetName = 'Index')]
-    [alias("Get-RCAccount")]
+    [Alias('Get-RCAccount')]
     Param (
         [Parameter(Mandatory = $false, ValueFromPipeline = $true)]
         [ValidateRange(1, [int64]::MaxValue)]
-        [Int64]$AccountId,
+        [int64]$AccountId,
 
         [Parameter(Mandatory = $false)]
-        [Switch]$Details
-
+        [switch]$Details
     )
 
     begin {
 
-        $FunctionName       = $MyInvocation.InvocationName
-        $ParameterName      = $functionName + '_Parameters'      -replace '-','_'
-        $QueryParameterName = $functionName + '_ParametersQuery' -replace '-','_'
+        $FunctionName   = $MyInvocation.InvocationName
+        $ParameterName  = $FunctionName + '_Parameters' -replace '-','_'
 
     }
 
     process {
 
-        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] ParameterSet"
+        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] parameterSet"
 
-        $ResourceUri = '/account'
+        $InvokeParams = @{
+            Method      = 'GET'
+            ResourceURI = '/v3/account'
+            UriFilter   = Get-RocketCyberUriParameter -BoundParameter $PSBoundParameters
+        }
 
-        $UriParameters = @{}
+        Set-Variable -Name $ParameterName -Value $InvokeParams -Scope Global -Force -Confirm:$false -WhatIf:$false
 
-        #Region     [ Parameter Translation ]
-
-        if ($AccountId) { $UriParameters['accountId']   = $AccountId }
-        if ($Details)   { $UriParameters['details']     = $Details }
-
-        #EndRegion  [ Parameter Translation ]
-
-        Set-Variable -Name $ParameterName -Value $PSBoundParameters -Scope Global -Force -Confirm:$false
-        Set-Variable -Name $QueryParameterName -Value $UriParameters -Scope Global -Force -Confirm:$false
-
-        return Invoke-RocketCyberRequest -Method GET -ResourceUri $ResourceUri -UriFilter $UriParameters
+        return Invoke-RocketCyberRequest @InvokeParams
 
     }
 
-    end{}
+    end {}
 
 }

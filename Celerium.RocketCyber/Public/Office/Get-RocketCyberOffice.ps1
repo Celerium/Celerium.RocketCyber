@@ -5,19 +5,23 @@ function Get-RocketCyberOffice {
 
     .DESCRIPTION
         The Get-RocketCyberOffice cmdlet gets office information
-        from all or a defined AccountId
+        from all or a defined account ID
+
+        The Get-RocketCyberOffice cmdlet invokes the GET method of the /v3/office endpoint
 
     .PARAMETER AccountId
         The account ID to pull data for
 
         If not provided, data will be pulled for all accounts
-        accessible by the key
+        accessible by the API key
+
+        Multiple comma separated values can be inputted
 
     .EXAMPLE
         Get-RocketCyberOffice
 
         Office data will be retrieved from all accounts accessible
-        by the key
+        by the API key
 
     .EXAMPLE
         Get-RocketCyberOffice -AccountId 12345
@@ -30,51 +34,43 @@ function Get-RocketCyberOffice {
         Office data will be retrieved from the AccountId 12345
 
     .NOTES
-        N\A
+        Endpoint : GET /v3/office
 
     .LINK
         https://celerium.github.io/Celerium.RocketCyber/site/Office/Get-RocketCyberOffice.html
-
 #>
 
     [CmdletBinding(DefaultParameterSetName = 'Index')]
-    [alias("Get-RCOffice")]
+    [Alias('Get-RCOffice')]
     Param (
         [Parameter(Mandatory = $false, ValueFromPipeline = $true)]
         [ValidateRange(1, [int64]::MaxValue)]
-        [Int64[]]$AccountId
-
+        [int64[]]$AccountId
     )
 
     begin {
 
-        $FunctionName       = $MyInvocation.InvocationName
-        $ParameterName      = $functionName + '_Parameters'      -replace '-','_'
-        $QueryParameterName = $functionName + '_ParametersQuery' -replace '-','_'
+        $FunctionName   = $MyInvocation.InvocationName
+        $ParameterName  = $FunctionName + '_Parameters' -replace '-','_'
 
     }
 
     process {
 
-        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] ParameterSet"
+        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] parameterSet"
 
-        $ResourceUri = '/office'
+        $InvokeParams = @{
+            Method      = 'GET'
+            ResourceURI = '/v3/office'
+            UriFilter   = Get-RocketCyberUriParameter -BoundParameter $PSBoundParameters
+        }
 
-        $UriParameters = @{}
+        Set-Variable -Name $ParameterName -Value $InvokeParams -Scope Global -Force -Confirm:$false -WhatIf:$false
 
-        #Region     [ Parameter Translation ]
-
-        if ($AccountId) { $UriParameters['accountId']   = $AccountId }
-
-        #EndRegion  [ Parameter Translation ]
-
-        Set-Variable -Name $ParameterName -Value $PSBoundParameters -Scope Global -Force -Confirm:$false
-        Set-Variable -Name $QueryParameterName -Value $UriParameters -Scope Global -Force -Confirm:$false
-
-        return Invoke-RocketCyberRequest -Method GET -ResourceUri $ResourceUri -UriFilter $UriParameters
+        return Invoke-RocketCyberRequest @InvokeParams
 
     }
 
-    end{}
+    end {}
 
 }

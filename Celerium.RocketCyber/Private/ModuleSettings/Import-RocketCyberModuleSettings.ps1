@@ -1,14 +1,19 @@
 function Import-RocketCyberModuleSettings {
 <#
     .SYNOPSIS
-        Imports the RocketCyber BaseUri, API, & JSON configuration information to the current session
+        Imports the RocketCyber BaseURI & API key information to the current session
 
     .DESCRIPTION
-        The Import-RocketCyberModuleSettings cmdlet imports the RocketCyber BaseUri, API, & JSON configuration
+        The Import-RocketCyberModuleSettings cmdlet imports the RocketCyber BaseURI & API key
         information stored in the RocketCyber configuration file to the users current session
 
         By default the configuration file is stored in the following location:
             $env:USERPROFILE\Celerium.RocketCyber
+
+        When no configuration file exists the default base URI (https://api-us.rocketcyber.com) is used
+
+        The ROCKETCYBER_BASE_URI & ROCKETCYBER_API_KEY environment variables are also supported
+        and take precedence over the values stored in the configuration file
 
     .PARAMETER RocketCyberConfigPath
         Define the location to store the RocketCyber configuration file
@@ -41,51 +46,80 @@ function Import-RocketCyberModuleSettings {
             C:\Celerium.RocketCyber\MyConfig.psd1
 
     .NOTES
-        N\A
+        N/A
 
     .LINK
         https://celerium.github.io/Celerium.RocketCyber/site/Internal/Import-RocketCyberModuleSettings.html
 #>
 
     [CmdletBinding(DefaultParameterSetName = 'Set')]
-    [alias("Import-RCModuleSettings")]
+    [Alias('Import-RCModuleSettings')]
     Param (
-        [Parameter(Mandatory = $false, ParameterSetName = 'Set')]
+        [Parameter()]
+        [Alias('RocketCyberConfPath')]
         [string]$RocketCyberConfigPath = $(Join-Path -Path $home -ChildPath $(if ($IsWindows -or $PSEdition -eq 'Desktop') {"Celerium.RocketCyber"}else{".Celerium.RocketCyber"}) ),
 
-        [Parameter(Mandatory = $false, ParameterSetName = 'Set')]
+        [Parameter()]
+        [Alias('RocketCyberConfFile')]
         [string]$RocketCyberConfigFile = 'config.psd1'
     )
 
     begin {
+
         $RocketCyberConfig = Join-Path -Path $RocketCyberConfigPath -ChildPath $RocketCyberConfigFile
+
+        $ModuleVersion = if ($MyInvocation.MyCommand.Version) { $MyInvocation.MyCommand.Version.ToString() } else { '2.0.0' }
+
+        switch ($PSVersionTable.PSEdition){
+            'Core'      { $UserAgent = "Celerium.RocketCyber/$ModuleVersion - PowerShell/$($PSVersionTable.PSVersion) ($($PSVersionTable.Platform) $($PSVersionTable.OS))" }
+            'Desktop'   { $UserAgent = "Celerium.RocketCyber/$ModuleVersion - WindowsPowerShell/$($PSVersionTable.PSVersion) ($($PSVersionTable.BuildVersion))" }
+            default     { $UserAgent = "Celerium.RocketCyber/$ModuleVersion - PowerShell/$($PSVersionTable.PSVersion)" }
+        }
+
     }
 
     process {
 
-        if ( Test-Path $RocketCyberConfig ) {
-            $TempConfig = Import-LocalizedData -BaseDirectory $RocketCyberConfigPath -FileName $RocketCyberConfigFile
+        Set-Variable -Name 'RocketCyberModuleUserAgent' -Value $UserAgent -Scope Global -Force
 
-                # Send to function to strip potentially superfluous slash (/)
-                Add-RocketCyberBaseUri $TempConfig.RocketCyberModuleBaseUri
+        if (Test-Path -Path $RocketCyberConfig) {
 
-                $TempConfig.RocketCyberModuleApiKey = ConvertTo-SecureString $TempConfig.RocketCyberModuleApiKey
+            try {
+                $TempConfig = Import-PowerShellDataFile -Path $RocketCyberConfig -ErrorAction Stop
 
-                Set-Variable -Name 'RocketCyberModuleBaseUri' -Value $TempConfig.RocketCyberModuleBaseUri -Option ReadOnly -Scope Global -Force
+                # Sent to the function to normalize the base URI, such as an older https://api-us.rocketcyber.com/v3 value
+                if ($TempConfig.RocketCyberModuleBaseUri) { Add-RocketCyberBaseURI -BaseURI $TempConfig.RocketCyberModuleBaseUri }
+                else { Add-RocketCyberBaseURI }
 
-                Set-Variable -Name 'RocketCyberModuleApiKey' -Value $TempConfig.RocketCyberModuleApiKey -Option ReadOnly -Scope Global -Force
+                if ($TempConfig.RocketCyberModuleApiKey) {
+                    $ApiKey = ConvertTo-SecureString $TempConfig.RocketCyberModuleApiKey
+                    Set-Variable -Name 'RocketCyberModuleApiKey' -Value $ApiKey -Option ReadOnly -Scope Global -Force
+                }
 
-            Write-Verbose "The Celerium.RocketCyber Module configuration loaded successfully from [ $RocketCyberConfig ]"
+                Write-Verbose "The Celerium.RocketCyber Module configuration loaded successfully from [ $RocketCyberConfig ]"
+            }
+            catch {
+                Write-Warning "The Celerium.RocketCyber Module configuration at [ $RocketCyberConfig ] could not be loaded - $($_.Exception.Message)"
+            }
+            finally {
+                Remove-Variable -Name 'TempConfig' -ErrorAction SilentlyContinue
+            }
 
-            # Clean things up
-            Remove-Variable "TempConfig"
         }
         else {
-            Write-Verbose "No configuration file found at [ $RocketCyberConfig ] run Add-RocketCyberApiKey & Add-RocketCyberBaseUri to get started."
+            Write-Verbose "No configuration file found at [ $RocketCyberConfig ] run Add-RocketCyberAPIKey & Add-RocketCyberBaseURI to get started"
 
-            Add-RocketCyberBaseUri
+            Add-RocketCyberBaseURI
+        }
 
-            Set-Variable -Name "RocketCyberModuleBaseUri" -Value $(Get-RocketCyberBaseUri) -Option ReadOnly -Scope Global -Force
+        # Environment variables take precedence & are the recommended method for CI\CD, Linux, & macOS
+        if ($env:ROCKETCYBER_BASE_URI) {
+            try { Add-RocketCyberBaseURI -BaseURI $env:ROCKETCYBER_BASE_URI }
+            catch { Write-Warning "The ROCKETCYBER_BASE_URI environment variable is not valid - $($_.Exception.Message)" }
+        }
+
+        if ($env:ROCKETCYBER_API_KEY) {
+            Add-RocketCyberAPIKey -ApiKey $env:ROCKETCYBER_API_KEY
         }
 
     }

@@ -9,25 +9,43 @@ function Get-RocketCyberApp {
 
         Can be used with the Get-RocketCyberEvent cmdlet
 
+        The Get-RocketCyberApp cmdlet invokes the GET method of the /v3/apps endpoint
+
     .PARAMETER AccountId
         The account ID to pull data for
 
         If not provided, data will be pulled for all accounts
-        accessible by the key
+        accessible by the API key
 
     .PARAMETER Status
         The type of apps to request
 
-        Acceptable values are:
+        Allowed values:
             'active', 'inactive'
 
-        The default value is 'active'
+        Default value: 'active'
+
+    .PARAMETER Sort
+        The apps will be sorted based on this property
+
+        Allowed values:
+            'id', 'name'
+
+        Default value: 'id'
+
+    .PARAMETER Order
+        The order of the sort, used with the Sort parameter
+
+        Allowed values:
+            'asc', 'desc'
+
+        Default value: 'asc'
 
     .EXAMPLE
         Get-RocketCyberApp
 
         Gets active apps from accounts accessible
-        by the key
+        by the API key
 
     .EXAMPLE
         Get-RocketCyberApp -AccountId 12345
@@ -35,60 +53,60 @@ function Get-RocketCyberApp {
         Gets active apps from account 12345
 
     .EXAMPLE
-        Get-RocketCyberApp -AccountId 12345 -status inactive
+        Get-RocketCyberApp -AccountId 12345 -Status inactive -Sort name -Order desc
 
-        Gets inactive apps from account 12345
+        Gets inactive apps from account 12345 sorted by name in descending order
 
     .NOTES
-        N\A
+        Endpoint : GET /v3/apps
 
     .LINK
         https://celerium.github.io/Celerium.RocketCyber/site/Apps/Get-RocketCyberApp.html
-
 #>
 
     [CmdletBinding(DefaultParameterSetName = 'Index')]
-    [alias("Get-RCApp")]
+    [Alias('Get-RCApp')]
     Param (
         [Parameter(Mandatory = $false, ValueFromPipeline = $true)]
         [ValidateRange(1, [int64]::MaxValue)]
-        [Int64]$AccountId,
+        [int64]$AccountId,
 
         [Parameter(Mandatory = $false)]
-        [ValidateSet( 'active', 'inactive' )]
-        [String]$Status
+        [ValidateSet('active', 'inactive')]
+        [string]$Status,
+
+        [Parameter(Mandatory = $false)]
+        [ValidateSet('id', 'name')]
+        [string]$Sort,
+
+        [Parameter(Mandatory = $false)]
+        [ValidateSet('asc', 'desc')]
+        [string]$Order
     )
 
     begin {
 
-        $FunctionName       = $MyInvocation.InvocationName
-        $ParameterName      = $functionName + '_Parameters'      -replace '-','_'
-        $QueryParameterName = $functionName + '_ParametersQuery' -replace '-','_'
+        $FunctionName   = $MyInvocation.InvocationName
+        $ParameterName  = $FunctionName + '_Parameters' -replace '-','_'
 
     }
 
     process {
 
-        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] ParameterSet"
+        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] parameterSet"
 
-        $ResourceUri = '/apps'
+        $InvokeParams = @{
+            Method      = 'GET'
+            ResourceURI = '/v3/apps'
+            UriFilter   = Get-RocketCyberUriParameter -BoundParameter $PSBoundParameters
+        }
 
-        $UriParameters = @{}
+        Set-Variable -Name $ParameterName -Value $InvokeParams -Scope Global -Force -Confirm:$false -WhatIf:$false
 
-        #Region     [ Parameter Translation ]
-
-        if ($AccountId) { $UriParameters['accountId']   = $AccountId }
-        if ($Status)    { $UriParameters['status']      = $Status }
-
-        #EndRegion  [ Parameter Translation ]
-
-        Set-Variable -Name $ParameterName -Value $PSBoundParameters -Scope Global -Force -Confirm:$false
-        Set-Variable -Name $QueryParameterName -Value $UriParameters -Scope Global -Force -Confirm:$false
-
-        return Invoke-RocketCyberRequest -Method GET -ResourceUri $ResourceUri -UriFilter $UriParameters
+        return Invoke-RocketCyberRequest @InvokeParams
 
     }
 
-    end{}
+    end {}
 
 }

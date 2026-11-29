@@ -1,6 +1,6 @@
 <#
 .NOTES
-    Copyright 1990-2024 Celerium
+    Copyright 1990-2027 Celerium
 
     NAME: Celerium.RocketCyber.Tests.ps1
     Type: PowerShell
@@ -8,53 +8,42 @@
         AUTHOR:  David Schulte
         DATE:    2023-04-1
         EMAIL:   celerium@Celerium.org
-        Updated: 2023-09-16
-
-    TODO:
-    Huge thank you to LazyWinAdmin, Vexx32, & JeffBrown for their blog posts!
 
 .SYNOPSIS
-    Pester tests for the Celerium.RocketCyber module manifest file.
+    Pester tests for the Celerium.RocketCyber module manifest file
 
 .DESCRIPTION
-    Pester tests for the Celerium.RocketCyber module manifest file.
+    Pester tests for the Celerium.RocketCyber module manifest file
 
 .PARAMETER ModuleName
     The name of the local module to import
 
+    Default value: Celerium.RocketCyber
+
 .PARAMETER Version
     The version of the local module to import
 
-.PARAMETER buildTarget
+    If the 'buildTarget' is set to 'built' this parameter is also used to find the built module
+
+.PARAMETER BuildTarget
     Which version of the module to run tests against
 
     Allowed values:
-        'Built', 'NotBuilt'
+        'built', 'notBuilt'
 
 .EXAMPLE
-    Invoke-Pester -Path .\Tests\Private\ApiKeys\Get-RocketCyberApiKey.Tests.ps1
+    Invoke-Pester -Path .\Celerium.RocketCyber.Tests.ps1
 
-    Runs a pester test and outputs simple results
-
-.EXAMPLE
-    Invoke-Pester -Path .\Tests\Private\ApiKeys\Get-RocketCyberApiKey.Tests.ps1 -Output Detailed
-
-    Runs a pester test and outputs detailed results
+    Runs the tests against the manifest file
 
 .INPUTS
-    N\A
+    N/A
 
 .OUTPUTS
-    N\A
+    N/A
 
 .LINK
     https://celerium.org
-
-.LINK
-    https://vexx32.github.io/2020/07/08/Verify-Module-Help-Pester/
-    https://lazywinadmin.com/2016/05/using-pester-to-test-your-comment-based.html
-    https://jeffbrown.tech/getting-started-with-pester-testing-in-powershell/
-    https://github.com/Celerium/Celerium.RocketCyber
 
 #>
 
@@ -62,7 +51,7 @@
                                         Code
 ############################################################################################>
 #Requires -Version 5.1
-#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.5.0' }
+#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='6.0.0' }
 
 #Region     [ Parameters ]
 
@@ -71,14 +60,14 @@
 param (
     [Parameter(Mandatory = $false)]
     [ValidateNotNullOrEmpty()]
-    [String]$ModuleName = 'Celerium.RocketCyber',
+    [string]$ModuleName = 'Celerium.RocketCyber',
 
     [Parameter(Mandatory=$true)]
     [ValidateNotNullOrEmpty()]
-    [String]$Version,
+    [string]$Version,
 
     [Parameter(Mandatory=$true)]
-    [ValidateSet('Built','NotBuilt')]
+    [ValidateSet('built','notBuilt')]
     [string]$BuildTarget
 )
 
@@ -89,52 +78,39 @@ param (
 #Available in Describe and Context but NOT It
 #Can be used in [ It ] with [ -TestCases @{ VariableName = $VariableName } ]
     BeforeDiscovery{
-
         $PesterTestName = (Get-Item -Path $PSCommandPath).Name
-        $CommandName = $PesterTestName -replace '.Tests.ps1',''
-
     }
 
 #Available inside It but NOT Describe or Context
     BeforeAll {
 
-        if ($IsWindows -or $PSEdition -eq 'Desktop') {
-            $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('\tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
-        else{
-            $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('/tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
+        $TestsPath = $PSScriptRoot
+        while ($TestsPath -and -not (Test-Path -Path (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1'))) { $TestsPath = Split-Path -Path $TestsPath -Parent }
+        . (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1')
 
-        switch ($BuildTarget) {
-            'Built'     { $ModulePath = Join-Path -Path $RootPath -ChildPath "\build\$ModuleName\$Version" }
-            'NotBuilt'  { $ModulePath = Join-Path -Path $RootPath -ChildPath "$ModuleName" }
-        }
+        $RootPath       = Get-TestRootPath
+        $ModulePath     = Get-TestModulePath -ModuleName $ModuleName -Version $Version -BuildTarget $BuildTarget
+        $SourcePath     = Join-Path -Path $RootPath -ChildPath $ModuleName
 
-        if (Get-Module -Name $ModuleName) {
-            Remove-Module -Name $ModuleName -Force
-        }
+        $ModulePsd1     = Join-Path -Path $ModulePath -ChildPath "$ModuleName.psd1"
+        $ModulePsm1     = Join-Path -Path $ModulePath -ChildPath "$ModuleName.psm1"
 
-        $ModulePsd1 = Join-Path -Path $ModulePath -ChildPath "$ModuleName.psd1"
-        $modulePsm1 = Join-Path -Path $ModulePath -ChildPath "$ModuleName.psm1"
+        Import-TestModule -ModuleName $ModuleName -Version $Version -BuildTarget $BuildTarget
 
-        Import-Module -Name $ModulePsd1 -ErrorAction Stop -ErrorVariable moduleError *> $null
+        $Module         = Get-Module -Name $ModuleName | Select-Object * -ExcludeProperty Definition
+        $ModuleFiles    = Get-ChildItem -Path $ModulePath -File -Recurse
 
-        $Module = Get-Module -Name $ModuleName | Select-Object * -ExcludeProperty Definition
-        $moduleFiles = Get-ChildItem -Path $ModulePath -File -Recurse
-
-        if ($ModuleError) {
-            $ModuleError
-            exit 1
-        }
+        # Every function in the source folders is expected to be exposed when the module is imported
+        $SourceFiles        = @(Get-ChildItem -Path (Join-Path -Path $SourcePath -ChildPath 'Private'), (Join-Path -Path $SourcePath -ChildPath 'Public') -Filter '*.ps1' -Recurse)
+        $SourceFunctions    = foreach ($File in $SourceFiles) {
+                                $Ast = [System.Management.Automation.Language.Parser]::ParseFile($File.FullName, [ref]$null, [ref]$null)
+                                $Ast.EndBlock.Statements | Where-Object { $_ -is [System.Management.Automation.Language.FunctionDefinitionAst] } | ForEach-Object { $_.Name }
+                            }
 
     }
 
     AfterAll{
-
-        if (Get-Module -Name $ModuleName) {
-            Remove-Module -Name $ModuleName -Force
-        }
-
+        Remove-TestModule -ModuleName $ModuleName
     }
 
 #EndRegion  [ Prerequisites ]
@@ -152,7 +128,11 @@ Describe "Testing the [ $BuildTarget ] version of [ $ModuleName ] with [ $Pester
         }
 
         It "Manifest [ GUID ] has valid data" {
-            $Module.GUID | Should -Be 'cba0c431-1670-43d7-a2db-4ab683da7dcb'
+            $Module.GUID | Should -Be 'c120999c-013c-4aca-8d8b-43bbba7c9a40'
+        }
+
+        It "Manifest [ GUID ] starts with c12" {
+            $Module.GUID.ToString() | Should -Match '^c12'
         }
 
         It "Manifest [ Author ] has valid data" {
@@ -172,18 +152,28 @@ Describe "Testing the [ $BuildTarget ] version of [ $ModuleName ] with [ $Pester
         }
 
         It "Manifest [ PowerShellVersion ] has valid data" {
-            $Module.PowerShellVersion | Should -BeGreaterOrEqual '5.0'
+            $Module.PowerShellVersion | Should -BeGreaterOrEqual '5.1'
         }
 
         It "Manifest [ NestedModules ] has valid data" {
             switch ($BuildTarget) {
-                'Built'     { ($Module.NestedModules.Name).Count | Should -Be 0 }
-                'NotBuilt'  { ($Module.NestedModules.Name).Count | Should -Be 22 }
+                'built'     { ($Module.NestedModules.Name | Measure-Object).Count | Should -Be 0 }
+                'notBuilt'  { ($Module.NestedModules.Name | Measure-Object).Count | Should -Be $SourceFiles.Count }
             }
         }
 
-        It "Manifest [ FunctionsToExport ] has valid data" {
-            ($Module.ExportedCommands).Count | Should -Be 45
+        It "Manifest [ FunctionsToExport ] exposes every private & public function" {
+            $Module.ExportedFunctions.Count | Should -Be $SourceFunctions.Count
+            $Module.ExportedFunctions.Keys | Should -Not -Contain $null
+            foreach ($Function in $SourceFunctions) {
+                $Module.ExportedFunctions.Keys | Should -Contain $Function
+            }
+        }
+
+        It "Manifest [ FunctionsToExport ] does not use a wildcard" {
+            $Manifest = Import-PowerShellDataFile -Path $ModulePsd1
+            $Manifest.FunctionsToExport | Should -Not -Contain '*'
+            $Manifest.AliasesToExport | Should -Not -Contain '*'
         }
 
         It "Manifest [ CmdletsToExport ] is empty" {
@@ -194,17 +184,28 @@ Describe "Testing the [ $BuildTarget ] version of [ $ModuleName ] with [ $Pester
             ($Module.ExportedVariables).Count |  Should -Be 0
         }
 
-        It "Manifest [ AliasesToExport ] has alias" {
-            switch ($BuildTarget) {
-                'Built'     { ($Module.ExportedAliases).Count |  Should -Be 24 }
-                'NotBuilt'  { $Module.ExportedAliases |  Should -Not -BeNullOrEmpty }
+        It "Manifest [ AliasesToExport ] has valid data" {
+            $Module.ExportedAliases.Keys | Should -Contain 'Set-RocketCyberAPIKey'
+            $Module.ExportedAliases.Keys | Should -Contain 'Set-RocketCyberBaseURI'
+        }
+
+        It "Every alias resolves to an exported function" {
+            foreach ($Alias in $Module.ExportedAliases.Values) {
+                $Module.ExportedFunctions.Keys | Should -Contain $Alias.ReferencedCommand.Name
             }
         }
 
+        It "Keeps the 1.x short aliases" {
+            foreach ($Alias in 'Get-RCAccount', 'Get-RCAgent', 'Get-RCApp', 'Get-RCDefender', 'Get-RCEvent', 'Get-RCFirewall', 'Get-RCIncident', 'Get-RCOffice', 'Add-RCApiKey', 'Add-RCBaseUri', 'Invoke-RCRequest') {
+                $Module.ExportedAliases.Keys | Should -Contain $Alias
+            }
+            $Module.ExportedAliases['Get-RCAgent'].ReferencedCommand.Name | Should -Be 'Get-RocketCyberAgent'
+        }
+
         It "Manifest [ Tags ] has valid data" {
-            $Module.PrivateData.PSData.Tags | Should -Contain 'RocketCyber'
             $Module.PrivateData.PSData.Tags | Should -Contain 'Celerium'
-            ($Module.PrivateData.PSData.Tags).Count | Should -BeGreaterOrEqual 7
+            $Module.PrivateData.PSData.Tags | Should -Contain 'RocketCyber'
+            ($Module.PrivateData.PSData.Tags).Count | Should -BeGreaterOrEqual 10
         }
 
         It "Manifest [ LicenseUri ] has valid data" {
@@ -216,14 +217,14 @@ Describe "Testing the [ $BuildTarget ] version of [ $ModuleName ] with [ $Pester
         }
 
         It "Manifest [ IconUri ] has valid data" {
-            $Module.IconUri  | Should -Be 'https://raw.githubusercontent.com/Celerium/Celerium.RocketCyber/main/.github/images/Celerium_PoSHGallery_Celerium.RocketCyber.png'
+            $Module.IconUri  | Should -Be 'https://raw.githubusercontent.com/Celerium/Celerium.RocketCyber/refs/heads/main/.github/images/Celerium_PoSHGallery_Celerium.RocketCyber.png'
         }
 
         It "Manifest [ ReleaseNotes ] has valid data" {
             $Module.ReleaseNotes  | Should -Be 'https://github.com/Celerium/Celerium.RocketCyber/blob/main/README.md'
         }
 
-        It "Manifest [ HelpInfoUri ] is not empty" {
+        It "Manifest [ HelpInfoUri ] is empty" {
             $Module.HelpInfoUri | Should -BeNullOrEmpty
         }
 
@@ -232,22 +233,34 @@ Describe "Testing the [ $BuildTarget ] version of [ $ModuleName ] with [ $Pester
     Context "[ $ModuleName.psd1 ] module import test" {
 
         It "Module contains only PowerShell files" {
-            ($moduleFiles | Group-Object Extension).Name.Count | Should -BeLessOrEqual 3
+            # RocketCyber does not publish an OpenAPI spec, so the built module does not contain one
+            ($ModuleFiles | Group-Object Extension).Name | ForEach-Object { $_ | Should -BeIn @('.ps1', '.psm1', '.psd1') }
+        }
+
+        It "Built module is self-contained (one psd1 & one psm1)" -Skip:($BuildTarget -ne 'built') {
+            @($ModuleFiles).Count | Should -Be 2
+        }
+
+        It "Manifest & every module file is UTF-8 without a UTF-16 byte order mark" {
+            foreach ($File in $ModuleFiles) {
+                $Bytes = [System.IO.File]::ReadAllBytes($File.FullName)
+                if ($Bytes.Length -ge 2) { ($Bytes[0] -eq 0xFF -and $Bytes[1] -eq 0xFE) | Should -BeFalse -Because "[ $($File.Name) ] should not be UTF-16" }
+            }
         }
 
         It "Module files exist" {
             $ModulePsd1 | Should -Exist
-            $modulePsm1 | Should -Exist
+            $ModulePsm1 | Should -Exist
         }
 
         It "Should pass Test-ModuleManifest" {
-            $ModulePsd1 | Test-ModuleManifest -ErrorAction SilentlyContinue -ErrorVariable error_ModuleManifest
-            [bool]$error_ModuleManifest | Should -Be $false
+            $ModulePsd1 | Test-ModuleManifest -ErrorAction SilentlyContinue -ErrorVariable ErrorModuleManifest
+            [bool]$ErrorModuleManifest | Should -Be $false
         }
 
         It "Should import successfully" {
-            Import-Module $ModulePsd1 -ErrorAction SilentlyContinue -ErrorVariable error_ModuleImport
-            [bool]$error_ModuleImport | Should -Be $false
+            Import-Module $ModulePsd1 -Force -ErrorAction SilentlyContinue -ErrorVariable ErrorModuleImport
+            [bool]$ErrorModuleImport | Should -Be $false
         }
 
     }

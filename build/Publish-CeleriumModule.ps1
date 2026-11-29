@@ -1,6 +1,6 @@
 <#
 .NOTES
-    Copyright 1990-2024 Celerium
+    Copyright 1990-2027 Celerium
 
     NAME: Publish-CeleriumModule.ps1
     Type: PowerShell
@@ -8,7 +8,7 @@
         AUTHOR:  David Schulte
         DATE:    2023-09-11
         EMAIL:   celerium@celerium.org
-        Updated: 2023-09-16
+        Updated: 2026-11-21
 
     TODO:
 
@@ -24,7 +24,7 @@
 
     Default value: Celerium.RocketCyber
 
-.PARAMETER version
+.PARAMETER Version
     The build version to publish
 
 .PARAMETER NuGetApiKey
@@ -42,10 +42,10 @@
     Publishes a PowerShell module to the PowerShell Gallery
 
 .INPUTS
-    N\A
+    N/A
 
 .OUTPUTS
-    N\A
+    N/A
 
 .LINK
     https://celerium.org
@@ -56,7 +56,7 @@
 param (
     [Parameter(Mandatory=$false)]
     [ValidateNotNullOrEmpty()]
-    [String]$ModuleName = 'Celerium.RocketCyber',
+    [string]$ModuleName = 'Celerium.RocketCyber',
 
     [Parameter(Mandatory=$true)]
     [ValidateNotNullOrEmpty()]
@@ -64,20 +64,15 @@ param (
 
     [Parameter(Mandatory=$true)]
     [ValidateNotNullOrEmpty()]
-    [String]$NuGetApiKey
+    [string]$NuGetApiKey
 
 )
 
 begin {
 
-    if ($IsWindows -or $PSEdition -eq 'Desktop') {
-        $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('\build', [System.StringComparison]::OrdinalIgnoreCase)) )"
-    }
-    else{
-        $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('/build', [System.StringComparison]::OrdinalIgnoreCase)) )"
-    }
+    $RootPath = Split-Path -Path $PSScriptRoot -Parent
 
-    $ModulePath = Join-Path -Path $RootPath -ChildPath "\build\$ModuleName\$Version"
+    $ModulePath = Join-Path -Path (Join-Path -Path (Join-Path -Path $RootPath -ChildPath 'build') -ChildPath $ModuleName) -ChildPath $Version
     $ModulePsd1 = Join-Path -Path $ModulePath -ChildPath "$ModuleName.psd1"
 
 }
@@ -86,15 +81,15 @@ process {
 
     try {
 
-        if ( $($Test = Test-ModuleManifest -Path $ModulePsd1 -ErrorAction SilentlyContinue; $?) ) {
+        if ( $($null = Test-ModuleManifest -Path $ModulePsd1 -ErrorAction SilentlyContinue; $?) ) {
 
-            $publish_Params = @{
+            $PublishParams = @{
                 Path        = $ModulePath
                 NuGetApiKey = $NuGetApiKey
                 WhatIf      = $WhatIfPreference
             }
 
-            Publish-Module @publish_Params
+            Publish-Module @PublishParams
 
         }
         else{

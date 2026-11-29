@@ -1,39 +1,54 @@
 ---
-external help file: Celerium.RocketCyber-help.xml
+document type: cmdlet
+external help file: Celerium.RocketCyber-Help.xml
 grand_parent: Account
+HelpUri: https://celerium.github.io/Celerium.RocketCyber/site/Account/Get-RocketCyberAccount.html
+Locale: en-US
 Module Name: Celerium.RocketCyber
-online version: https://celerium.github.io/Celerium.RocketCyber/site/Account/Get-RocketCyberAccount.html
 parent: GET
-schema: 2.0.0
+PlatyPS schema version: 2024-05-01
 title: Get-RocketCyberAccount
 ---
 
 # Get-RocketCyberAccount
 
 ## SYNOPSIS
-Gets account information for a given ID
+
+Gets account information from the RocketCyber API
 
 ## SYNTAX
 
-```powershell
-Get-RocketCyberAccount [[-AccountId] <Int64>] [-Details] [<CommonParameters>]
+### Index (Default)
+
+```
+Get-RocketCyberAccount [[-AccountId] <long>] [-Details]
 ```
 
+## ALIASES
+
+This cmdlet has the following aliases,
+  - Get-RCAccount
+
 ## DESCRIPTION
-The Get-RocketCyberAccount cmdlet gets account information all
-accounts or for a given ID from the RocketCyber API
+
+The Get-RocketCyberAccount cmdlet gets account information for all
+accounts or for a given account ID from the RocketCyber API
+
+The Get-RocketCyberAccount cmdlet invokes the GET method of the /v3/account endpoint
 
 ## EXAMPLES
 
 ### EXAMPLE 1
+
 ```powershell
 Get-RocketCyberAccount
 ```
 
 Account data will be retrieved from all accounts accessible
-by the key
+by the API key
 
 ### EXAMPLE 2
+
 ```powershell
 Get-RocketCyberAccount -AccountId 12345
 ```
@@ -41,59 +56,82 @@ Get-RocketCyberAccount -AccountId 12345
 Account data will be retrieved for the account with the AccountId 12345
 
 ### EXAMPLE 3
+
 ```powershell
-12345 | Get-RocketCyberAccount
+12345 | Get-RocketCyberAccount -Details
 ```
 
-Account data will be retrieved for the account with the AccountId 12345
+Account data, including the details of each sub-account, will be retrieved
+for the account with the AccountId 12345
 
 ## PARAMETERS
 
 ### -AccountId
+
 The account ID to pull data for
 
 If not provided, data will be pulled for all accounts
-accessible by the key
+accessible by the API key
 
 ```yaml
-Type: Int64
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 1
-Default value: 0
-Accept pipeline input: True (ByValue)
-Accept wildcard characters: False
+Type: System.Int64
+DefaultValue: 0
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: false
+  ValueFromPipeline: true
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### -Details
-Should additional Details for each sub-accounts be displayed
+
+Should additional details for each sub-account be displayed
 in the return data
 
 ```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: False
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
+
+### System.Int64
+
+{{ Fill in the Description }}
 
 ## OUTPUTS
 
 ## NOTES
-N\A
+
+Endpoint : GET /v3/account
+
 
 ## RELATED LINKS
 
-[https://celerium.github.io/Celerium.RocketCyber/site/Account/Get-RocketCyberAccount.html](https://celerium.github.io/Celerium.RocketCyber/site/Account/Get-RocketCyberAccount.html)
-
+- [](https://celerium.github.io/Celerium.RocketCyber/site/Account/Get-RocketCyberAccount.html)

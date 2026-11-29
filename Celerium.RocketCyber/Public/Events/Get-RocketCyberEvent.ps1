@@ -7,7 +7,11 @@ function Get-RocketCyberEvent {
         The Get-RocketCyberEvent cmdlet gets app event information for
         events associated to all or a defined account ID
 
-        Use the Get-RockerCyberApp cmdlet to get app ids
+        Use the Get-RocketCyberApp cmdlet to get app IDs
+
+        Parameter set [ IndexByEvent ] - The Get-RocketCyberEvent cmdlet invokes the GET method of the /v3/events endpoint
+
+        Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes the GET method of the /v3/events/summary endpoint
 
     .PARAMETER AppId
         The app ID
@@ -17,24 +21,30 @@ function Get-RocketCyberEvent {
 
         Multiple comma separated values can be inputted
 
-        Allowed Values:
-        'informational', 'suspicious', 'malicious'
+        Allowed values:
+            'informational', 'suspicious', 'malicious'
 
     .PARAMETER AccountId
-        The account id associated to the device
+        The account ID associated to the event
 
         If not provided, data will be pulled for all accounts
-        accessible by the key
+        accessible by the API key
 
         Multiple comma separated values can be inputted
 
+    .PARAMETER UserId
+        The RocketCyber user ID, when defined timezone conversions are performed
+
+    .PARAMETER DeviceId
+        The device ID associated to the event
+
     .PARAMETER EventSummary
-        Shows summary of events for each app
+        Shows a summary of events for each app
 
         AccountId cannot be an array when using this parameter
 
     .PARAMETER Details
-        This parameter allows users to target specific attributes within the Details object
+        This parameter allows users to target specific attributes within the details object
 
         This requires you to define the attribute path (period separated) and the expected value
 
@@ -52,36 +62,45 @@ function Get-RocketCyberEvent {
         Start Time | End Time
 
         Example:
-            2022-05-09  |2022-05-10
-            2022-05-09  |
-                        |2022-05-10
+            2022-05-09|2022-05-10
+            2022-05-09|
+                      |2022-05-10
+
+    .PARAMETER Config
+        Includes the config object in the response
 
     .PARAMETER Page
         The target page of data
 
-        This is used with pageSize parameter to determine how many
+        This is used with the PageSize parameter to determine how many
         and which items to return
+
+        Default value: 1
 
     .PARAMETER PageSize
         The number of items to return from the data set
+
+        Default value: 1000
 
     .PARAMETER Sort
         The sort order for the items queried
 
         Not all values can be sorted
 
+        Multiple comma separated values can be inputted
+
         Example:
             verdict:asc
             dates:desc
 
     .PARAMETER AllResults
-        Returns all items from an endpoint
+        Returns all items from an endpoint by requesting every page of the results
 
     .EXAMPLE
         Get-RocketCyberEvent -AppId 7
 
         Gets the first 1000 AppId 7 events from all accounts accessible
-        by the key
+        by the API key
 
     .EXAMPLE
         Get-RocketCyberEvent -AccountId 12345 -AppId 7
@@ -89,112 +108,116 @@ function Get-RocketCyberEvent {
         Gets the first 1000 AppId 7 events from account 12345
 
     .EXAMPLE
-        Get-RocketCyberEvent -AppId 7 -sort dates:desc
+        Get-RocketCyberEvent -AppId 7 -Sort dates:desc
 
-        Gets the first 1000 AppId 7 events and the data set is sort
+        Gets the first 1000 AppId 7 events and the data set is sorted
         by dates in descending order
 
     .EXAMPLE
-        Get-RocketCyberEvent -AppId 7 -Verdict suspicious
+        Get-RocketCyberEvent -AppId 7 -Verdict suspicious -AllResults
 
-        Gets the first 1000 AppId 7 events and the data set is sort
-        by dates in descending order
+        Gets every suspicious AppId 7 event
+
+    .EXAMPLE
+        Get-RocketCyberEvent -EventSummary -AccountId 12345
+
+        Gets a summary of the events of each app from account 12345
 
     .NOTES
+        Endpoint : GET /v3/events
+        Endpoint : GET /v3/events/summary
+
         As of 2023-03
             Other than the parameters shown here, app specific parameters vary from app to app,
             however I have not found any documentation around this
 
     .LINK
         https://celerium.github.io/Celerium.RocketCyber/site/Events/Get-RocketCyberEvent.html
-
 #>
 
     [CmdletBinding(DefaultParameterSetName = 'IndexByEvent')]
-    [alias("Get-RCEvent")]
+    [Alias('Get-RCEvent')]
     Param (
         [Parameter(Mandatory = $true, ParameterSetName = 'IndexByEvent')]
         [ValidateRange(1, [int]::MaxValue)]
-        [Int]$AppId,
+        [int]$AppId,
 
         [Parameter(Mandatory = $false, ParameterSetName = 'IndexByEvent')]
-        [ValidateSet( 'informational', 'suspicious', 'malicious' )]
-        [String[]]$Verdict,
+        [ValidateSet('informational', 'suspicious', 'malicious')]
+        [string[]]$Verdict,
 
         [Parameter(Mandatory = $false, ValueFromPipeline = $true, ParameterSetName = 'IndexByEvent')]
         [Parameter(Mandatory = $false, ValueFromPipeline = $true, ParameterSetName = 'IndexByEventSummary')]
         [ValidateRange(1, [int64]::MaxValue)]
-        [Int64[]]$AccountId,
+        [int64[]]$AccountId,
+
+        [Parameter(Mandatory = $false, ParameterSetName = 'IndexByEvent')]
+        [ValidateRange(1, [int64]::MaxValue)]
+        [int64]$UserId,
+
+        [Parameter(Mandatory = $false, ParameterSetName = 'IndexByEvent')]
+        [ValidateNotNullOrEmpty()]
+        [string]$DeviceId,
 
         [Parameter(Mandatory = $true, ParameterSetName = 'IndexByEventSummary')]
-        [Switch]$EventSummary,
+        [switch]$EventSummary,
 
         [Parameter(Mandatory = $false, ParameterSetName = 'IndexByEvent')]
         [ValidateNotNullOrEmpty()]
-        [String]$Details,
+        [string]$Details,
 
         [Parameter(Mandatory = $false, ParameterSetName = 'IndexByEvent')]
         [ValidateNotNullOrEmpty()]
-        [String]$Dates,
+        [string]$Dates,
+
+        [Parameter(Mandatory = $false, ParameterSetName = 'IndexByEvent')]
+        [switch]$Config,
 
         [Parameter(Mandatory = $false, ParameterSetName = 'IndexByEvent')]
         [ValidateRange(1, [int]::MaxValue)]
-        [Int]$Page,
+        [int]$Page,
 
         [Parameter(Mandatory = $false, ParameterSetName = 'IndexByEvent')]
         [ValidateRange(1, 1000)]
-        [Int]$PageSize,
+        [int]$PageSize,
 
         [Parameter(Mandatory = $false, ParameterSetName = 'IndexByEvent')]
         [ValidateNotNullOrEmpty()]
-        [String]$Sort,
+        [string[]]$Sort,
 
         [Parameter(Mandatory = $false, ParameterSetName = 'IndexByEvent')]
-        [Switch]$AllResults
+        [switch]$AllResults
     )
 
     begin {
 
-        $FunctionName       = $MyInvocation.InvocationName
-        $ParameterName      = $functionName + '_Parameters'      -replace '-','_'
-        $QueryParameterName = $functionName + '_ParametersQuery' -replace '-','_'
+        $FunctionName   = $MyInvocation.InvocationName
+        $ParameterName  = $FunctionName + '_Parameters' -replace '-','_'
 
     }
 
     process {
 
-        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] ParameterSet"
+        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] parameterSet"
 
         switch ($PSCmdlet.ParameterSetName) {
-            'IndexByEvent'          { $ResourceUri = "/events"}
-            'IndexByEventSummary'   { $ResourceUri = "/events/summary" }
+            'IndexByEventSummary'   { $ResourceUri = '/v3/events/summary' }
+            default                 { $ResourceUri = '/v3/events' }
         }
 
-        $UriParameters = @{}
-
-        #Region     [ Parameter Translation ]
-
-        if ($AccountId) { $UriParameters['accountId']   = $AccountId }
-
-        if ($PSCmdlet.ParameterSetName -eq 'IndexByEvent') {
-            if ($AppId)     { $UriParameters['appId']       = $AppId }
-            if ($Verdict)   { $UriParameters['verdict']     = $Verdict }
-            if ($Details)   { $UriParameters['details']     = $Details }
-            if ($Dates)     { $UriParameters['dates']       = $Dates }
-            if ($Page)      { $UriParameters['page']        = $Page }
-            if ($PageSize)  { $UriParameters['pageSize']    = $PageSize }
-            if ($Sort)      { $UriParameters['sort']        = $Sort }
+        $InvokeParams = @{
+            Method      = 'GET'
+            ResourceURI = $ResourceUri
+            UriFilter   = Get-RocketCyberUriParameter -BoundParameter $PSBoundParameters -Exclude 'EventSummary'
+            AllResults  = $AllResults
         }
 
-        #EndRegion  [ Parameter Translation ]
+        Set-Variable -Name $ParameterName -Value $InvokeParams -Scope Global -Force -Confirm:$false -WhatIf:$false
 
-        Set-Variable -Name $ParameterName -Value $PSBoundParameters -Scope Global -Force -Confirm:$false
-        Set-Variable -Name $QueryParameterName -Value $UriParameters -Scope Global -Force -Confirm:$false
-
-        return Invoke-RocketCyberRequest -Method GET -ResourceUri $ResourceUri -UriFilter $UriParameters -AllResults:$AllResults
+        return Invoke-RocketCyberRequest @InvokeParams
 
     }
 
-    end{}
+    end {}
 
 }

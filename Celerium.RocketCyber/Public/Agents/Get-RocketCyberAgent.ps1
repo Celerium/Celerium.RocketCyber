@@ -7,16 +7,18 @@ function Get-RocketCyberAgent {
         The Get-RocketCyberAgent cmdlet gets all the device information
         for all devices associated to the account ID provided
 
+        The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoint
+
     .PARAMETER AccountId
-        The account id associated to the device
+        The account ID associated to the device
 
         If not provided, data will be pulled for all accounts
-        accessible by the key
+        accessible by the API key
 
         Multiple comma separated values can be inputted
 
     .PARAMETER ID
-        The agent id
+        The agent ID
 
         Multiple comma separated values can be inputted
 
@@ -51,7 +53,7 @@ function Get-RocketCyberAgent {
         Both the start and end dates are optional, but at least one is
         required to use this parameter
 
-        Cannot be used with the created parameter
+        Cannot be used with the Created parameter
 
         Date needs to be inputted as yyyy-mm-dd hh:mm:ss
 
@@ -61,14 +63,14 @@ function Get-RocketCyberAgent {
         Both the start and end dates are optional, but at least one is
         required to use this parameter
 
-        Cannot be used with the created parameter
+        Cannot be used with the Created parameter
 
         Date needs to be inputted as yyyy-mm-dd hh:mm:ss
 
     .PARAMETER OS
         The OS used by the device
 
-        As of 2023-03 using * do not appear to work correctly
+        As of 2023-03 using * does not appear to work correctly
 
         Example:
             Windows*
@@ -90,176 +92,169 @@ function Get-RocketCyberAgent {
         Allowed values:
             'online', 'offline', 'isolated'
 
+    .PARAMETER Config
+        Includes the config object in the response
+
     .PARAMETER Page
         The target page of data
 
-        This is used with pageSize parameter to determine how many
+        This is used with the PageSize parameter to determine how many
         and which items to return
+
+        Default value: 1
 
     .PARAMETER PageSize
         The number of items to return from the data set
+
+        Default value: 1000
 
     .PARAMETER Sort
         The sort order for the items queried
 
         Not all values can be sorted
 
+        Multiple comma separated values can be inputted
+
         Example:
             hostname:asc
-            AccountId:desc
+            accountId:desc
 
     .PARAMETER AllResults
-        Returns all items from an endpoint
+        Returns all items from an endpoint by requesting every page of the results
 
     .EXAMPLE
         Get-RocketCyberAgent
 
         Gets the first 1000 agents from all accounts accessible
-        by the key
+        by the API key
 
     .EXAMPLE
-        Get-RocketCyberAgent -ID 12345
+        Get-RocketCyberAgent -AccountId 12345
 
         Gets the first 1000 agents from account 12345
 
     .EXAMPLE
-        Get-RocketCyberAgent -ID 12345 -sort hostname:asc
+        Get-RocketCyberAgent -ID 'e9487ac5443c1b514f8f2c7ca256bb46'
+
+        Gets the agent with the defined ID
+
+    .EXAMPLE
+        Get-RocketCyberAgent -AccountId 12345 -Sort hostname:asc
 
         Gets the first 1000 agents from account 12345
 
         Data is sorted by hostname and returned in ascending order
 
     .EXAMPLE
-        Get-RocketCyberAgent -ID 12345 -Connectivity offline,isolated
+        Get-RocketCyberAgent -AccountId 12345 -Connectivity offline,isolated -AllResults
 
-        Gets the first 1000 offline agents from account 12345 that are
-        either offline or isolated
+        Gets every agent from account 12345 that is either offline or isolated
 
     .NOTES
-        N\A
+        Endpoint : GET /v3/agents
 
     .LINK
         https://celerium.github.io/Celerium.RocketCyber/site/Agents/Get-RocketCyberAgent.html
 #>
 
     [CmdletBinding(DefaultParameterSetName = 'Index')]
-    [alias("Get-RCAgent")]
+    [Alias('Get-RCAgent')]
     Param (
         [Parameter(Mandatory = $false, ValueFromPipeline = $true)]
         [ValidateRange(1, [int64]::MaxValue)]
-        [Int64[]]$AccountId,
+        [int64[]]$AccountId,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateNotNullOrEmpty()]
-        [String[]]$ID,
+        [string[]]$ID,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateNotNullOrEmpty()]
-        [String[]]$Hostname,
+        [string[]]$Hostname,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateNotNullOrEmpty()]
-        [String[]]$IP,
+        [string[]]$IP,
 
         [Parameter(Mandatory = $false, ParameterSetName = 'Index')]
         [ValidateNotNullOrEmpty()]
-        [String]$Created,
+        [string]$Created,
 
         [Parameter(Mandatory = $false, ParameterSetName = 'IndexByCustomTime')]
         [ValidateNotNullOrEmpty()]
-        [DateTime]$StartDate,
+        [datetime]$StartDate,
 
         [Parameter(Mandatory = $false, ParameterSetName = 'IndexByCustomTime')]
         [ValidateNotNullOrEmpty()]
-        [DateTime]$EndDate,
+        [datetime]$EndDate,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateNotNullOrEmpty()]
-        [String]$OS,
+        [string]$OS,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateNotNullOrEmpty()]
-        [String]$Version,
+        [string]$Version,
 
-        [Parameter(Mandatory = $false) ]
-        [ValidateSet( 'online', 'offline', 'isolated' )]
-        [String[]]$Connectivity,
+        [Parameter(Mandatory = $false)]
+        [ValidateSet('online', 'offline', 'isolated')]
+        [string[]]$Connectivity,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
+        [switch]$Config,
+
+        [Parameter(Mandatory = $false)]
         [ValidateRange(1, [int]::MaxValue)]
-        [Int]$Page,
+        [int]$Page,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateRange(1, 1000)]
-        [Int]$PageSize,
+        [int]$PageSize,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateNotNullOrEmpty()]
-        [String]$Sort,
+        [string[]]$Sort,
 
-        [Parameter(Mandatory = $false) ]
-        [Switch]$AllResults
+        [Parameter(Mandatory = $false)]
+        [switch]$AllResults
     )
 
     begin {
 
-        $FunctionName       = $MyInvocation.InvocationName
-        $ParameterName      = $functionName + '_Parameters'      -replace '-','_'
-        $QueryParameterName = $functionName + '_ParametersQuery' -replace '-','_'
+        $FunctionName   = $MyInvocation.InvocationName
+        $ParameterName  = $FunctionName + '_Parameters' -replace '-','_'
 
     }
 
     process {
 
-        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] ParameterSet"
+        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] parameterSet"
 
-        $ResourceUri = '/agents'
-
-        $UriParameters = @{}
-
-        #Region     [ Parameter Translation ]
-
-        if ($AccountId)     { $UriParameters['accountId']       = $AccountId }
-        if ($ID)            { $UriParameters['id']              = $ID }
-        if ($Hostname)      { $UriParameters['hostname']        = $Hostname }
-        if ($IP)            { $UriParameters['ip']              = $IP }
-        if ($Hostname)      { $UriParameters['hostname']        = $Hostname }
-        if ($OS)            { $UriParameters['os']              = $OS }
-        if ($Version)       { $UriParameters['version']         = $Version }
-        if ($Connectivity)  { $UriParameters['connectivity']    = $Connectivity }
-        if ($Page)          { $UriParameters['page']            = $Page }
-        if ($PageSize)      { $UriParameters['pageSize']        = $PageSize }
-        if ($Sort)          { $UriParameters['sort']            = $Sort }
-
-        if ($PSCmdlet.ParameterSetName -eq 'Index') {
-            if ($Created)   { $UriParameters['created']     = $Created }
-        }
+        $UriParameters = Get-RocketCyberUriParameter -BoundParameter $PSBoundParameters -Exclude 'StartDate', 'EndDate'
 
         if ($PSCmdlet.ParameterSetName -eq 'IndexByCustomTime') {
 
-            if ($StartDate) {
-                $StartTime    = $StartDate.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
-                Write-Verbose "Converting [ $StartDate ] to [ $StartTime ]"
-            }
-            if ($EndDate)   {
-                $EndTime      = $EndDate.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
-                Write-Verbose "Converting [ $EndDate ] to [ $EndTime ]"
-            }
+            $StartTime  = if ($PSBoundParameters.ContainsKey('StartDate')) { $StartDate.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture) } else { '' }
+            $EndTime    = if ($PSBoundParameters.ContainsKey('EndDate'))   { $EndDate.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture) } else { '' }
 
-            $CreatedQuery = $StartTime + '|' + $EndTime
-            $UriParameters['created']     = $CreatedQuery
+            Write-Verbose "Converting [ $StartDate | $EndDate ] to [ $StartTime|$EndTime ]"
+            $UriParameters['created'] = $StartTime + '|' + $EndTime
 
         }
 
-        #EndRegion  [ Parameter Translation ]
+        $InvokeParams = @{
+            Method      = 'GET'
+            ResourceURI = '/v3/agents'
+            UriFilter   = $UriParameters
+            AllResults  = $AllResults
+        }
 
-        Set-Variable -Name $ParameterName -Value $PSBoundParameters -Scope Global -Force -Confirm:$false
-        Set-Variable -Name $QueryParameterName -Value $UriParameters -Scope Global -Force -Confirm:$false
+        Set-Variable -Name $ParameterName -Value $InvokeParams -Scope Global -Force -Confirm:$false -WhatIf:$false
 
-        return Invoke-RocketCyberRequest -Method GET -ResourceUri $ResourceUri -UriFilter $UriParameters -AllResults:$AllResults
+        return Invoke-RocketCyberRequest @InvokeParams
 
     }
 
-    end{}
+    end {}
 
 }

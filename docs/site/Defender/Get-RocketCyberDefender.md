@@ -1,41 +1,56 @@
 ---
-external help file: Celerium.RocketCyber-help.xml
+document type: cmdlet
+external help file: Celerium.RocketCyber-Help.xml
 grand_parent: Defender
+HelpUri: https://celerium.github.io/Celerium.RocketCyber/site/Defender/Get-RocketCyberDefender.html
+Locale: en-US
 Module Name: Celerium.RocketCyber
-online version: https://celerium.github.io/Celerium.RocketCyber/site/Defender/Get-RocketCyberDefender.html
 parent: GET
-schema: 2.0.0
+PlatyPS schema version: 2024-05-01
 title: Get-RocketCyberDefender
 ---
 
 # Get-RocketCyberDefender
 
 ## SYNOPSIS
+
 Gets defender information from the RocketCyber API
 
 ## SYNTAX
 
-```powershell
-Get-RocketCyberDefender [[-AccountId] <Int64>] [<CommonParameters>]
+### Index (Default)
+
+```
+Get-RocketCyberDefender [[-AccountId] <long>]
 ```
 
+## ALIASES
+
+This cmdlet has the following aliases,
+  - Get-RCDefender
+
 ## DESCRIPTION
+
 The Get-RocketCyberDefender cmdlet gets an accounts defender information
 from the RocketCyber API
 
 This includes various health & risk values
 
+The Get-RocketCyberDefender cmdlet invokes the GET method of the /v3/defender endpoint
+
 ## EXAMPLES
 
 ### EXAMPLE 1
+
 ```powershell
 Get-RocketCyberDefender
 ```
 
-Gets defender information all accounts accessible
-by the key
+Gets defender information from all accounts accessible
+by the API key
 
 ### EXAMPLE 2
+
 ```powershell
 Get-RocketCyberDefender -AccountId 12345
 ```
@@ -45,34 +60,49 @@ Gets defender information from account 12345
 ## PARAMETERS
 
 ### -AccountId
+
 The account ID to pull data for
 
 If not provided, data will be pulled for all accounts
-accessible by the key
+accessible by the API key
 
 ```yaml
-Type: Int64
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 1
-Default value: 0
-Accept pipeline input: False
-Accept wildcard characters: False
+Type: System.Int64
+DefaultValue: 0
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: false
+  ValueFromPipeline: true
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
+
+### System.Int64
+
+{{ Fill in the Description }}
 
 ## OUTPUTS
 
 ## NOTES
-N\A
+
+Endpoint : GET /v3/defender
+
 
 ## RELATED LINKS
 
-[https://celerium.github.io/Celerium.RocketCyber/site/Defender/Get-RocketCyberDefender.html](https://celerium.github.io/Celerium.RocketCyber/site/Defender/Get-RocketCyberDefender.html)
-
+- [](https://celerium.github.io/Celerium.RocketCyber/site/Defender/Get-RocketCyberDefender.html)

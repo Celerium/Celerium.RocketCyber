@@ -12,9 +12,9 @@
 
     .PARAMETER APIEndPoint
         Define what RocketCyber endpoint to connect to.
-        The default is https://api-us.rocketcyber.com/v3/account
+        The default is https://api-us.rocketcyber.com
 
-    .PARAMETER id
+    .PARAMETER AccountId
         Data will be retrieved from this account id.
 
     .PARAMETER Report
@@ -24,17 +24,17 @@
         Switch statement to open the report folder after the script runs.
 
     .EXAMPLE
-        Get-RocketCyberCustomersReport -ApiKey 12345 -id 12345
+        Get-RocketCyberCustomersReport -ApiKey 12345 -AccountId 12345
 
         Gets all Customers from the RocketCyber API and sends the data to a CSV file.
 
     .EXAMPLE
-        Get-RocketCyberCustomersReport -ApiKey 12345 -id 12345 -Report HTML
+        Get-RocketCyberCustomersReport -ApiKey 12345 -AccountId 12345 -Report HTML
 
         Gets all Customers from the RocketCyber API and sends the data to a HTML file.
 
     .EXAMPLE
-        Get-RocketCyberCustomersReport -ApiKey 12345 -id 12345 -Report All
+        Get-RocketCyberCustomersReport -ApiKey 12345 -AccountId 12345 -Report All
 
         Gets all customers from the RocketCyber API and sends the data to both a CSV & HTML file.
 
@@ -47,21 +47,22 @@
         https://api-doc.rocketcyber.com
 #>
 
-#Requires -Version 5.0
+#Requires -Version 5.1
 
 #Region    [ Parameters ]
 
     [CmdletBinding()]
     param(
         [Parameter(Mandatory=$True)]
-        $APIKEY,
+        [string]$ApiKey,
 
         [Parameter(Mandatory=$false)]
-        $APIEndpoint = 'https://api-us.rocketcyber.com/v3/account',
+        [string]$APIEndpoint = 'https://api-us.rocketcyber.com',
 
         [Parameter(Mandatory = $true)]
-        [ValidateRange(1, [int]::MaxValue)]
-        [Int64]$id,
+        [ValidateRange(1, [int64]::MaxValue)]
+        [Alias('id')]
+        [Int64]$AccountId,
 
         [Parameter(Mandatory=$false)]
         [ValidateSet('All','CSV','HTML')]
@@ -92,12 +93,12 @@ Write-Output "Start - $(Get-Date -Format yyyy-MM-dd-HH:mm)"
             Install-PackageProvider -Name NuGet -Confirm:$False
         }
 
-        If(Get-Module -ListAvailable -Name Celerium.RocketCyber) {
-            Import-module Celerium.RocketCyber -ErrorAction Stop
+        If (Get-Module -ListAvailable -Name Celerium.RocketCyber | Where-Object { $_.Version -ge [version]"2.0.0" }) {
+            Import-Module Celerium.RocketCyber -MinimumVersion 2.0.0 -ErrorAction Stop
         }
         Else {
-            Install-Module Celerium.RocketCyber -Force -ErrorAction Stop
-            Import-Module Celerium.RocketCyber -ErrorAction Stop
+            Install-Module Celerium.RocketCyber -MinimumVersion 2.0.0 -Scope CurrentUser -Force -ErrorAction Stop
+            Import-Module Celerium.RocketCyber -MinimumVersion 2.0.0 -ErrorAction Stop
         }
     }
     Catch {
@@ -106,8 +107,8 @@ Write-Output "Start - $(Get-Date -Format yyyy-MM-dd-HH:mm)"
     }
 
     #Settings RocketCyber login information
-    Add-RocketCyberBaseUri -BaseUri $APIEndpoint
-    Add-RocketCyberApiKey $ApiKey -ErrorAction Stop
+    Add-RocketCyberBaseURI -BaseURI $APIEndpoint
+    Add-RocketCyberAPIKey -ApiKey $ApiKey -ErrorAction Stop
 
 
 
@@ -140,22 +141,24 @@ Write-Output " - (1/3) - $(Get-Date -Format MM-dd-HH:mm) - Getting Customers fro
 
     #Customize the results
         Try{
-            $RocketCyberCustomers = Get-RocketCyberCustomers -id $id
+            $RocketCyberCustomers = (Get-RocketCyberAccount -AccountId $AccountId -Details).customers
 
             $RocketCyberCustomerResults = ForEach ($Customer in $RocketCyberCustomers) {
-                $CustomerId = ($Customer.Path).Split('.')[$($Customer.Path.Split('.').Count-1)]
+                $CustomerPath = if ($Customer.accountPath) { "$($Customer.accountPath)" } else { "$($Customer.path)" }
+                $CustomerId = if ($Customer.id) { $Customer.id } else { $CustomerPath.Split('.')[-1] }
 
-                $CustomerFirewalls = (Get-RocketCyberFirewall -id $CustomerId).data
-                $CustomerAgents = (Get-RocketCyberAgents -id $CustomerId).data
+                # Only the totalCount is needed, so a single item is requested
+                $CustomerFirewalls = (Get-RocketCyberFirewall -AccountId $CustomerId -PageSize 1).totalCount
+                $CustomerAgents = (Get-RocketCyberAgent -AccountId $CustomerId -PageSize 1).totalCount
 
                 $Customer | Select-Object `
-                @{Name='Status';Expression={$_.Status}}, `
-                @{Name='customerName';Expression={$_.Name}}, `
+                @{Name='Status';Expression={$_.status}}, `
+                @{Name='customerName';Expression={$_.name}}, `
                 @{Name='customerId';Expression={$CustomerId}}, `
-                @{Name='accountPath';Expression={$_.Path}}, `
+                @{Name='accountPath';Expression={$CustomerPath}}, `
                 @{Name='Type';Expression={$_.type}}, `
-                @{Name='Firewalls';Expression={($CustomerFirewalls).Count}}, `
-                @{Name='Agents';Expression={($CustomerAgents).Count}}
+                @{Name='Firewalls';Expression={[int]$CustomerFirewalls}}, `
+                @{Name='Agents';Expression={[int]$CustomerAgents}}
             }
         }
         Catch{

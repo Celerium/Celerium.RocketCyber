@@ -1,88 +1,91 @@
 function ConvertTo-RocketCyberQueryString {
 <#
     .SYNOPSIS
-        Converts uri filter parameters
+        Converts uri filter parameters into a query string
 
     .DESCRIPTION
-        The Invoke-RocketCyberRequest cmdlet converts & formats uri filter parameters
-        from a function which are later used to make the full resource uri for
-        an API call
+        The ConvertTo-RocketCyberQueryString cmdlet converts & formats a hashtable
+        of parameters into a url encoded query string that is later appended to
+        the resource uri of an API call
 
-        This is an internal helper function the ties in directly with the
-        Invoke-RocketCyberRequest & any public functions that define parameters
+        This is an internal helper function that is used by Invoke-RocketCyberRequest
+
+        Conversion rules:
+            - $null values are skipped
+            - Arrays are sent as repeated key\value pairs (accountId=1&accountId=2)
+              which is the format the RocketCyber API uses for multiple values
+            - Dates are converted to UTC and formatted as yyyy-MM-ddTHH:mm:ss.fffZ
+            - Booleans & switches are sent as lowercase true\false
 
     .PARAMETER UriFilter
-        Hashtable of values to combine a functions parameters with
-        the ResourceUri parameter
-
-        This allows for the full uri query to occur
-
-    .PARAMETER ResourceUri
-        Defines the short resource uri (url) to use when creating the API call
+        Hashtable of query string parameters
 
     .EXAMPLE
-        ConvertTo-RocketCyberQueryString -UriFilter $UriFilter -ResourceUri '/account'
+        ConvertTo-RocketCyberQueryString -UriFilter @{ pageSize = 10; accountId = 1,2 }
 
-        Example: (From public function)
-            $UriFilter = @{}
+        Returns 'accountId=1&accountId=2&pageSize=10'
 
-            ForEach ( $Key in $PSBoundParameters.GetEnumerator() ) {
-                if( $excludedParameters -contains $Key.Key ) {$null}
-                else{ $UriFilter += @{ $Key.Key = $Key.Value } }
-            }
+    .EXAMPLE
+        ConvertTo-RocketCyberQueryString -UriFilter @{ details = $true }
 
-            1x key = https://api-us.rocketcyber.com/v3/account?AccountId=12345
-            2x key = https://api-us.rocketcyber.com/v3/account?AccountId=12345&details=True
+        Returns 'details=true'
 
     .NOTES
-        N\A
+        N/A
 
     .LINK
         https://celerium.github.io/Celerium.RocketCyber/site/Internal/ConvertTo-RocketCyberQueryString.html
-
 #>
 
-    [CmdletBinding(DefaultParameterSetName = 'Convert')]
-    [alias("ConvertTo-RCQueryString")]
-    param(
+    [CmdletBinding()]
+    [Alias('ConvertTo-RCQueryString')]
+    [OutputType([string])]
+    param (
         [Parameter(Mandatory = $false, ValueFromPipeline = $true)]
-        [hashtable]$UriFilter,
-
-        [Parameter(Mandatory = $true)]
-        [String]$ResourceUri
+        [hashtable]$UriFilter
     )
 
-    begin {}
+    begin {
+
+        function ConvertTo-QueryValue {
+            param ($Value)
+
+            if ($Value -is [System.Management.Automation.SwitchParameter]) { $Value = $Value.IsPresent }
+
+            if ($Value -is [bool]) { return $Value.ToString().ToLowerInvariant() }
+
+            if ($Value -is [datetime]) {
+                return $Value.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture)
+            }
+
+            return [System.Convert]::ToString($Value, [System.Globalization.CultureInfo]::InvariantCulture)
+        }
+
+    }
 
     process {
 
-        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] ParameterSet"
+        if (-not $UriFilter -or $UriFilter.Count -eq 0) { return '' }
 
-        $QueryParameters = [System.Web.HttpUtility]::ParseQueryString([String]::Empty)
+        $Pairs = foreach ($Key in ($UriFilter.Keys | Sort-Object)) {
 
-        if ($UriFilter) {
+            $Value = $UriFilter[$Key]
+            if ($null -eq $Value) { continue }
 
-            foreach ( $Key in $UriFilter.GetEnumerator() ) {
+            $EncodedKey = [System.Uri]::EscapeDataString($Key)
 
-                if ( $Key.Value.GetType().IsArray ) {
-                    Write-Verbose "[ $($Key.Key) ] is an array parameter"
-                    foreach ($Value in $Key.Value) {
-                        $QueryParameters.Add($Key.Key, $Value)
-                    }
+            if ($Value -is [System.Collections.IEnumerable] -and $Value -isnot [string] -and $Value -isnot [System.Collections.IDictionary]) {
+                foreach ($Item in $Value) {
+                    if ($null -ne $Item) { "$EncodedKey=$([System.Uri]::EscapeDataString( (ConvertTo-QueryValue -Value $Item) ))" }
                 }
-                else{
-                    $QueryParameters.Add($Key.Key, $Key.Value)
-                }
-
+            }
+            else {
+                "$EncodedKey=$([System.Uri]::EscapeDataString( (ConvertTo-QueryValue -Value $Value) ))"
             }
 
         }
 
-        # Build the request and load it with the query string
-        $UriRequest        = [System.UriBuilder]($RocketCyberModuleBaseUri + $ResourceUri)
-        $UriRequest.Query  = $QueryParameters.ToString()
-
-        return $UriRequest
+        return (@($Pairs) -join '&')
 
     }
 

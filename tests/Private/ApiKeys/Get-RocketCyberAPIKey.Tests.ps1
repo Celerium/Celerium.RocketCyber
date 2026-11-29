@@ -1,158 +1,104 @@
 <#
-    .SYNOPSIS
-        Pester tests for the Celerium.RocketCyber ApiKeys functions
+.NOTES
+    Copyright 1990-2027 Celerium
 
-    .DESCRIPTION
-        Pester tests for the Celerium.RocketCyber ApiKeys functions
+    NAME: Get-RocketCyberAPIKey.Tests.ps1
+    Type: PowerShell
 
-    .PARAMETER ModuleName
-        The name of the local module to import
+        AUTHOR:  David Schulte
+        EMAIL:   celerium@Celerium.org
 
-    .PARAMETER Version
-        The version of the local module to import
+.SYNOPSIS
+    Pester tests for the Get-RocketCyberAPIKey function
 
-    .PARAMETER buildTarget
-        Which version of the module to run tests against
+.DESCRIPTION
+    Pester tests for the Get-RocketCyberAPIKey function
 
-        Allowed values:
-            'Built', 'NotBuilt'
+    Invoke-WebRequest & Invoke-RestMethod are mocked to throw, so no real API calls are ever made
 
-    .EXAMPLE
-        Invoke-Pester -Path .\Tests\Private\ApiKeys\Get-RocketCyberApiKey.Tests.ps1
+.PARAMETER ModuleName
+    The name of the local module to import
 
-        Runs a pester test and outputs simple results
+    Default value: Celerium.RocketCyber
 
-    .EXAMPLE
-        Invoke-Pester -Path .\Tests\Private\ApiKeys\Get-RocketCyberApiKey.Tests.ps1 -Output Detailed
+.PARAMETER Version
+    The version of the local module to import
 
-        Runs a pester test and outputs detailed results
+.PARAMETER BuildTarget
+    Which version of the module to run tests against
 
-    .INPUTS
-        N\A
+    Allowed values:
+        'built', 'notBuilt'
 
-    .OUTPUTS
-        N\A
+.EXAMPLE
+    .\build\Invoke-PesterTests.ps1 -Version 2.0.0
 
-    .NOTES
-        N\A
-
-    .LINK
-        https://celerium.org
+.LINK
+    https://celerium.org
 
 #>
 
-<############################################################################################
-                                        Code
-############################################################################################>
 #Requires -Version 5.1
-#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.5.0' }
+#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='6.0.0' }
 
-#Region     [ Parameters ]
-
-#Available in Discovery & Run
 [CmdletBinding()]
 param (
-    [Parameter(Mandatory = $false) ]
+    [Parameter(Mandatory = $false)]
     [ValidateNotNullOrEmpty()]
-    [String]$ModuleName = 'Celerium.RocketCyber',
+    [string]$ModuleName = 'Celerium.RocketCyber',
 
     [Parameter(Mandatory=$true)]
     [ValidateNotNullOrEmpty()]
-    [String]$Version,
+    [string]$Version,
 
     [Parameter(Mandatory=$true)]
-    [ValidateSet('Built','NotBuilt')]
+    [ValidateSet('built','notBuilt')]
     [string]$BuildTarget
 )
 
-#EndRegion  [ Parameters ]
+BeforeDiscovery {
+    $PesterTestName = (Get-Item -Path $PSCommandPath).Name
+    $CommandName    = $PesterTestName -replace '.Tests.ps1',''
+}
 
-#Region     [ Prerequisites ]
+BeforeAll {
 
-#Available inside It but NOT Describe or Context
-    BeforeAll {
+    $TestsPath = $PSScriptRoot
+    while ($TestsPath -and -not (Test-Path -Path (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1'))) { $TestsPath = Split-Path -Path $TestsPath -Parent }
+    . (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1')
 
-        if ($IsWindows -or $PSEdition -eq 'Desktop') {
-            $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('\tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
-        else{
-            $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('/tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
+    Import-TestModule -ModuleName $ModuleName -Version $Version -BuildTarget $BuildTarget
+    Add-FakeHttpException
 
-        switch ($BuildTarget) {
-            'Built'     { $ModulePath = Join-Path -Path $RootPath -ChildPath "\build\$ModuleName\$Version" }
-            'NotBuilt'  { $ModulePath = Join-Path -Path $RootPath -ChildPath "$ModuleName" }
-        }
+    # Safety net so that a test without its own mock can never make a real request
+    Mock Invoke-WebRequest -ModuleName $ModuleName { throw 'Unexpected un-mocked request' }
+    Mock Invoke-RestMethod -ModuleName $ModuleName { throw 'Unexpected un-mocked request' }
+    Mock Start-Sleep -ModuleName $ModuleName {}
 
-        if (Get-Module -Name $ModuleName) {
-            Remove-Module -Name $ModuleName -Force
-        }
+}
 
-        $ModulePsd1 = Join-Path -Path $ModulePath -ChildPath "$ModuleName.psd1"
+AfterAll {
+    Remove-TestModule -ModuleName $ModuleName
+}
 
-        Import-Module -Name $ModulePsd1 -ErrorAction Stop -ErrorVariable moduleError *> $null
-
-        if ($ModuleError) {
-            $ModuleError
-            exit 1
-        }
-
-    }
-
-    AfterAll{
-
-        Remove-RocketCyberApiKey -WarningAction SilentlyContinue
-
-        if (Get-Module -Name $ModuleName) {
-            Remove-Module -Name $ModuleName -Force
-        }
-
-    }
-
-#Available in Describe and Context but NOT It
-#Can be used in [ It ] with [ -TestCases @{ VariableName = $VariableName } ]
-    BeforeDiscovery{
-
-        $PesterTestName = (Get-Item -Path $PSCommandPath).Name
-        $CommandName = $PesterTestName -replace '.Tests.ps1',''
-
-    }
-
-#EndRegion  [ Prerequisites ]
-
-Describe "Testing [ $CommandName ] function with [ $PesterTestName ]" -Tag @('ApiKeys') {
-
+Describe "Testing [ $CommandName ] function with [ $PesterTestName ]" -Tag @('apiKeys') {
     Context "[ $CommandName ] testing function" {
 
-        It "[ -ApiKey ] should accept input" {
-            Add-RocketCyberApiKey -ApiKey '12345'
-            Get-RocketCyberApiKey | Should -Not -BeNullOrEmpty
-        }
-
-        It "Pipeline  - [ -ApiKey ] should return a secure string" {
-            "Celerium.RocketCyberKey" | Add-RocketCyberApiKey
-            Get-RocketCyberApiKey | Should -BeOfType SecureString
-        }
-
-        It "Parameter - [ -ApiKey ] should return a secure string" {
-            Add-RocketCyberApiKey -ApiKey '12345'
-            Get-RocketCyberApiKey | Should -BeOfType SecureString
-        }
-
-        It "Using [ -AsPlainText ] should return [ -ApiKey ] as a string" {
-            Add-RocketCyberApiKey -ApiKey '12345'
-            Get-RocketCyberApiKey -AsPlainText | Should -BeOfType String
+        It "Should return a SecureString by default" {
+            Add-RocketCyberAPIKey -ApiKey '12345'
+            Get-RocketCyberAPIKey | Should -BeOfType [securestring]
         }
 
         It "Using [ -AsPlainText ] should return the API key entered" {
-            Add-RocketCyberApiKey -ApiKey '12345'
-            Get-RocketCyberApiKey -AsPlainText | Should -Be '12345'
+            Add-RocketCyberAPIKey -ApiKey '12345'
+            Get-RocketCyberAPIKey -AsPlainText | Should -BeOfType [string]
+            Get-RocketCyberAPIKey -AsPlainText | Should -Be '12345'
         }
 
-        It "If [ -ApiKey ] is empty it should throw a warning" {
-            Remove-RocketCyberApiKey
-            Get-RocketCyberApiKey -WarningAction SilentlyContinue -WarningVariable apiKeyWarning
-            [bool]$apiKeyWarning | Should -BeTrue
+        It "If the API key is not set a warning should be thrown" {
+            Remove-RocketCyberAPIKey -WarningAction SilentlyContinue
+            Get-RocketCyberAPIKey -WarningAction SilentlyContinue -WarningVariable ApiKeyWarning
+            [bool]$ApiKeyWarning | Should -BeTrue
         }
 
     }

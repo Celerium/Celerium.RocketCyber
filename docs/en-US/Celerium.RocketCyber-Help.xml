@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<helpItems xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:maml="http://schemas.microsoft.com/maml/2004/10" schema="maml" xmlns="http://msh">
+<helpItems xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" schema="maml" xmlns="http://msh">
   <command:command>
     <command:details>
       <command:name>Add-RocketCyberAPIKey</command:name>
@@ -21,7 +21,7 @@ RocketCyber API keys are created in the RocketCyber web interface
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Add-RocketCyberAPIKey</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>ApiKey</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -32,7 +32,7 @@ RocketCyber API keys are created in the RocketCyber web interface
       </command:syntaxItem>
       <command:syntaxItem>
         <maml:name>Add-RocketCyberAPIKey</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>ApiKeySecureString</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">securestring</command:parameterValue>
@@ -43,7 +43,7 @@ RocketCyber API keys are created in the RocketCyber web interface
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>ApiKey</maml:name>
         <maml:description>
           <maml:para>Defines your API key as plain text</maml:para>
@@ -55,7 +55,7 @@ you to enter the API key which will be stored as a SecureString</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>ApiKeySecureString</maml:name>
         <maml:description>
           <maml:para>Input a SecureString object containing the API key</maml:para>
@@ -164,7 +164,7 @@ such as https://api-us.rocketcyber.com/v3 is also accepted</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Add-RocketCyberBaseURI</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>BaseURI</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -175,7 +175,7 @@ such as https://api-us.rocketcyber.com/v3 is also accepted</maml:para>
       </command:syntaxItem>
       <command:syntaxItem>
         <maml:name>Add-RocketCyberBaseURI</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>DataCenter</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -186,7 +186,7 @@ such as https://api-us.rocketcyber.com/v3 is also accepted</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>BaseURI</maml:name>
         <maml:description>
           <maml:para>Sets the base URI for the RocketCyber API connection</maml:para>
@@ -198,7 +198,7 @@ such as https://api-us.rocketcyber.com/v3 is also accepted</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>DataCenter</maml:name>
         <maml:description>
           <maml:para>Defines the data center to use, which sets a predefined base URI</maml:para>
@@ -304,7 +304,7 @@ Conversion rules:
     <command:syntax>
       <command:syntaxItem>
         <maml:name>ConvertTo-RocketCyberQueryString</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>UriFilter</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
@@ -315,7 +315,7 @@ Conversion rules:
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>UriFilter</maml:name>
         <maml:description>
           <maml:para>Hashtable of query string parameters</maml:para>
@@ -410,7 +410,7 @@ On Linux &amp; macOS the SecureString is NOT encrypted, it is recommended to use
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Export-RocketCyberModuleSettings</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="RocketCyberConfPath" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="RocketCyberConfPath">
           <maml:name>RocketCyberConfigPath</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -418,7 +418,7 @@ On Linux &amp; macOS the SecureString is NOT encrypted, it is recommended to use
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="RocketCyberConfFile" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="RocketCyberConfFile">
           <maml:name>RocketCyberConfigFile</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -429,7 +429,7 @@ On Linux &amp; macOS the SecureString is NOT encrypted, it is recommended to use
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="1" aliases="RocketCyberConfFile" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="RocketCyberConfFile">
         <maml:name>RocketCyberConfigFile</maml:name>
         <maml:description>
           <maml:para>Define the name of the RocketCyber configuration file</maml:para>
@@ -441,7 +441,7 @@ On Linux &amp; macOS the SecureString is NOT encrypted, it is recommended to use
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="RocketCyberConfPath" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="RocketCyberConfPath">
         <maml:name>RocketCyberConfigPath</maml:name>
         <maml:description>
           <maml:para>Define the location to store the RocketCyber configuration file</maml:para>
@@ -520,7 +520,7 @@ The Get-RocketCyberAccount cmdlet invokes the GET method of the /v3/account endp
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberAccount</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>AccountId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long</command:parameterValue>
@@ -528,7 +528,7 @@ The Get-RocketCyberAccount cmdlet invokes the GET method of the /v3/account endp
             <maml:name>System.Int64</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Details</maml:name>
           <maml:description />
           <dev:type>
@@ -538,7 +538,7 @@ The Get-RocketCyberAccount cmdlet invokes the GET method of the /v3/account endp
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>AccountId</maml:name>
         <maml:description>
           <maml:para>The account ID to pull data for</maml:para>
@@ -550,7 +550,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Int64</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Details</maml:name>
         <maml:description>
           <maml:para>Should additional details for each sub-account be displayed
@@ -646,7 +646,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberAgent</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AccountId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long[]</command:parameterValue>
@@ -654,7 +654,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.Int64[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>ID</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -662,7 +662,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Hostname</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -670,7 +670,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>IP</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -678,7 +678,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Created</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -686,7 +686,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>OS</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -694,7 +694,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Version</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -702,7 +702,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Connectivity</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -710,14 +710,14 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Config</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Page</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -725,7 +725,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>PageSize</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -733,7 +733,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Sort</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -741,7 +741,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AllResults</maml:name>
           <maml:description />
           <dev:type>
@@ -751,7 +751,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
       </command:syntaxItem>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberAgent</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AccountId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long[]</command:parameterValue>
@@ -759,7 +759,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.Int64[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>ID</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -767,7 +767,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Hostname</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -775,7 +775,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>IP</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -783,7 +783,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>StartDate</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
@@ -791,7 +791,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.DateTime</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>EndDate</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
@@ -799,7 +799,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.DateTime</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>OS</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -807,7 +807,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Version</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -815,7 +815,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Connectivity</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -823,14 +823,14 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Config</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Page</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -838,7 +838,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>PageSize</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -846,7 +846,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Sort</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -854,7 +854,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AllResults</maml:name>
           <maml:description />
           <dev:type>
@@ -864,7 +864,7 @@ The Get-RocketCyberAgent cmdlet invokes the GET method of the /v3/agents endpoin
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="Named" aliases="none">
         <maml:name>AccountId</maml:name>
         <maml:description>
           <maml:para>The account ID associated to the device</maml:para>
@@ -877,7 +877,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Int64[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AllResults</maml:name>
         <maml:description>
           <maml:para>Returns all items from an endpoint by requesting every page of the results</maml:para>
@@ -886,7 +886,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Config</maml:name>
         <maml:description>
           <maml:para>Includes the config object in the response</maml:para>
@@ -895,7 +895,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Connectivity</maml:name>
         <maml:description>
           <maml:para>The connectivity status of the agent</maml:para>
@@ -908,7 +908,7 @@ accessible by the API key</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Created</maml:name>
         <maml:description>
           <maml:para>The date range for when agents were created</maml:para>
@@ -926,7 +926,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>EndDate</maml:name>
         <maml:description>
           <maml:para>The friendly end date for when agents were created</maml:para>
@@ -940,7 +940,7 @@ required to use this parameter</maml:para>
           <maml:name>System.DateTime</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Hostname</maml:name>
         <maml:description>
           <maml:para>The device hostname</maml:para>
@@ -951,7 +951,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>ID</maml:name>
         <maml:description>
           <maml:para>The agent ID</maml:para>
@@ -962,7 +962,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>IP</maml:name>
         <maml:description>
           <maml:para>The IP address tied to the device</maml:para>
@@ -973,7 +973,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>OS</maml:name>
         <maml:description>
           <maml:para>The OS used by the device</maml:para>
@@ -987,7 +987,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Page</maml:name>
         <maml:description>
           <maml:para>The target page of data</maml:para>
@@ -1000,7 +1000,7 @@ and which items to return</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>PageSize</maml:name>
         <maml:description>
           <maml:para>The number of items to return from the data set</maml:para>
@@ -1011,7 +1011,7 @@ and which items to return</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Sort</maml:name>
         <maml:description>
           <maml:para>The sort order for the items queried</maml:para>
@@ -1026,7 +1026,7 @@ and which items to return</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>StartDate</maml:name>
         <maml:description>
           <maml:para>The friendly start date for when agents were created</maml:para>
@@ -1040,7 +1040,7 @@ required to use this parameter</maml:para>
           <maml:name>System.DateTime</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Version</maml:name>
         <maml:description>
           <maml:para>The agent version</maml:para>
@@ -1162,7 +1162,7 @@ the global variable and returns it as a SecureString</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberAPIKey</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AsPlainText</maml:name>
           <maml:description />
           <dev:type>
@@ -1172,7 +1172,7 @@ the global variable and returns it as a SecureString</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AsPlainText</maml:name>
         <maml:description>
           <maml:para>Decrypt and return the API key in plain text</maml:para>
@@ -1247,7 +1247,7 @@ The Get-RocketCyberApp cmdlet invokes the GET method of the /v3/apps endpoint</m
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberApp</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>AccountId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long</command:parameterValue>
@@ -1255,7 +1255,7 @@ The Get-RocketCyberApp cmdlet invokes the GET method of the /v3/apps endpoint</m
             <maml:name>System.Int64</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Status</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1263,7 +1263,7 @@ The Get-RocketCyberApp cmdlet invokes the GET method of the /v3/apps endpoint</m
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>Sort</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1271,7 +1271,7 @@ The Get-RocketCyberApp cmdlet invokes the GET method of the /v3/apps endpoint</m
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
           <maml:name>Order</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1282,7 +1282,7 @@ The Get-RocketCyberApp cmdlet invokes the GET method of the /v3/apps endpoint</m
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>AccountId</maml:name>
         <maml:description>
           <maml:para>The account ID to pull data for</maml:para>
@@ -1294,7 +1294,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Int64</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
         <maml:name>Order</maml:name>
         <maml:description>
           <maml:para>The order of the sort, used with the Sort parameter</maml:para>
@@ -1307,7 +1307,7 @@ accessible by the API key</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>Sort</maml:name>
         <maml:description>
           <maml:para>The apps will be sorted based on this property</maml:para>
@@ -1320,7 +1320,7 @@ accessible by the API key</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Status</maml:name>
         <maml:description>
           <maml:para>The type of apps to request</maml:para>
@@ -1471,7 +1471,7 @@ The Get-RocketCyberDefender cmdlet invokes the GET method of the /v3/defender en
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberDefender</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>AccountId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long</command:parameterValue>
@@ -1482,7 +1482,7 @@ The Get-RocketCyberDefender cmdlet invokes the GET method of the /v3/defender en
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>AccountId</maml:name>
         <maml:description>
           <maml:para>The account ID to pull data for</maml:para>
@@ -1571,7 +1571,7 @@ Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberEvent</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AppId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -1579,7 +1579,7 @@ Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Verdict</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -1587,7 +1587,7 @@ Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes 
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AccountId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long[]</command:parameterValue>
@@ -1595,7 +1595,7 @@ Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes 
             <maml:name>System.Int64[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>UserId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long</command:parameterValue>
@@ -1603,7 +1603,7 @@ Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes 
             <maml:name>System.Int64</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>DeviceId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1611,7 +1611,7 @@ Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Details</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1619,7 +1619,7 @@ Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Dates</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1627,14 +1627,14 @@ Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Config</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Page</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -1642,7 +1642,7 @@ Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>PageSize</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -1650,7 +1650,7 @@ Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes 
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Sort</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -1658,7 +1658,7 @@ Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes 
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AllResults</maml:name>
           <maml:description />
           <dev:type>
@@ -1668,14 +1668,14 @@ Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes 
       </command:syntaxItem>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberEvent</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>EventSummary</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AccountId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long[]</command:parameterValue>
@@ -1686,7 +1686,7 @@ Parameter set [ IndexByEventSummary ] - The Get-RocketCyberEvent cmdlet invokes 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="Named" aliases="none">
         <maml:name>AccountId</maml:name>
         <maml:description>
           <maml:para>The account ID associated to the event</maml:para>
@@ -1699,7 +1699,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Int64[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AllResults</maml:name>
         <maml:description>
           <maml:para>Returns all items from an endpoint by requesting every page of the results</maml:para>
@@ -1708,7 +1708,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AppId</maml:name>
         <maml:description>
           <maml:para>The app ID</maml:para>
@@ -1718,7 +1718,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Config</maml:name>
         <maml:description>
           <maml:para>Includes the config object in the response</maml:para>
@@ -1727,7 +1727,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Dates</maml:name>
         <maml:description>
           <maml:para>The date range for event detections</maml:para>
@@ -1744,7 +1744,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Details</maml:name>
         <maml:description>
           <maml:para>This parameter allows users to target specific attributes within the details object</maml:para>
@@ -1758,7 +1758,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>DeviceId</maml:name>
         <maml:description>
           <maml:para>The device ID associated to the event</maml:para>
@@ -1768,7 +1768,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>EventSummary</maml:name>
         <maml:description>
           <maml:para>Shows a summary of events for each app</maml:para>
@@ -1778,7 +1778,7 @@ required to use this parameter</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Page</maml:name>
         <maml:description>
           <maml:para>The target page of data</maml:para>
@@ -1791,7 +1791,7 @@ and which items to return</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>PageSize</maml:name>
         <maml:description>
           <maml:para>The number of items to return from the data set</maml:para>
@@ -1802,7 +1802,7 @@ and which items to return</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Sort</maml:name>
         <maml:description>
           <maml:para>The sort order for the items queried</maml:para>
@@ -1817,7 +1817,7 @@ and which items to return</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>UserId</maml:name>
         <maml:description>
           <maml:para>The RocketCyber user ID, when defined timezone conversions are performed</maml:para>
@@ -1827,7 +1827,7 @@ and which items to return</maml:para>
           <maml:name>System.Int64</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Verdict</maml:name>
         <maml:description>
           <maml:para>The verdict of the event</maml:para>
@@ -1955,7 +1955,7 @@ The Get-RocketCyberFirewall cmdlet invokes the GET method of the /v3/firewalls e
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberFirewall</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>AccountId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long[]</command:parameterValue>
@@ -1963,7 +1963,7 @@ The Get-RocketCyberFirewall cmdlet invokes the GET method of the /v3/firewalls e
             <maml:name>System.Int64[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>DeviceId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1971,7 +1971,7 @@ The Get-RocketCyberFirewall cmdlet invokes the GET method of the /v3/firewalls e
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>IPAddress</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1979,7 +1979,7 @@ The Get-RocketCyberFirewall cmdlet invokes the GET method of the /v3/firewalls e
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
           <maml:name>MACAddress</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -1987,7 +1987,7 @@ The Get-RocketCyberFirewall cmdlet invokes the GET method of the /v3/firewalls e
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="4" aliases="none">
           <maml:name>Type</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -1995,7 +1995,7 @@ The Get-RocketCyberFirewall cmdlet invokes the GET method of the /v3/firewalls e
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="5" aliases="none">
           <maml:name>Page</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2003,7 +2003,7 @@ The Get-RocketCyberFirewall cmdlet invokes the GET method of the /v3/firewalls e
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="6" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="6" aliases="none">
           <maml:name>PageSize</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2011,7 +2011,7 @@ The Get-RocketCyberFirewall cmdlet invokes the GET method of the /v3/firewalls e
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="7" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="7" aliases="none">
           <maml:name>Sort</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -2019,21 +2019,21 @@ The Get-RocketCyberFirewall cmdlet invokes the GET method of the /v3/firewalls e
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Counters</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Config</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AllResults</maml:name>
           <maml:description />
           <dev:type>
@@ -2043,7 +2043,7 @@ The Get-RocketCyberFirewall cmdlet invokes the GET method of the /v3/firewalls e
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>AccountId</maml:name>
         <maml:description>
           <maml:para>The account ID associated to the device</maml:para>
@@ -2056,7 +2056,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Int64[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AllResults</maml:name>
         <maml:description>
           <maml:para>Returns all items from an endpoint by requesting every page of the results</maml:para>
@@ -2065,7 +2065,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Config</maml:name>
         <maml:description>
           <maml:para>Includes the config object in the response</maml:para>
@@ -2074,7 +2074,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Counters</maml:name>
         <maml:description>
           <maml:para>Flag to include additional firewall counter data</maml:para>
@@ -2083,7 +2083,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>DeviceId</maml:name>
         <maml:description>
           <maml:para>The device ID tied to the device</maml:para>
@@ -2093,7 +2093,7 @@ accessible by the API key</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>IPAddress</maml:name>
         <maml:description>
           <maml:para>The IP address tied to the device</maml:para>
@@ -2107,7 +2107,7 @@ IP address information</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
         <maml:name>MACAddress</maml:name>
         <maml:description>
           <maml:para>The MAC address tied to the device</maml:para>
@@ -2120,7 +2120,7 @@ IP address information</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="5" aliases="none">
         <maml:name>Page</maml:name>
         <maml:description>
           <maml:para>The target page of data</maml:para>
@@ -2133,7 +2133,7 @@ and which items to return</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="6" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="6" aliases="none">
         <maml:name>PageSize</maml:name>
         <maml:description>
           <maml:para>The number of items to return from the data set</maml:para>
@@ -2144,7 +2144,7 @@ and which items to return</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="7" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="7" aliases="none">
         <maml:name>Sort</maml:name>
         <maml:description>
           <maml:para>The sort order for the items queried</maml:para>
@@ -2159,7 +2159,7 @@ and which items to return</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="4" aliases="none">
         <maml:name>Type</maml:name>
         <maml:description>
           <maml:para>The type of device</maml:para>
@@ -2269,7 +2269,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberIncident</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>ID</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int[]</command:parameterValue>
@@ -2277,7 +2277,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
             <maml:name>System.Int32[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Title</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -2285,7 +2285,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>AccountId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long[]</command:parameterValue>
@@ -2293,7 +2293,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
             <maml:name>System.Int64[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
           <maml:name>Description</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -2301,7 +2301,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="4" aliases="none">
           <maml:name>Remediation</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2309,7 +2309,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="5" aliases="none">
           <maml:name>ResolvedAt</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2317,7 +2317,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="6" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="6" aliases="none">
           <maml:name>CreatedAt</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2325,7 +2325,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="7" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="7" aliases="none">
           <maml:name>PublishedAt</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2333,7 +2333,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="8" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="8" aliases="none">
           <maml:name>Status</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -2341,7 +2341,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="9" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="9" aliases="none">
           <maml:name>Page</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2349,7 +2349,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="10" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="10" aliases="none">
           <maml:name>PageSize</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2357,7 +2357,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="11" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="11" aliases="none">
           <maml:name>Sort</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -2365,7 +2365,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="12" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="12" aliases="none">
           <maml:name>Order</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2373,14 +2373,14 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Config</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AllResults</maml:name>
           <maml:description />
           <dev:type>
@@ -2390,7 +2390,7 @@ The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents e
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="2" aliases="none">
         <maml:name>AccountId</maml:name>
         <maml:description>
           <maml:para>The account ID associated to the incident</maml:para>
@@ -2403,7 +2403,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Int64[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AllResults</maml:name>
         <maml:description>
           <maml:para>Returns all items from an endpoint by requesting every page of the results</maml:para>
@@ -2412,7 +2412,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Config</maml:name>
         <maml:description>
           <maml:para>Includes the config object in the response</maml:para>
@@ -2421,7 +2421,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="6" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="6" aliases="none">
         <maml:name>CreatedAt</maml:name>
         <maml:description>
           <maml:para>This returns incidents created between the start and end date</maml:para>
@@ -2438,7 +2438,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
         <maml:name>Description</maml:name>
         <maml:description>
           <maml:para>The description of the incident</maml:para>
@@ -2451,7 +2451,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>ID</maml:name>
         <maml:description>
           <maml:para>The RocketCyber incident ID</maml:para>
@@ -2462,7 +2462,7 @@ required to use this parameter</maml:para>
           <maml:name>System.Int32[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="12" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="12" aliases="none">
         <maml:name>Order</maml:name>
         <maml:description>
           <maml:para>The order of the sort when the Sort parameter does not define one</maml:para>
@@ -2474,7 +2474,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="9" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="9" aliases="none">
         <maml:name>Page</maml:name>
         <maml:description>
           <maml:para>The target page of data</maml:para>
@@ -2487,7 +2487,7 @@ and which items to return</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="10" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="10" aliases="none">
         <maml:name>PageSize</maml:name>
         <maml:description>
           <maml:para>The number of items to return from the data set</maml:para>
@@ -2498,7 +2498,7 @@ and which items to return</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="7" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="7" aliases="none">
         <maml:name>PublishedAt</maml:name>
         <maml:description>
           <maml:para>This returns incidents published between the start and end date</maml:para>
@@ -2515,7 +2515,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="4" aliases="none">
         <maml:name>Remediation</maml:name>
         <maml:description>
           <maml:para>The remediation for the incident</maml:para>
@@ -2528,7 +2528,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="5" aliases="none">
         <maml:name>ResolvedAt</maml:name>
         <maml:description>
           <maml:para>This returns incidents resolved between the start and end date</maml:para>
@@ -2545,7 +2545,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="11" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="11" aliases="none">
         <maml:name>Sort</maml:name>
         <maml:description>
           <maml:para>The sort order for the items queried</maml:para>
@@ -2560,7 +2560,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="8" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="8" aliases="none">
         <maml:name>Status</maml:name>
         <maml:description>
           <maml:para>The type of incidents to request</maml:para>
@@ -2573,7 +2573,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Title</maml:name>
         <maml:description>
           <maml:para>The title of the incident</maml:para>
@@ -2710,7 +2710,7 @@ By default the configuration file is stored in the following location:
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberModuleSettings</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="RocketCyberConfPath" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="RocketCyberConfPath">
           <maml:name>RocketCyberConfigPath</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2718,7 +2718,7 @@ By default the configuration file is stored in the following location:
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="RocketCyberConfFile" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="RocketCyberConfFile">
           <maml:name>RocketCyberConfigFile</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2726,7 +2726,7 @@ By default the configuration file is stored in the following location:
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>OpenConfigFile</maml:name>
           <maml:description />
           <dev:type>
@@ -2736,7 +2736,7 @@ By default the configuration file is stored in the following location:
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="OpenConfFile" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="OpenConfFile">
         <maml:name>OpenConfigFile</maml:name>
         <maml:description>
           <maml:para>Opens the RocketCyber configuration file</maml:para>
@@ -2745,7 +2745,7 @@ By default the configuration file is stored in the following location:
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="RocketCyberConfFile" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="RocketCyberConfFile">
         <maml:name>RocketCyberConfigFile</maml:name>
         <maml:description>
           <maml:para>Define the name of the RocketCyber configuration file</maml:para>
@@ -2757,7 +2757,7 @@ By default the configuration file is stored in the following location:
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="RocketCyberConfPath" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="RocketCyberConfPath">
         <maml:name>RocketCyberConfigPath</maml:name>
         <maml:description>
           <maml:para>Define the location to store the RocketCyber configuration file</maml:para>
@@ -2839,7 +2839,7 @@ The Get-RocketCyberOffice cmdlet invokes the GET method of the /v3/office endpoi
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberOffice</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>AccountId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long[]</command:parameterValue>
@@ -2850,7 +2850,7 @@ The Get-RocketCyberOffice cmdlet invokes the GET method of the /v3/office endpoi
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>AccountId</maml:name>
         <maml:description>
           <maml:para>The account ID to pull data for</maml:para>
@@ -2953,7 +2953,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberReport</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>UserId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long</command:parameterValue>
@@ -2961,7 +2961,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.Int64</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>FileType</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2969,7 +2969,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>ItemType</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -2977,7 +2977,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
           <maml:name>AccountId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long[]</command:parameterValue>
@@ -2985,7 +2985,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.Int64[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="4" aliases="none">
           <maml:name>AppId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -2993,7 +2993,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="5" aliases="none">
           <maml:name>ID</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -3001,7 +3001,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="6" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="6" aliases="none">
           <maml:name>Title</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3009,7 +3009,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="7" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="7" aliases="none">
           <maml:name>Description</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3017,7 +3017,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="8" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="8" aliases="none">
           <maml:name>Remediation</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3025,7 +3025,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="9" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="9" aliases="none">
           <maml:name>CreatedAt</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3033,7 +3033,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="10" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="10" aliases="none">
           <maml:name>Dates</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3041,7 +3041,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="11" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="11" aliases="none">
           <maml:name>RuleName</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3049,7 +3049,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="12" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="12" aliases="none">
           <maml:name>IPAddress</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3057,7 +3057,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="13" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="13" aliases="none">
           <maml:name>DeviceId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3065,7 +3065,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="14" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="14" aliases="none">
           <maml:name>EventId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long</command:parameterValue>
@@ -3073,7 +3073,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.Int64</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="15" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="15" aliases="none">
           <maml:name>CreatorId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long</command:parameterValue>
@@ -3081,7 +3081,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
             <maml:name>System.Int64</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="16" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="16" aliases="none">
           <maml:name>SourceKey</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3092,7 +3092,7 @@ The Get-RocketCyberReport cmdlet invokes the GET method of the /v3/reportApi end
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="3" aliases="none">
         <maml:name>AccountId</maml:name>
         <maml:description>
           <maml:para>The account ID to pull data for</maml:para>
@@ -3105,7 +3105,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Int64[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="4" aliases="none">
         <maml:name>AppId</maml:name>
         <maml:description>
           <maml:para>The app ID, used with the events item type</maml:para>
@@ -3116,7 +3116,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="9" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="9" aliases="none">
         <maml:name>CreatedAt</maml:name>
         <maml:description>
           <maml:para>This returns items created between the start and end date</maml:para>
@@ -3133,7 +3133,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="15" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="15" aliases="none">
         <maml:name>CreatorId</maml:name>
         <maml:description>
           <maml:para>Filters the report by the ID of the user that created the item</maml:para>
@@ -3143,7 +3143,7 @@ required to use this parameter</maml:para>
           <maml:name>System.Int64</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="10" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="10" aliases="none">
         <maml:name>Dates</maml:name>
         <maml:description>
           <maml:para>The date range for event detections, used with the events item type</maml:para>
@@ -3158,7 +3158,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="7" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="7" aliases="none">
         <maml:name>Description</maml:name>
         <maml:description>
           <maml:para>Filters the report by description, used with the incidents item type</maml:para>
@@ -3170,7 +3170,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="13" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="13" aliases="none">
         <maml:name>DeviceId</maml:name>
         <maml:description>
           <maml:para>Filters the report by device ID</maml:para>
@@ -3180,7 +3180,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="14" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="14" aliases="none">
         <maml:name>EventId</maml:name>
         <maml:description>
           <maml:para>Filters the report by event ID, used with the events item type</maml:para>
@@ -3192,7 +3192,7 @@ required to use this parameter</maml:para>
           <maml:name>System.Int64</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>FileType</maml:name>
         <maml:description>
           <maml:para>The file type of the report</maml:para>
@@ -3204,7 +3204,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="5" aliases="none">
         <maml:name>ID</maml:name>
         <maml:description>
           <maml:para>Filters the report by item ID</maml:para>
@@ -3215,7 +3215,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="12" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="12" aliases="none">
         <maml:name>IPAddress</maml:name>
         <maml:description>
           <maml:para>Filters the report by IP address</maml:para>
@@ -3227,7 +3227,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>ItemType</maml:name>
         <maml:description>
           <maml:para>The type of items to include in the report</maml:para>
@@ -3239,7 +3239,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="8" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="8" aliases="none">
         <maml:name>Remediation</maml:name>
         <maml:description>
           <maml:para>Filters the report by remediation, used with the incidents item type</maml:para>
@@ -3251,7 +3251,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="11" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="11" aliases="none">
         <maml:name>RuleName</maml:name>
         <maml:description>
           <maml:para>Filters the report by rule name, used with the suppressionRules item type</maml:para>
@@ -3261,7 +3261,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="16" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="16" aliases="none">
         <maml:name>SourceKey</maml:name>
         <maml:description>
           <maml:para>The console report key that is sent as the source-key header</maml:para>
@@ -3273,7 +3273,7 @@ is rejected (401) by some accounts without it</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="6" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="6" aliases="none">
         <maml:name>Title</maml:name>
         <maml:description>
           <maml:para>Filters the report by title, used with the incidents item type</maml:para>
@@ -3285,7 +3285,7 @@ is rejected (401) by some accounts without it</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>UserId</maml:name>
         <maml:description>
           <maml:para>The ID of the RocketCyber user the report is created for</maml:para>
@@ -3381,7 +3381,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberSuppressionRule</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AccountId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long[]</command:parameterValue>
@@ -3389,7 +3389,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
             <maml:name>System.Int64[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>UserId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long</command:parameterValue>
@@ -3397,7 +3397,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
             <maml:name>System.Int64</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>RuleId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long[]</command:parameterValue>
@@ -3405,7 +3405,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
             <maml:name>System.Int64[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>RuleName</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -3413,7 +3413,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Status</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3421,7 +3421,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>StopDate</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3429,7 +3429,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>UpdatedAt</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3437,7 +3437,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>ModifiedBy</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long[]</command:parameterValue>
@@ -3445,14 +3445,14 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
             <maml:name>System.Int64[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Config</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Page</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -3460,7 +3460,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>PageSize</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
@@ -3468,7 +3468,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
             <maml:name>System.Int32</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Sort</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -3476,7 +3476,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AllResults</maml:name>
           <maml:description />
           <dev:type>
@@ -3486,7 +3486,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
       </command:syntaxItem>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberSuppressionRule</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>ID</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long</command:parameterValue>
@@ -3494,7 +3494,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
             <maml:name>System.Int64</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>UserId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long</command:parameterValue>
@@ -3502,7 +3502,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
             <maml:name>System.Int64</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AccountId</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">long[]</command:parameterValue>
@@ -3513,7 +3513,7 @@ Parameter set [ ById ] - The Get-RocketCyberSuppressionRule cmdlet invokes the G
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AccountId</maml:name>
         <maml:description>
           <maml:para>The account ID associated to the suppression rule</maml:para>
@@ -3526,7 +3526,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Int64[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AllResults</maml:name>
         <maml:description>
           <maml:para>Returns all items from an endpoint by requesting every page of the results</maml:para>
@@ -3535,7 +3535,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Config</maml:name>
         <maml:description>
           <maml:para>Includes the config object in the response</maml:para>
@@ -3544,7 +3544,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="true (ByPropertyName)" position="Named" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
         <maml:name>ID</maml:name>
         <maml:description>
           <maml:para>The ID of a single suppression rule to return</maml:para>
@@ -3554,7 +3554,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Int64</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>ModifiedBy</maml:name>
         <maml:description>
           <maml:para>Filters the suppression rules by the ID of the user that last modified them</maml:para>
@@ -3565,7 +3565,7 @@ accessible by the API key</maml:para>
           <maml:name>System.Int64[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Page</maml:name>
         <maml:description>
           <maml:para>The target page of data</maml:para>
@@ -3578,7 +3578,7 @@ and which items to return</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>PageSize</maml:name>
         <maml:description>
           <maml:para>The number of items to return from the data set</maml:para>
@@ -3589,7 +3589,7 @@ and which items to return</maml:para>
           <maml:name>System.Int32</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>RuleId</maml:name>
         <maml:description>
           <maml:para>Filters the suppression rules by rule ID</maml:para>
@@ -3600,7 +3600,7 @@ and which items to return</maml:para>
           <maml:name>System.Int64[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>RuleName</maml:name>
         <maml:description>
           <maml:para>Filters the suppression rules by rule name</maml:para>
@@ -3611,7 +3611,7 @@ and which items to return</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Sort</maml:name>
         <maml:description>
           <maml:para>The sort order for the items queried</maml:para>
@@ -3626,7 +3626,7 @@ and which items to return</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Status</maml:name>
         <maml:description>
           <maml:para>The status of the suppression rules to request</maml:para>
@@ -3638,7 +3638,7 @@ and which items to return</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>StopDate</maml:name>
         <maml:description>
           <maml:para>This returns suppression rules that expire between the start and end date</maml:para>
@@ -3655,7 +3655,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>UpdatedAt</maml:name>
         <maml:description>
           <maml:para>This returns suppression rules that were modified between the start and end date</maml:para>
@@ -3672,7 +3672,7 @@ required to use this parameter</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>UserId</maml:name>
         <maml:description>
           <maml:para>The RocketCyber user ID, when defined timezone conversions are performed</maml:para>
@@ -3773,7 +3773,7 @@ This is an internal helper function that is used by all public functions</maml:p
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-RocketCyberUriParameter</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>BoundParameter</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
@@ -3781,7 +3781,7 @@ This is an internal helper function that is used by all public functions</maml:p
             <maml:name>System.Collections.Hashtable</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Exclude</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -3789,7 +3789,7 @@ This is an internal helper function that is used by all public functions</maml:p
             <maml:name>System.String[]</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>NameMap</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
@@ -3800,7 +3800,7 @@ This is an internal helper function that is used by all public functions</maml:p
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>BoundParameter</maml:name>
         <maml:description>
           <maml:para>The $PSBoundParameters hashtable of the calling function</maml:para>
@@ -3810,7 +3810,7 @@ This is an internal helper function that is used by all public functions</maml:p
           <maml:name>System.Collections.Hashtable</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Exclude</maml:name>
         <maml:description>
           <maml:para>Names of parameters that are not query string parameters</maml:para>
@@ -3820,7 +3820,7 @@ This is an internal helper function that is used by all public functions</maml:p
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>NameMap</maml:name>
         <maml:description>
           <maml:para>Hashtable that maps a PowerShell parameter name to the API parameter name</maml:para>
@@ -3911,7 +3911,7 @@ and take precedence over the values stored in the configuration file</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Import-RocketCyberModuleSettings</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="RocketCyberConfPath" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="RocketCyberConfPath">
           <maml:name>RocketCyberConfigPath</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3919,7 +3919,7 @@ and take precedence over the values stored in the configuration file</maml:para>
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="RocketCyberConfFile" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="RocketCyberConfFile">
           <maml:name>RocketCyberConfigFile</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -3930,7 +3930,7 @@ and take precedence over the values stored in the configuration file</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="1" aliases="RocketCyberConfFile" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="RocketCyberConfFile">
         <maml:name>RocketCyberConfigFile</maml:name>
         <maml:description>
           <maml:para>Define the name of the RocketCyber configuration file</maml:para>
@@ -3942,7 +3942,7 @@ and take precedence over the values stored in the configuration file</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="RocketCyberConfPath" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="RocketCyberConfPath">
         <maml:name>RocketCyberConfigPath</maml:name>
         <maml:description>
           <maml:para>Define the location to store the RocketCyber configuration file</maml:para>
@@ -4031,7 +4031,7 @@ the totalCount, currentPage, totalPages, dataCount, &amp; data properties</maml:
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Invoke-RocketCyberRequest</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Method</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -4039,7 +4039,7 @@ the totalCount, currentPage, totalPages, dataCount, &amp; data properties</maml:
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>ResourceURI</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -4047,7 +4047,7 @@ the totalCount, currentPage, totalPages, dataCount, &amp; data properties</maml:
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>UriFilter</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
@@ -4055,7 +4055,7 @@ the totalCount, currentPage, totalPages, dataCount, &amp; data properties</maml:
             <maml:name>System.Collections.Hashtable</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
           <maml:name>Headers</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
@@ -4063,7 +4063,7 @@ the totalCount, currentPage, totalPages, dataCount, &amp; data properties</maml:
             <maml:name>System.Collections.Hashtable</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AllResults</maml:name>
           <maml:description />
           <dev:type>
@@ -4073,7 +4073,7 @@ the totalCount, currentPage, totalPages, dataCount, &amp; data properties</maml:
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AllResults</maml:name>
         <maml:description>
           <maml:para>Returns all items from an endpoint by requesting every page of the results</maml:para>
@@ -4083,7 +4083,7 @@ the totalCount, currentPage, totalPages, dataCount, &amp; data properties</maml:
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
         <maml:name>Headers</maml:name>
         <maml:description>
           <maml:para>Hashtable of additional request headers, such as the source-key header of the /v3/reportApi endpoint</maml:para>
@@ -4095,7 +4095,7 @@ are masked in the debug variable</maml:para>
           <maml:name>System.Collections.Hashtable</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Method</maml:name>
         <maml:description>
           <maml:para>Defines the type of API method to use</maml:para>
@@ -4107,7 +4107,7 @@ are masked in the debug variable</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>ResourceURI</maml:name>
         <maml:description>
           <maml:para>Defines the resource uri (url) path to use when creating the API call</maml:para>
@@ -4119,7 +4119,7 @@ and includes the API version, such as /v3/agents</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>UriFilter</maml:name>
         <maml:description>
           <maml:para>Hashtable of query string parameters to append to the resource uri</maml:para>
@@ -4192,14 +4192,14 @@ from the global variable</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Remove-RocketCyberAPIKey</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>WhatIf</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Confirm</maml:name>
           <maml:description />
           <dev:type>
@@ -4209,7 +4209,7 @@ from the global variable</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="cf">
         <maml:name>Confirm</maml:name>
         <maml:description>
           <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
@@ -4218,7 +4218,7 @@ from the global variable</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
         <maml:name>WhatIf</maml:name>
         <maml:description>
           <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
@@ -4288,14 +4288,14 @@ the global variable</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Remove-RocketCyberBaseURI</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>WhatIf</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Confirm</maml:name>
           <maml:description />
           <dev:type>
@@ -4305,7 +4305,7 @@ the global variable</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="cf">
         <maml:name>Confirm</maml:name>
         <maml:description>
           <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
@@ -4314,7 +4314,7 @@ the global variable</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
         <maml:name>WhatIf</maml:name>
         <maml:description>
           <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
@@ -4387,7 +4387,7 @@ By default configuration files are stored in the following location and will be 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Remove-RocketCyberModuleSettings</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="RocketCyberConfPath" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="RocketCyberConfPath">
           <maml:name>RocketCyberConfigPath</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -4395,21 +4395,21 @@ By default configuration files are stored in the following location and will be 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AndVariables</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>WhatIf</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Confirm</maml:name>
           <maml:description />
           <dev:type>
@@ -4419,7 +4419,7 @@ By default configuration files are stored in the following location and will be 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AndVariables</maml:name>
         <maml:description>
           <maml:para>Define if sensitive RocketCyber variables should be removed as well</maml:para>
@@ -4429,7 +4429,7 @@ By default configuration files are stored in the following location and will be 
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="cf">
         <maml:name>Confirm</maml:name>
         <maml:description>
           <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
@@ -4438,7 +4438,7 @@ By default configuration files are stored in the following location and will be 
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="RocketCyberConfPath" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="RocketCyberConfPath">
         <maml:name>RocketCyberConfigPath</maml:name>
         <maml:description>
           <maml:para>Define the location of the RocketCyber configuration folder</maml:para>
@@ -4450,7 +4450,7 @@ By default configuration files are stored in the following location and will be 
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
         <maml:name>WhatIf</maml:name>
         <maml:description>
           <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
@@ -4536,7 +4536,7 @@ the API key was not accepted</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Test-RocketCyberAPIKey</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>BaseUri</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -4547,7 +4547,7 @@ the API key was not accepted</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>BaseUri</maml:name>
         <maml:description>
           <maml:para>Define the base URI for the RocketCyber API connection

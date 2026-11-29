@@ -39,19 +39,20 @@ function Remove-RocketCyberModuleSettings {
             C:\Celerium.RocketCyber
 
     .NOTES
-        N\A
+        N/A
 
     .LINK
         https://celerium.github.io/Celerium.RocketCyber/site/Internal/Remove-RocketCyberModuleSettings.html
 #>
 
     [CmdletBinding(DefaultParameterSetName = 'Destroy', SupportsShouldProcess, ConfirmImpact = 'None')]
-    [alias("Remove-RCModuleSettings")]
+    [Alias('Remove-RCModuleSettings')]
     Param (
-        [Parameter(Mandatory = $false, ParameterSetName = 'Destroy')]
+        [Parameter()]
+        [Alias('RocketCyberConfPath')]
         [string]$RocketCyberConfigPath = $(Join-Path -Path $home -ChildPath $(if ($IsWindows -or $PSEdition -eq 'Desktop') {"Celerium.RocketCyber"}else{".Celerium.RocketCyber"}) ),
 
-        [Parameter(Mandatory = $false, ParameterSetName = 'Destroy')]
+        [Parameter()]
         [switch]$AndVariables
     )
 
@@ -59,18 +60,18 @@ function Remove-RocketCyberModuleSettings {
 
     process {
 
-        if(Test-Path $RocketCyberConfigPath)  {
+        if (Test-Path -Path $RocketCyberConfigPath) {
 
             Remove-Item -Path $RocketCyberConfigPath -Recurse -Force -WhatIf:$WhatIfPreference
 
-            If ($AndVariables) {
-                Remove-RocketCyberApiKey
-                Remove-RocketCyberBaseUri
+            if ($AndVariables) {
+                Remove-RocketCyberAPIKey -WhatIf:$WhatIfPreference
+                Remove-RocketCyberBaseURI -WhatIf:$WhatIfPreference
             }
 
             if ($WhatIfPreference -eq $false) {
 
-                if (!(Test-Path $RocketCyberConfigPath)) {
+                if (-not (Test-Path -Path $RocketCyberConfigPath)) {
                     Write-Output "The Celerium.RocketCyber configuration folder has been removed successfully from [ $RocketCyberConfigPath ]"
                 }
                 else {

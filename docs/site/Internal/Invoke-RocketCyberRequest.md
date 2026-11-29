@@ -1,134 +1,203 @@
 ---
-external help file: Celerium.RocketCyber-help.xml
+document type: cmdlet
+external help file: Celerium.RocketCyber-Help.xml
 grand_parent: Internal
+HelpUri: https://celerium.github.io/Celerium.RocketCyber/site/Internal/Invoke-RocketCyberRequest.html
+Locale: en-US
 Module Name: Celerium.RocketCyber
-online version: https://celerium.github.io/Celerium.RocketCyber/site/Internal/Invoke-RocketCyberRequest.html
 parent: GET
-schema: 2.0.0
+PlatyPS schema version: 2024-05-01
 title: Invoke-RocketCyberRequest
 ---
 
 # Invoke-RocketCyberRequest
 
 ## SYNOPSIS
-Makes an API request
+
+Makes an API request to the RocketCyber API
 
 ## SYNTAX
 
-```powershell
-Invoke-RocketCyberRequest [[-Method] <String>] [-ResourceUri] <String> [[-UriFilter] <Hashtable>] [-AllResults]
- [<CommonParameters>]
+### __AllParameterSets
+
+```
+Invoke-RocketCyberRequest [[-Method] <string>] [-ResourceURI] <string> [[-UriFilter] <hashtable>]
+ [[-Headers] <hashtable>] [-AllResults]
 ```
 
+## ALIASES
+
+This cmdlet has the following aliases,
+  - Invoke-RCRequest
+
 ## DESCRIPTION
-The Invoke-RocketCyberRequest cmdlet invokes an API request to RocketCyber API
+
+The Invoke-RocketCyberRequest cmdlet invokes an API request to the RocketCyber (v3) API
 
 This is an internal function that is used by all public functions
 
-As of 2023-08 the RocketCyber v1 API only supports GET requests
+The RocketCyber v3 API only supports read-only GET requests.
+Requests that fail with
+a 429, 502, 503, or 504 status code (or without a status code) are retried up to 3 times
+
+The full response of the API is returned, paged endpoints return an object with
+the totalCount, currentPage, totalPages, dataCount, & data properties
 
 ## EXAMPLES
 
 ### EXAMPLE 1
+
 ```powershell
-Invoke-RocketCyberRequest -method GET -ResourceUri '/account' -UriFilter $UriFilter
+Invoke-RocketCyberRequest -Method GET -ResourceURI '/v3/account' -UriFilter @{ accountId = 12345 }
 ```
 
-Invoke a rest method against the defined resource using any of the provided parameters
+Invoke a rest method against the defined resource using the provided query parameters
 
-Example:
-    Name                           Value
-    ----                           -----
-    Method                         GET
-    Uri                            https://api-us.rocketcyber.com/v3/account?AccountId=12345&details=True
-    Headers                        {Authorization = Bearer 123456789}
-    Body
+### EXAMPLE 2
+
+```powershell
+Invoke-RocketCyberRequest -ResourceURI '/v3/agents' -UriFilter @{ pageSize = 1000 } -AllResults
+```
+
+Returns every agent by requesting every page of the results
 
 ## PARAMETERS
 
+### -AllResults
+
+Returns all items from an endpoint by requesting every page of the results
+
+The data of every page is combined into a single response object
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: False
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -Headers
+
+Hashtable of additional request headers, such as the source-key header of the /v3/reportApi endpoint
+
+The Authorization header cannot be overwritten & the values of additional headers
+are masked in the debug variable
+
+```yaml
+Type: System.Collections.Hashtable
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 3
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### -Method
+
 Defines the type of API method to use
 
 Allowed values:
 'GET'
 
 ```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 1
-Default value: GET
-Accept pipeline input: False
-Accept wildcard characters: False
+Type: System.String
+DefaultValue: GET
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
-### -ResourceUri
-Defines the resource uri (url) to use when creating the API call
+### -ResourceURI
+
+Defines the resource uri (url) path to use when creating the API call
+
+The path is appended to the base URI defined by Add-RocketCyberBaseURI
+and includes the API version, such as /v3/agents
 
 ```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: True
-Position: 2
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
+Type: System.String
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 1
+  IsRequired: true
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### -UriFilter
-Used with the internal function \[ ConvertTo-RocketCyberQueryString \] to combine
-a functions parameters with the ResourceUri parameter
 
-This allows for the full uri query to occur
+Hashtable of query string parameters to append to the resource uri
 
-The full resource path is made with the following data
-$RocketCyberModuleBaseUri + $ResourceUri + ConvertTo-RocketCyberQueryString
+Arrays are sent as repeated key\value pairs, dates are converted to UTC,
+and booleans & switches are sent as lowercase true\false values
 
 ```yaml
-Type: Hashtable
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 3
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -AllResults
-Returns all items from an endpoint
-
-When using this parameter there is no need to use either the page or perPage
-parameters
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
+Type: System.Collections.Hashtable
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 2
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
 ## OUTPUTS
 
 ## NOTES
-N\A
+
+N/A
+
 
 ## RELATED LINKS
 
-[https://celerium.github.io/Celerium.RocketCyber/site/Internal/Invoke-RocketCyberRequest.html](https://celerium.github.io/Celerium.RocketCyber/site/Internal/Invoke-RocketCyberRequest.html)
-
+- [](https://celerium.github.io/Celerium.RocketCyber/site/Internal/Invoke-RocketCyberRequest.html)

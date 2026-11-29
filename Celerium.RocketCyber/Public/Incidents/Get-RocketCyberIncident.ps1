@@ -7,6 +7,8 @@ function Get-RocketCyberIncident {
         The Get-RocketCyberIncident cmdlet gets incident information
         associated to all or a defined account ID
 
+        The Get-RocketCyberIncident cmdlet invokes the GET method of the /v3/incidents endpoint
+
     .PARAMETER ID
         The RocketCyber incident ID
 
@@ -16,35 +18,33 @@ function Get-RocketCyberIncident {
         The title of the incident
 
         Example:
-            Office*
+            Office
 
         Multiple comma separated values can be inputted
 
     .PARAMETER AccountId
-        The account id associated to the device
+        The account ID associated to the incident
 
         If not provided, data will be pulled for all accounts
-        accessible by the key
+        accessible by the API key
 
         Multiple comma separated values can be inputted
 
     .PARAMETER Description
         The description of the incident
 
-        NOTE: Wildcards are required to search for specific text
-
         Example:
             administrative
+
+        Multiple comma separated values can be inputted
 
     .PARAMETER Remediation
         The remediation for the incident
 
-        NOTE: Wildcards are required to search for specific text
-
         Example:
-            permission*
+            permission
 
-        As of 2023-03 this parameters does not appear to work
+        As of 2023-03 this parameter does not appear to work
 
     .PARAMETER ResolvedAt
         This returns incidents resolved between the start and end date
@@ -52,12 +52,12 @@ function Get-RocketCyberIncident {
         Both the start and end dates are optional, but at least one is
         required to use this parameter
 
-        Start Time  |  End Time
+        Start Time | End Time
 
         Example:
-            2022-05-09  |2022-05-10
-            2022-05-09  |
-                        |2022-05-10
+            2022-05-09|2022-05-10
+            2022-05-09|
+                      |2022-05-10
 
     .PARAMETER CreatedAt
         This returns incidents created between the start and end date
@@ -65,182 +65,202 @@ function Get-RocketCyberIncident {
         Both the start and end dates are optional, but at least one is
         required to use this parameter
 
-        Start Time  |  End Time
+        Start Time | End Time
 
         Example:
-            2022-05-09  |2022-05-10
-            2022-05-09  |
-                        |2022-05-10
+            2022-05-09|2022-05-10
+            2022-05-09|
+                      |2022-05-10
+
+    .PARAMETER PublishedAt
+        This returns incidents published between the start and end date
+
+        Both the start and end dates are optional, but at least one is
+        required to use this parameter
+
+        Start Time | End Time
+
+        Example:
+            2022-05-09|2022-05-10
+            2022-05-09|
+                      |2022-05-10
 
     .PARAMETER Status
         The type of incidents to request
 
-        Allowed Values:
-            'open', 'resolved'
+        Multiple comma separated values can be inputted
 
-        As of 2023-03 the documentation defines the
-        allowed values listed below but not all work
+        Allowed values:
+            'open', 'resolved', 'suppressed'
 
-        'all', 'open', 'closed'
+    .PARAMETER Config
+        Includes the config object in the response
 
     .PARAMETER Page
         The target page of data
 
-        This is used with pageSize parameter to determine how many
+        This is used with the PageSize parameter to determine how many
         and which items to return
+
+        Default value: 1
 
     .PARAMETER PageSize
         The number of items to return from the data set
+
+        Default value: 1000
 
     .PARAMETER Sort
         The sort order for the items queried
 
         Not all values can be sorted
 
+        Multiple comma separated values can be inputted
+
         Example:
-            AccountId:asc
+            accountId:asc
             title:desc
 
+    .PARAMETER Order
+        The order of the sort when the Sort parameter does not define one
+
+        Allowed values:
+            'asc', 'desc'
+
     .PARAMETER AllResults
-        Returns all items from an endpoint
+        Returns all items from an endpoint by requesting every page of the results
 
     .EXAMPLE
         Get-RocketCyberIncident
 
         Gets the first 1000 incidents from all accounts accessible
-        by the key
+        by the API key
 
     .EXAMPLE
-        Get-RocketCyberIncident -AccountId 12345 -Id 9876
+        Get-RocketCyberIncident -AccountId 12345 -ID 9876
 
-        Gets the defined incident Id from the defined AccountId
+        Gets the defined incident ID from the defined AccountId
 
     .EXAMPLE
         Get-RocketCyberIncident -Title nmap -ResolvedAt '2023-01-01|'
 
         Gets the first 1000 incidents from all accounts accessible
-        by the key that were resolved after the defined
-        startDate with the defined word in the title
+        by the API key that were resolved after the defined
+        start date with the defined word in the title
 
     .EXAMPLE
         Get-RocketCyberIncident -Description audit -CreatedAt '|2023-03-01'
 
         Gets the first 1000 incidents from all accounts accessible
-        by the key that were created before the defined
-        endDate with the defined word in the description
+        by the API key that were created before the defined
+        end date with the defined word in the description
 
     .EXAMPLE
-        Get-RocketCyberIncident -status resolved -sort title:asc
+        Get-RocketCyberIncident -Status resolved -Sort title:asc -AllResults
 
-        Gets the first 1000 resolved incidents from all accounts accessible
-        by the key and the data is return by title in
+        Gets every resolved incident from all accounts accessible
+        by the API key and the data is returned by title in
         ascending order
 
     .NOTES
-        As of 2023-03:
-            Any parameters that say wildcards are required is not valid
+        Endpoint : GET /v3/incidents
 
-            Using wildcards in the query string do not work as the endpoint
-            already search's via wildcard. If you use a wildcard '*' it
+        As of 2023-03:
+            Using wildcards in the query string does not work as the endpoint
+            already searches via wildcard. If you use a wildcard '*' it
             will not return any results
 
         The remediation parameter does not appear to work
 
     .LINK
         https://celerium.github.io/Celerium.RocketCyber/site/Incidents/Get-RocketCyberIncident.html
-
 #>
 
     [CmdletBinding(DefaultParameterSetName = 'Index')]
-    [alias("Get-RCIncident")]
+    [Alias('Get-RCIncident')]
     Param (
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateRange(1, [int]::MaxValue)]
-        [Int[]]$ID,
+        [int[]]$ID,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateNotNullOrEmpty()]
-        [String[]]$Title,
+        [string[]]$Title,
 
         [Parameter(Mandatory = $false, ValueFromPipeline = $true)]
         [ValidateRange(1, [int64]::MaxValue)]
-        [Int64[]]$AccountId,
+        [int64[]]$AccountId,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateNotNullOrEmpty()]
-        [String[]]$Description,
+        [string[]]$Description,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateNotNullOrEmpty()]
-        [String]$Remediation,
+        [string]$Remediation,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateNotNullOrEmpty()]
-        [String]$ResolvedAt,
+        [string]$ResolvedAt,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateNotNullOrEmpty()]
-        [String]$CreatedAt,
+        [string]$CreatedAt,
 
-        [Parameter(Mandatory = $false) ]
-        [ValidateSet( 'open', 'resolved' )]
-        [String[]]$Status,
+        [Parameter(Mandatory = $false)]
+        [ValidateNotNullOrEmpty()]
+        [string]$PublishedAt,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
+        [ValidateSet('open', 'resolved', 'suppressed')]
+        [string[]]$Status,
+
+        [Parameter(Mandatory = $false)]
+        [switch]$Config,
+
+        [Parameter(Mandatory = $false)]
         [ValidateRange(1, [int]::MaxValue)]
-        [Int]$Page,
+        [int]$Page,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateRange(1, 1000)]
-        [Int]$PageSize,
+        [int]$PageSize,
 
-        [Parameter(Mandatory = $false) ]
+        [Parameter(Mandatory = $false)]
         [ValidateNotNullOrEmpty()]
-        [String]$Sort,
+        [string[]]$Sort,
 
-        [Parameter(Mandatory = $false) ]
-        [Switch]$AllResults
+        [Parameter(Mandatory = $false)]
+        [ValidateSet('asc', 'desc')]
+        [string]$Order,
+
+        [Parameter(Mandatory = $false)]
+        [switch]$AllResults
     )
 
     begin {
 
-        $FunctionName       = $MyInvocation.InvocationName
-        $ParameterName      = $functionName + '_Parameters'      -replace '-','_'
-        $QueryParameterName = $functionName + '_ParametersQuery' -replace '-','_'
+        $FunctionName   = $MyInvocation.InvocationName
+        $ParameterName  = $FunctionName + '_Parameters' -replace '-','_'
 
     }
 
     process {
 
-        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] ParameterSet"
+        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] parameterSet"
 
-        $ResourceUri = '/incidents'
+        $InvokeParams = @{
+            Method      = 'GET'
+            ResourceURI = '/v3/incidents'
+            UriFilter   = Get-RocketCyberUriParameter -BoundParameter $PSBoundParameters
+            AllResults  = $AllResults
+        }
 
-        $UriParameters = @{}
+        Set-Variable -Name $ParameterName -Value $InvokeParams -Scope Global -Force -Confirm:$false -WhatIf:$false
 
-        #Region     [ Parameter Translation ]
-
-        if ($ID)            { $UriParameters['id']          = $ID }
-        if ($Title)         { $UriParameters['title']       = $Title }
-        if ($AccountId)     { $UriParameters['accountId']   = $AccountId }
-        if ($Description)   { $UriParameters['description'] = $Description }
-        if ($Remediation)   { $UriParameters['remediation'] = $Remediation }
-        if ($ResolvedAt)    { $UriParameters['resolvedAt']  = $ResolvedAt }
-        if ($CreatedAt)     { $UriParameters['createdAt']   = $CreatedAt }
-        if ($Status)        { $UriParameters['status']      = $Status }
-        if ($Page)          { $UriParameters['page']        = $Page }
-        if ($PageSize)      { $UriParameters['pageSize']    = $PageSize }
-        if ($Sort)          { $UriParameters['sort']        = $Sort }
-
-        #EndRegion  [ Parameter Translation ]
-
-        Set-Variable -Name $ParameterName -Value $PSBoundParameters -Scope Global -Force -Confirm:$false
-        Set-Variable -Name $QueryParameterName -Value $UriParameters -Scope Global -Force -Confirm:$false
-
-        return Invoke-RocketCyberRequest -Method GET -ResourceUri $ResourceUri -UriFilter $UriParameters -AllResults:$AllResults
+        return Invoke-RocketCyberRequest @InvokeParams
 
     }
 
-    end{}
+    end {}
 
 }

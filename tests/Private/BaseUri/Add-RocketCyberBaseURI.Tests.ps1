@@ -1,179 +1,127 @@
 <#
-    .SYNOPSIS
-        Pester tests for the Celerium.RocketCyber BaseUri functions
+.NOTES
+    Copyright 1990-2027 Celerium
 
-    .DESCRIPTION
-        Pester tests for the Celerium.RocketCyber BaseUri functions
+    NAME: Add-RocketCyberBaseURI.Tests.ps1
+    Type: PowerShell
 
-    .PARAMETER ModuleName
-        The name of the local module to import
+        AUTHOR:  David Schulte
+        EMAIL:   celerium@Celerium.org
 
-    .PARAMETER Version
-        The version of the local module to import
+.SYNOPSIS
+    Pester tests for the Add-RocketCyberBaseURI function
 
-    .PARAMETER buildTarget
-        Which version of the module to run tests against
+.DESCRIPTION
+    Pester tests for the Add-RocketCyberBaseURI function
 
-        Allowed values:
-            'Built', 'NotBuilt'
+    Invoke-WebRequest & Invoke-RestMethod are mocked to throw, so no real API calls are ever made
 
-    .EXAMPLE
-        Invoke-Pester -Path .\Tests\Private\BaseUri\Get-RocketCyberBaseUri.Tests.ps1
+.PARAMETER ModuleName
+    The name of the local module to import
 
-        Runs a pester test and outputs simple results
+    Default value: Celerium.RocketCyber
 
-    .EXAMPLE
-        Invoke-Pester -Path .\Tests\Private\BaseUri\Get-RocketCyberBaseUri.Tests.ps1 -Output Detailed
+.PARAMETER Version
+    The version of the local module to import
 
-        Runs a pester test and outputs detailed results
+.PARAMETER BuildTarget
+    Which version of the module to run tests against
 
-    .INPUTS
-        N\A
+    Allowed values:
+        'built', 'notBuilt'
 
-    .OUTPUTS
-        N\A
+.EXAMPLE
+    .\build\Invoke-PesterTests.ps1 -Version 2.0.0
 
-    .NOTES
-        N\A
-
-    .LINK
-        https://celerium.org
+.LINK
+    https://celerium.org
 
 #>
 
-<############################################################################################
-                                        Code
-############################################################################################>
 #Requires -Version 5.1
-#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.5.0' }
+#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='6.0.0' }
 
-#Region     [ Parameters ]
-
-#Available in Discovery & Run
 [CmdletBinding()]
 param (
-    [Parameter(Mandatory = $false) ]
+    [Parameter(Mandatory = $false)]
     [ValidateNotNullOrEmpty()]
-    [String]$ModuleName = 'Celerium.RocketCyber',
+    [string]$ModuleName = 'Celerium.RocketCyber',
 
     [Parameter(Mandatory=$true)]
     [ValidateNotNullOrEmpty()]
-    [String]$Version,
+    [string]$Version,
 
     [Parameter(Mandatory=$true)]
-    [ValidateSet('Built','NotBuilt')]
+    [ValidateSet('built','notBuilt')]
     [string]$BuildTarget
 )
 
-#EndRegion  [ Parameters ]
-
-#Region     [ Prerequisites ]
-
-#Available inside It but NOT Describe or Context
-    BeforeAll {
-
-        if ($IsWindows -or $PSEdition -eq 'Desktop') {
-            $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('\tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
-        else{
-            $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('/tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
-
-        switch ($BuildTarget) {
-            'Built'     { $ModulePath = Join-Path -Path $RootPath -ChildPath "\build\$ModuleName\$Version" }
-            'NotBuilt'  { $ModulePath = Join-Path -Path $RootPath -ChildPath "$ModuleName" }
-        }
-
-        if (Get-Module -Name $ModuleName) {
-            Remove-Module -Name $ModuleName -Force
-        }
-
-        $ModulePsd1 = Join-Path -Path $ModulePath -ChildPath "$ModuleName.psd1"
-
-        Import-Module -Name $ModulePsd1 -ErrorAction Stop -ErrorVariable moduleError *> $null
-
-        if ($ModuleError) {
-            $ModuleError
-            exit 1
-        }
-
-    }
-
-    AfterAll{
-
-        Remove-RocketCyberApiKey -WarningAction SilentlyContinue
-
-        if (Get-Module -Name $ModuleName) {
-            Remove-Module -Name $ModuleName -Force
-        }
-
-    }
-
-#Available in Describe and Context but NOT It
-#Can be used in [ It ] with [ -TestCases @{ VariableName = $VariableName } ]
-    BeforeDiscovery{
-
-        $PesterTestName = (Get-Item -Path $PSCommandPath).Name
-        $CommandName = $PesterTestName -replace '.Tests.ps1',''
-
-    }
-
-#EndRegion  [ Prerequisites ]
-
-
-Describe "Testing [ $CommandName ] functions with [ $PesterTestName ]" -Tag @('BaseUri') {
-
-Context "[ $CommandName ] testing functions" {
-
-    It "[ $CommandName ] should have an alias" {
-        Get-Alias -Name Add-RCBaseUri | Should -BeTrue
-        Get-Alias -Name Set-RCBaseUri | Should -BeTrue
-        Get-Alias -Name Set-RocketCyberBaseUri | Should -BeTrue
-    }
-
-    It "Without parameters should return the default URI" {
-        Add-RocketCyberBaseUri
-        Get-RocketCyberBaseUri | Should -Be 'https://api-us.rocketcyber.com/v3'
-    }
-
-    It "Should accept a value from the pipeline" {
-        'https://celerium.org' | Add-RocketCyberBaseUri
-        Get-RocketCyberBaseUri | Should -Be 'https://celerium.org'
-    }
-
-    It "With parameter -BaseUri <value> should return what was inputted" {
-        Add-RocketCyberBaseUri -BaseUri 'https://celerium.org'
-        Get-RocketCyberBaseUri | Should -Be 'https://celerium.org'
-    }
-
-    It "With parameter -DataCenter US should return the default URI" {
-        Add-RocketCyberBaseUri -DataCenter 'US'
-        Get-RocketCyberBaseUri | Should -Be 'https://api-us.rocketcyber.com/v3'
-    }
-
-    It "With parameter -DataCenter EU should return the default URI" {
-        Add-RocketCyberBaseUri -DataCenter 'EU'
-        Get-RocketCyberBaseUri | Should -Be 'https://api-eu.rocketcyber.com/v3'
-    }
-
-    It "With invalid parameter value -DataCenter Space should return an error" {
-        Remove-RocketCyberBaseUri
-        {Add-RocketCyberBaseUri -DataCenter Space} | Should -Throw
-    }
-
-    It "The default URI should NOT contain a trailing forward slash" {
-        Add-RocketCyberBaseUri
-
-        $URI = Get-RocketCyberBaseUri
-        ($URI[$URI.Length-1] -eq "/") | Should -BeFalse
-    }
-
-    It "A custom URI should NOT contain a trailing forward slash" {
-        Add-RocketCyberBaseUri -BaseUri 'https://celerium.org/'
-
-        $URI = Get-RocketCyberBaseUri
-        ($URI[$URI.Length-1] -eq "/") | Should -BeFalse
-    }
+BeforeDiscovery {
+    $PesterTestName = (Get-Item -Path $PSCommandPath).Name
+    $CommandName    = $PesterTestName -replace '.Tests.ps1',''
 }
+
+BeforeAll {
+
+    $TestsPath = $PSScriptRoot
+    while ($TestsPath -and -not (Test-Path -Path (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1'))) { $TestsPath = Split-Path -Path $TestsPath -Parent }
+    . (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1')
+
+    Import-TestModule -ModuleName $ModuleName -Version $Version -BuildTarget $BuildTarget
+    Add-FakeHttpException
+
+    # Safety net so that a test without its own mock can never make a real request
+    Mock Invoke-WebRequest -ModuleName $ModuleName { throw 'Unexpected un-mocked request' }
+    Mock Invoke-RestMethod -ModuleName $ModuleName { throw 'Unexpected un-mocked request' }
+    Mock Start-Sleep -ModuleName $ModuleName {}
+
+}
+
+AfterAll {
+    Remove-TestModule -ModuleName $ModuleName
+}
+
+Describe "Testing [ $CommandName ] function with [ $PesterTestName ]" -Tag @('baseUri') {
+    Context "[ $CommandName ] testing function" {
+
+        It "Has the 1.x aliases" {
+            foreach ($Alias in 'Add-RCBaseUri', 'Set-RCBaseUri', 'Set-RocketCyberBaseURI') {
+                (Get-Alias -Name $Alias).ResolvedCommandName | Should -Be 'Add-RocketCyberBaseURI'
+            }
+        }
+
+        It "Without parameters should use the default URI" {
+            Add-RocketCyberBaseURI
+            Get-RocketCyberBaseURI | Should -Be 'https://api-us.rocketcyber.com'
+        }
+
+        It "Should accept a value from the pipeline" {
+            'https://celerium.org' | Add-RocketCyberBaseURI
+            Get-RocketCyberBaseURI | Should -Be 'https://celerium.org'
+        }
+
+        It "With parameter -DataCenter <DataCenter> should use <Expected>" -ForEach @(
+            @{ DataCenter = 'US'; Expected = 'https://api-us.rocketcyber.com' }
+            @{ DataCenter = 'EU'; Expected = 'https://api-eu.rocketcyber.com' }
+        ) {
+            Add-RocketCyberBaseURI -DataCenter $DataCenter
+            Get-RocketCyberBaseURI | Should -Be $Expected
+        }
+
+        It "With invalid parameter value -DataCenter Space should return an error" {
+            { Add-RocketCyberBaseURI -DataCenter Space } | Should -Throw
+        }
+
+        It "Removes the trailing forward slash & the 1.x /v3 API path" {
+            Add-RocketCyberBaseURI -BaseURI 'https://api-us.rocketcyber.com/v3/'
+            Get-RocketCyberBaseURI | Should -Be 'https://api-us.rocketcyber.com'
+        }
+
+        It "Only accepts an absolute https URI" {
+            { Add-RocketCyberBaseURI -BaseURI 'http://api-us.rocketcyber.com' } | Should -Throw '*https*'
+            { Add-RocketCyberBaseURI -BaseURI 'api-us.rocketcyber.com' } | Should -Throw '*https*'
+        }
+
+    }
 
 }

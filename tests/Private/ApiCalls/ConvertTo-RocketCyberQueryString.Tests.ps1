@@ -1,121 +1,125 @@
 <#
-    .SYNOPSIS
-        Pester tests for the Celerium.RocketCyber PLACEHOLDER functions
+.NOTES
+    Copyright 1990-2027 Celerium
 
-    .DESCRIPTION
-        Pester tests for the Celerium.RocketCyber PLACEHOLDER functions
+    NAME: ConvertTo-RocketCyberQueryString.Tests.ps1
+    Type: PowerShell
 
-    .PARAMETER ModuleName
-        The name of the local module to import
+        AUTHOR:  David Schulte
+        EMAIL:   celerium@Celerium.org
 
-    .PARAMETER Version
-        The version of the local module to import
+.SYNOPSIS
+    Pester tests for the ConvertTo-RocketCyberQueryString function
 
-    .PARAMETER buildTarget
-        Which version of the module to run tests against
+.DESCRIPTION
+    Pester tests for the ConvertTo-RocketCyberQueryString function
 
-        Allowed values:
-            'Built', 'NotBuilt'
+    Invoke-WebRequest & Invoke-RestMethod are mocked to throw, so no real API calls are ever made
 
-    .EXAMPLE
-        Invoke-Pester -Path .\Tests\Private\PLACEHOLDER\Get-RocketCyberPlaceholder.Tests.ps1
+.PARAMETER ModuleName
+    The name of the local module to import
 
-        Runs a pester test and outputs simple results
+    Default value: Celerium.RocketCyber
 
-    .EXAMPLE
-        Invoke-Pester -Path .\Tests\Private\PLACEHOLDER\Get-RocketCyberPlaceholder.Tests.ps1 -Output Detailed
+.PARAMETER Version
+    The version of the local module to import
 
-        Runs a pester test and outputs detailed results
+.PARAMETER BuildTarget
+    Which version of the module to run tests against
 
-    .INPUTS
-        N\A
+    Allowed values:
+        'built', 'notBuilt'
 
-    .OUTPUTS
-        N\A
+.EXAMPLE
+    .\build\Invoke-PesterTests.ps1 -Version 2.0.0
 
-    .NOTES
-        N\A
-
-    .LINK
-        https://celerium.org
+.LINK
+    https://celerium.org
 
 #>
 
-<############################################################################################
-                                        Code
-############################################################################################>
 #Requires -Version 5.1
-#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.5.0' }
+#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='6.0.0' }
 
-#Region     [ Parameters ]
-
-#Available in Discovery & Run
 [CmdletBinding()]
 param (
-    [Parameter(Mandatory = $false) ]
+    [Parameter(Mandatory = $false)]
     [ValidateNotNullOrEmpty()]
-    [String]$ModuleName = 'Celerium.RocketCyber',
+    [string]$ModuleName = 'Celerium.RocketCyber',
 
     [Parameter(Mandatory=$true)]
     [ValidateNotNullOrEmpty()]
-    [String]$Version,
+    [string]$Version,
 
     [Parameter(Mandatory=$true)]
-    [ValidateSet('Built','NotBuilt')]
+    [ValidateSet('built','notBuilt')]
     [string]$BuildTarget
 )
 
-#EndRegion  [ Parameters ]
+BeforeDiscovery {
+    $PesterTestName = (Get-Item -Path $PSCommandPath).Name
+    $CommandName    = $PesterTestName -replace '.Tests.ps1',''
+}
 
-#Region     [ Prerequisites ]
+BeforeAll {
 
-#Available inside It but NOT Describe or Context
-    BeforeAll {
+    $TestsPath = $PSScriptRoot
+    while ($TestsPath -and -not (Test-Path -Path (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1'))) { $TestsPath = Split-Path -Path $TestsPath -Parent }
+    . (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1')
 
-        if ($IsWindows -or $PSEdition -eq 'Desktop') {
-            $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('\tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
-        else{
-            $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('/tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
+    Import-TestModule -ModuleName $ModuleName -Version $Version -BuildTarget $BuildTarget
+    Add-FakeHttpException
 
-        switch ($BuildTarget) {
-            'Built'     { $ModulePath = Join-Path -Path $RootPath -ChildPath "\build\$ModuleName\$Version" }
-            'NotBuilt'  { $ModulePath = Join-Path -Path $RootPath -ChildPath "$ModuleName" }
-        }
+    # Safety net so that a test without its own mock can never make a real request
+    Mock Invoke-WebRequest -ModuleName $ModuleName { throw 'Unexpected un-mocked request' }
+    Mock Invoke-RestMethod -ModuleName $ModuleName { throw 'Unexpected un-mocked request' }
+    Mock Start-Sleep -ModuleName $ModuleName {}
 
-        if (Get-Module -Name $ModuleName) {
-            Remove-Module -Name $ModuleName -Force
-        }
+}
 
-        $ModulePsd1 = Join-Path -Path $ModulePath -ChildPath "$ModuleName.psd1"
+AfterAll {
+    Remove-TestModule -ModuleName $ModuleName
+}
 
-        Import-Module -Name $ModulePsd1 -ErrorAction Stop -ErrorVariable moduleError *> $null
+Describe "Testing [ $CommandName ] function with [ $PesterTestName ]" -Tag @('apiCalls') {
+    Context "[ $CommandName ] query string conversion" {
 
-        if ($ModuleError) {
-            $ModuleError
-            exit 1
-        }
-
-    }
-
-    AfterAll{
-
-        if (Get-Module -Name $ModuleName) {
-            Remove-Module -Name $ModuleName -Force
+        It "Has the 1.x alias" {
+            (Get-Alias -Name ConvertTo-RCQueryString).ResolvedCommandName | Should -Be 'ConvertTo-RocketCyberQueryString'
         }
 
-    }
+        It "Returns an empty string when there are no parameters" {
+            ConvertTo-RocketCyberQueryString -UriFilter @{} | Should -BeExactly ''
+            ConvertTo-RocketCyberQueryString | Should -BeExactly ''
+        }
 
+        It "Returns sorted key value pairs" {
+            ConvertTo-RocketCyberQueryString -UriFilter @{ pageSize = 10; accountId = 123 } | Should -BeExactly 'accountId=123&pageSize=10'
+        }
 
-#EndRegion  [ Prerequisites ]
+        It "Skips null values" {
+            ConvertTo-RocketCyberQueryString -UriFilter @{ pageSize = 10; hostname = $null } | Should -BeExactly 'pageSize=10'
+        }
 
-Describe "Testing [ $CommandName ] function with [ $PesterTestName ]" -Tag @('PLACEHOLDER','APICalls') {
+        It "Sends arrays as repeated keys" {
+            ConvertTo-RocketCyberQueryString -UriFilter @{ accountId = [int64[]](1, 2); connectivity = 'online', 'offline' } | Should -BeExactly 'accountId=1&accountId=2&connectivity=online&connectivity=offline'
+        }
 
-    Context "[ $CommandName ] testing function" {
+        It "Sends booleans & switches as lowercase values" {
+            ConvertTo-RocketCyberQueryString -UriFilter @{ details = [switch]$true; config = $false } | Should -BeExactly 'config=false&details=true'
+        }
 
-        It "PLACEHOLDER" {
-            $false | Should -BeTrue
+        It "Converts dates to UTC" {
+            $Date = [datetime]::new(2025, 1, 2, 3, 4, 5, [System.DateTimeKind]::Utc)
+            ConvertTo-RocketCyberQueryString -UriFilter @{ createdAt = $Date } | Should -BeExactly 'createdAt=2025-01-02T03%3A04%3A05.000Z'
+        }
+
+        It "Url encodes keys & values, including the date range separator" {
+            ConvertTo-RocketCyberQueryString -UriFilter @{ title = 'GW Tech & Co/Lab'; dates = '2022-05-09|2022-05-10' } | Should -BeExactly 'dates=2022-05-09%7C2022-05-10&title=GW%20Tech%20%26%20Co%2FLab'
+        }
+
+        It "Uses the invariant culture for numbers" {
+            ConvertTo-RocketCyberQueryString -UriFilter @{ ratio = 1.5 } | Should -BeExactly 'ratio=1.5'
         }
 
     }

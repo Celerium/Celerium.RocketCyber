@@ -12,9 +12,9 @@
 
     .PARAMETER APIEndPoint
         Define what RocketCyber endpoint to connect to.
-        The default is https://api-us.rocketcyber.com/v3/account
+        The default is https://api-us.rocketcyber.com
 
-    .PARAMETER id
+    .PARAMETER AccountId
         Data will be retrieved from this account id.
 
     .PARAMETER Days
@@ -29,19 +29,19 @@
         Switch statement to open the report folder after the script runs.
 
     .EXAMPLE
-        Get-RocketCyberAgentsReport -ApiKey 12345 -id 12345
+        Get-RocketCyberAgentsReport -ApiKey 12345 -AccountId 12345
 
         Gets all agent from the RocketCyber API and sends the data to a CSV file.
         By default any agent that has not logged in for more than 90 days will be classified as inactive.
 
     .EXAMPLE
-        Get-RocketCyberAgentsReport -ApiKey 12345 -id 12345 -Days -180 -Report HTML
+        Get-RocketCyberAgentsReport -ApiKey 12345 -AccountId 12345 -Days -180 -Report HTML
 
         Gets all agent from the RocketCyber API and sends the data to a HTML file.
         Any agent that has not logged in for more than 180 days will be classified as inactive.
 
     .EXAMPLE
-        Get-RocketCyberAgentsReport -ApiKey 12345 -id 12345 -Days -30 -Report All
+        Get-RocketCyberAgentsReport -ApiKey 12345 -AccountId 12345 -Days -30 -Report All
 
         Gets all agent from the RocketCyber API and sends the data to both a CSV & HTML file.
         Any agent that has not logged in for more than 30 days will be classified as inactive.
@@ -55,21 +55,22 @@
         https://api-doc.rocketcyber.com
 #>
 
-#Requires -Version 5.0
+#Requires -Version 5.1
 
 #Region    [ Parameters ]
 
     [CmdletBinding()]
     param(
         [Parameter(Mandatory=$True)]
-        $APIKEY,
+        [string]$ApiKey,
 
         [Parameter(Mandatory=$false)]
-        $APIEndpoint = 'https://api-us.rocketcyber.com/v3/account',
+        [string]$APIEndpoint = 'https://api-us.rocketcyber.com',
 
         [Parameter(Mandatory = $true)]
-        [ValidateRange(1, [int]::MaxValue)]
-        [Int64]$id,
+        [ValidateRange(1, [int64]::MaxValue)]
+        [Alias('id')]
+        [Int64]$AccountId,
 
         [Parameter(Mandatory=$false)]
         [ValidateRange([Int]::MinValue,-1)]
@@ -104,12 +105,12 @@ Write-Output "Start - $(Get-Date -Format yyyy-MM-dd-HH:mm)"
             Install-PackageProvider -Name NuGet -Confirm:$False
         }
 
-        If(Get-Module -ListAvailable -Name Celerium.RocketCyber) {
-            Import-module Celerium.RocketCyber -ErrorAction Stop
+        If (Get-Module -ListAvailable -Name Celerium.RocketCyber | Where-Object { $_.Version -ge [version]"2.0.0" }) {
+            Import-Module Celerium.RocketCyber -MinimumVersion 2.0.0 -ErrorAction Stop
         }
         Else {
-            Install-Module Celerium.RocketCyber -Force -ErrorAction Stop
-            Import-Module Celerium.RocketCyber -ErrorAction Stop
+            Install-Module Celerium.RocketCyber -MinimumVersion 2.0.0 -Scope CurrentUser -Force -ErrorAction Stop
+            Import-Module Celerium.RocketCyber -MinimumVersion 2.0.0 -ErrorAction Stop
         }
     }
     Catch {
@@ -119,8 +120,8 @@ Write-Output "Start - $(Get-Date -Format yyyy-MM-dd-HH:mm)"
 
 
     #Settings RocketCyber login information
-    Add-RocketCyberBaseUri -BaseUri $APIEndpoint
-    Add-RocketCyberApiKey $ApiKey -ErrorAction Stop
+    Add-RocketCyberBaseURI -BaseURI $APIEndpoint
+    Add-RocketCyberAPIKey -ApiKey $ApiKey -ErrorAction Stop
 
 
     #Define & create logging location
@@ -152,14 +153,14 @@ Write-Output " - (1/3) - $(Get-Date -Format MM-dd-HH:mm) - Getting agents from R
 
     #Customize the results
     Try{
-        $RocketCyberAccountResults = Get-RocketCyberAccount -id $id
+        $RocketCyberAccountResults = Get-RocketCyberAccount -AccountId $AccountId
 
-        $RocketCyberAgentResults = (Get-RocketCyberAgents -id $id).data | Select-Object `
+        $RocketCyberAgentResults = (Get-RocketCyberAgent -AccountId $AccountId -AllResults).data | Select-Object `
                 @{Name='customerName';Expression={$RocketCyberAccountResults.Name}}, `
                 @{Name='accountPath';Expression={$_.accountPath}}, `
                 @{Name='customerId';Expression={$_.customerId}}, `
                 @{Name='hostname';Expression={$_.hostname}}, `
-                @{Name='status';Expression={    if ($_.lastConnected -lt (Get-Date).AddDays([Int]$Days).ToUniversalTime()) {'InActive'}
+                @{Name='status';Expression={    if ([DateTime]$_.lastConnectedAt -lt (Get-Date).AddDays([Int]$Days).ToUniversalTime()) {'InActive'}
                                                 else {'Active'} }},`
                 @{Name='connectivity';Expression={$_.connectivity}}, `
                 @{Name='agentVersion';Expression={$_.agentVersion}}, `
@@ -173,7 +174,7 @@ Write-Output " - (1/3) - $(Get-Date -Format MM-dd-HH:mm) - Getting agents from R
                 @{Name='ipv4Address';Expression={$_.ipv4Address}}, `
                 @{Name='macAddress';Expression={$_.macAddress}}, `
                 @{Name='createdAt';Expression={$_.createdAt}}, `
-                @{Name='lastConnected';Expression={[DateTime]$_.lastConnected | Get-Date -Format 'yyyy-MM-dd hh:mm'}},
+                @{Name='lastConnected';Expression={[DateTime]$_.lastConnectedAt | Get-Date -Format 'yyyy-MM-dd hh:mm'}},
                 @{Name='id';Expression={$_.id}}
     }
     Catch{

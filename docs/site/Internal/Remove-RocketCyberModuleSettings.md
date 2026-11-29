@@ -1,26 +1,37 @@
 ---
-external help file: Celerium.RocketCyber-help.xml
+document type: cmdlet
+external help file: Celerium.RocketCyber-Help.xml
 grand_parent: Internal
+HelpUri: https://celerium.github.io/Celerium.RocketCyber/site/Internal/Remove-RocketCyberModuleSettings.html
+Locale: en-US
 Module Name: Celerium.RocketCyber
-online version: https://celerium.github.io/Celerium.RocketCyber/site/Internal/Remove-RocketCyberModuleSettings.html
 parent: DELETE
-schema: 2.0.0
+PlatyPS schema version: 2024-05-01
 title: Remove-RocketCyberModuleSettings
 ---
 
 # Remove-RocketCyberModuleSettings
 
 ## SYNOPSIS
+
 Removes the stored RocketCyber configuration folder
 
 ## SYNTAX
 
-```powershell
-Remove-RocketCyberModuleSettings [-RocketCyberConfigPath <String>] [-AndVariables] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+### Destroy (Default)
+
+```
+Remove-RocketCyberModuleSettings [[-RocketCyberConfigPath] <string>] [-AndVariables] [-WhatIf]
+ [-Confirm]
 ```
 
+## ALIASES
+
+This cmdlet has the following aliases,
+  - Remove-RCModuleSettings
+
 ## DESCRIPTION
+
 The Remove-RocketCyberModuleSettings cmdlet removes the RocketCyber folder and its files
 This cmdlet also has the option to remove sensitive RocketCyber variables as well
 
@@ -30,6 +41,7 @@ By default configuration files are stored in the following location and will be 
 ## EXAMPLES
 
 ### EXAMPLE 1
+
 ```powershell
 Remove-RocketCyberModuleSettings
 ```
@@ -40,6 +52,7 @@ The default location of the RocketCyber configuration folder is:
     $env:USERPROFILE\Celerium.RocketCyber
 
 ### EXAMPLE 2
+
 ```powershell
 Remove-RocketCyberModuleSettings -RocketCyberConfigPath C:\Celerium.RocketCyber -AndVariables
 ```
@@ -52,83 +65,114 @@ The location of the RocketCyber configuration folder in this example is:
 
 ## PARAMETERS
 
+### -AndVariables
+
+Define if sensitive RocketCyber variables should be removed as well
+
+By default the variables are not removed
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: False
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -Confirm
+
+Prompts you for confirmation before running the cmdlet.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases:
+- cf
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### -RocketCyberConfigPath
+
 Define the location of the RocketCyber configuration folder
 
 By default the configuration folder is located at:
     $env:USERPROFILE\Celerium.RocketCyber
 
 ```yaml
-Type: String
-Parameter Sets: (All)
+Type: System.String
+DefaultValue: $(Join-Path -Path $home -ChildPath $(if ($IsWindows -or $PSEdition -eq 'Desktop') {"Celerium.RocketCyber"}else{".Celerium.RocketCyber"}) )
+SupportsWildcards: false
 Aliases:
-
-Required: False
-Position: Named
-Default value: $(Join-Path -Path $home -ChildPath $(if ($IsWindows -or $PSEdition -eq 'Desktop') {"Celerium.RocketCyber"}else{".Celerium.RocketCyber"}) )
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -AndVariables
-Define if sensitive RocketCyber variables should be removed as well
-
-By default the variables are not removed
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
+- RocketCyberConfPath
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### -WhatIf
-Shows what would happen if the cmdlet runs.
-The cmdlet is not run.
+
+Runs the command in a mode that only reports what would happen without performing the actions.
 
 ```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases: wi
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Confirm
-Prompts you for confirmation before running the cmdlet.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases: cf
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases:
+- wi
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
 ## OUTPUTS
 
 ## NOTES
-N\A
+
+N/A
+
 
 ## RELATED LINKS
 
-[https://celerium.github.io/Celerium.RocketCyber/site/Internal/Remove-RocketCyberModuleSettings.html](https://celerium.github.io/Celerium.RocketCyber/site/Internal/Remove-RocketCyberModuleSettings.html)
-
+- [](https://celerium.github.io/Celerium.RocketCyber/site/Internal/Remove-RocketCyberModuleSettings.html)

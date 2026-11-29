@@ -1,33 +1,39 @@
 ---
-external help file: Celerium.RocketCyber-help.xml
+document type: cmdlet
+external help file: Celerium.RocketCyber-Help.xml
 grand_parent: Internal
+HelpUri: https://celerium.github.io/Celerium.RocketCyber/site/Internal/Get-RocketCyberModuleSettings.html
+Locale: en-US
 Module Name: Celerium.RocketCyber
-online version: https://celerium.github.io/Celerium.RocketCyber/site/Internal/Get-RocketCyberModuleSettings.html
 parent: GET
-schema: 2.0.0
+PlatyPS schema version: 2024-05-01
 title: Get-RocketCyberModuleSettings
 ---
 
 # Get-RocketCyberModuleSettings
 
 ## SYNOPSIS
+
 Gets the saved RocketCyber configuration settings
 
 ## SYNTAX
 
 ### Index (Default)
-```powershell
-Get-RocketCyberModuleSettings [-RocketCyberConfigPath <String>] [-RocketCyberConfigFile <String>]
- [<CommonParameters>]
+
+```
+Get-RocketCyberModuleSettings [[-RocketCyberConfigPath] <string>]
+ [[-RocketCyberConfigFile] <string>] [-OpenConfigFile]
 ```
 
-### Show
-```powershell
-Get-RocketCyberModuleSettings [-OpenConfFile] [<CommonParameters>]
-```
+## ALIASES
+
+This cmdlet has the following aliases,
+  - Get-RCModuleSettings
 
 ## DESCRIPTION
+
 The Get-RocketCyberModuleSettings cmdlet gets the saved RocketCyber configuration settings
+from the local system
 
 By default the configuration file is stored in the following location:
     $env:USERPROFILE\Celerium.RocketCyber
@@ -35,6 +41,7 @@ By default the configuration file is stored in the following location:
 ## EXAMPLES
 
 ### EXAMPLE 1
+
 ```powershell
 Get-RocketCyberModuleSettings
 ```
@@ -46,8 +53,9 @@ The default location of the RocketCyber configuration file is:
     $env:USERPROFILE\Celerium.RocketCyber\config.psd1
 
 ### EXAMPLE 2
+
 ```powershell
-Get-RocketCyberModuleSettings -RocketCyberConfigPath C:\Celerium.RocketCyber -RocketCyberConfigFile MyConfig.psd1 -OpenConfFile
+Get-RocketCyberModuleSettings -RocketCyberConfigPath C:\Celerium.RocketCyber -RocketCyberConfigFile MyConfig.psd1 -OpenConfigFile
 ```
 
 Opens the configuration file from the defined location in the default editor
@@ -57,68 +65,94 @@ The location of the RocketCyber configuration file in this example is:
 
 ## PARAMETERS
 
-### -RocketCyberConfigPath
-Define the location to store the RocketCyber configuration file
+### -OpenConfigFile
 
-By default the configuration file is stored in the following location:
-    $env:USERPROFILE\Celerium.RocketCyber
+Opens the RocketCyber configuration file
 
 ```yaml
-Type: String
-Parameter Sets: Index
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: False
+SupportsWildcards: false
 Aliases:
-
-Required: False
-Position: Named
-Default value: $(Join-Path -Path $home -ChildPath $(if ($IsWindows -or $PSEdition -eq 'Desktop') {"Celerium.RocketCyber"}else{".Celerium.RocketCyber"}) )
-Accept pipeline input: False
-Accept wildcard characters: False
+- OpenConfFile
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### -RocketCyberConfigFile
+
 Define the name of the RocketCyber configuration file
 
 By default the configuration file is named:
     config.psd1
 
 ```yaml
-Type: String
-Parameter Sets: Index
+Type: System.String
+DefaultValue: config.psd1
+SupportsWildcards: false
 Aliases:
-
-Required: False
-Position: Named
-Default value: Config.psd1
-Accept pipeline input: False
-Accept wildcard characters: False
+- RocketCyberConfFile
+ParameterSets:
+- Name: (All)
+  Position: 1
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
-### -OpenConfFile
-Opens the RocketCyber configuration file
+### -RocketCyberConfigPath
+
+Define the location to store the RocketCyber configuration file
+
+By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.RocketCyber
 
 ```yaml
-Type: SwitchParameter
-Parameter Sets: Show
+Type: System.String
+DefaultValue: $(Join-Path -Path $home -ChildPath $(if ($IsWindows -or $PSEdition -eq 'Desktop') {"Celerium.RocketCyber"}else{".Celerium.RocketCyber"}) )
+SupportsWildcards: false
 Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
+- RocketCyberConfPath
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
 ## OUTPUTS
 
 ## NOTES
-N\A
+
+N/A
+
 
 ## RELATED LINKS
 
-[https://celerium.github.io/Celerium.RocketCyber/site/Internal/Get-RocketCyberModuleSettings.html](https://celerium.github.io/Celerium.RocketCyber/site/Internal/Get-RocketCyberModuleSettings.html)
-
+- [](https://celerium.github.io/Celerium.RocketCyber/site/Internal/Get-RocketCyberModuleSettings.html)

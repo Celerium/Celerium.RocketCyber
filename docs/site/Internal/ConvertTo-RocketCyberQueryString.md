@@ -1,96 +1,114 @@
 ---
-external help file: Celerium.RocketCyber-help.xml
+document type: cmdlet
+external help file: Celerium.RocketCyber-Help.xml
 grand_parent: Internal
+HelpUri: https://celerium.github.io/Celerium.RocketCyber/site/Internal/ConvertTo-RocketCyberQueryString.html
+Locale: en-US
 Module Name: Celerium.RocketCyber
-online version: https://celerium.github.io/Celerium.RocketCyber/site/Internal/ConvertTo-RocketCyberQueryString.html
-parent: PUT
-schema: 2.0.0
+parent: GET
+PlatyPS schema version: 2024-05-01
 title: ConvertTo-RocketCyberQueryString
 ---
 
 # ConvertTo-RocketCyberQueryString
 
 ## SYNOPSIS
-Converts uri filter parameters
+
+Converts uri filter parameters into a query string
 
 ## SYNTAX
 
-```powershell
-ConvertTo-RocketCyberQueryString [[-UriFilter] <Hashtable>] [-ResourceUri] <String> [<CommonParameters>]
+### __AllParameterSets
+
+```
+ConvertTo-RocketCyberQueryString [[-UriFilter] <hashtable>]
 ```
 
-## DESCRIPTION
-The Invoke-RocketCyberRequest cmdlet converts & formats uri filter parameters
-from a function which are later used to make the full resource uri for
-an API call
+## ALIASES
 
-This is an internal helper function the ties in directly with the
-Invoke-RocketCyberRequest & any public functions that define parameters
+This cmdlet has the following aliases,
+  - ConvertTo-RCQueryString
+
+## DESCRIPTION
+
+The ConvertTo-RocketCyberQueryString cmdlet converts & formats a hashtable
+of parameters into a url encoded query string that is later appended to
+the resource uri of an API call
+
+This is an internal helper function that is used by Invoke-RocketCyberRequest
+
+Conversion rules:
+    - $null values are skipped
+    - Arrays are sent as repeated key\value pairs (accountId=1&accountId=2)
+      which is the format the RocketCyber API uses for multiple values
+    - Dates are converted to UTC and formatted as yyyy-MM-ddTHH:mm:ss.fffZ
+    - Booleans & switches are sent as lowercase true\false
 
 ## EXAMPLES
 
 ### EXAMPLE 1
+
 ```powershell
-ConvertTo-RocketCyberQueryString -UriFilter $UriFilter -ResourceUri '/account'
+ConvertTo-RocketCyberQueryString -UriFilter @{ pageSize = 10; accountId = 1,2 }
 ```
 
-Example: (From public function)
-    $UriFilter = @{}
+Returns 'accountId=1&accountId=2&pageSize=10'
 
-    ForEach ( $Key in $PSBoundParameters.GetEnumerator() ) {
-        if( $excludedParameters -contains $Key.Key ) {$null}
-        else{ $UriFilter += @{ $Key.Key = $Key.Value } }
-    }
+### EXAMPLE 2
 
-    1x key = https://api-us.rocketcyber.com/v3/account?AccountId=12345
-    2x key = https://api-us.rocketcyber.com/v3/account?AccountId=12345&details=True
+```powershell
+ConvertTo-RocketCyberQueryString -UriFilter @{ details = $true }
+```
+
+Returns 'details=true'
 
 ## PARAMETERS
 
 ### -UriFilter
-Hashtable of values to combine a functions parameters with
-the ResourceUri parameter
 
-This allows for the full uri query to occur
+Hashtable of query string parameters
 
 ```yaml
-Type: Hashtable
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 1
-Default value: None
-Accept pipeline input: True (ByValue)
-Accept wildcard characters: False
-```
-
-### -ResourceUri
-Defines the short resource uri (url) to use when creating the API call
-
-```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: True
-Position: 2
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
+Type: System.Collections.Hashtable
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: false
+  ValueFromPipeline: true
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
+### System.Collections.Hashtable
+
+{{ Fill in the Description }}
+
 ## OUTPUTS
 
+### System.String
+
+{{ Fill in the Description }}
+
 ## NOTES
-N\A
+
+N/A
+
 
 ## RELATED LINKS
 
-[https://celerium.github.io/Celerium.RocketCyber/site/Internal/ConvertTo-RocketCyberQueryString.html](https://celerium.github.io/Celerium.RocketCyber/site/Internal/ConvertTo-RocketCyberQueryString.html)
-
+- [](https://celerium.github.io/Celerium.RocketCyber/site/Internal/ConvertTo-RocketCyberQueryString.html)

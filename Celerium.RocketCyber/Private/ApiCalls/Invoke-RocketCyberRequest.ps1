@@ -1,14 +1,18 @@
 function Invoke-RocketCyberRequest {
 <#
     .SYNOPSIS
-        Makes an API request
+        Makes an API request to the RocketCyber API
 
     .DESCRIPTION
-        The Invoke-RocketCyberRequest cmdlet invokes an API request to RocketCyber API
+        The Invoke-RocketCyberRequest cmdlet invokes an API request to the RocketCyber (v3) API
 
         This is an internal function that is used by all public functions
 
-        As of 2023-08 the RocketCyber v1 API only supports GET requests
+        The RocketCyber v3 API only supports read-only GET requests. Requests that fail with
+        a 429, 502, 503, or 504 status code (or without a status code) are retried up to 3 times
+
+        The full response of the API is returned, paged endpoints return an object with
+        the totalCount, currentPage, totalPages, dataCount, & data properties
 
     .PARAMETER Method
         Defines the type of API method to use
@@ -16,169 +20,246 @@ function Invoke-RocketCyberRequest {
         Allowed values:
         'GET'
 
-    .PARAMETER ResourceUri
-        Defines the resource uri (url) to use when creating the API call
+    .PARAMETER ResourceURI
+        Defines the resource uri (url) path to use when creating the API call
+
+        The path is appended to the base URI defined by Add-RocketCyberBaseURI
+        and includes the API version, such as /v3/agents
 
     .PARAMETER UriFilter
-        Used with the internal function [ ConvertTo-RocketCyberQueryString ] to combine
-        a functions parameters with the ResourceUri parameter
+        Hashtable of query string parameters to append to the resource uri
 
-        This allows for the full uri query to occur
+        Arrays are sent as repeated key\value pairs, dates are converted to UTC,
+        and booleans & switches are sent as lowercase true\false values
 
-        The full resource path is made with the following data
-        $RocketCyberModuleBaseUri + $ResourceUri + ConvertTo-RocketCyberQueryString
+    .PARAMETER Headers
+        Hashtable of additional request headers, such as the source-key header of the /v3/reportApi endpoint
 
-    .PARAMETER Data
-        Place holder parameter to use when other methods are supported
-        by the RocketCyber v1 API
+        The Authorization header cannot be overwritten & the values of additional headers
+        are masked in the debug variable
 
     .PARAMETER AllResults
-        Returns all items from an endpoint
+        Returns all items from an endpoint by requesting every page of the results
 
-        When using this parameter there is no need to use either the page or perPage
-        parameters
+        The data of every page is combined into a single response object
 
     .EXAMPLE
-        Invoke-RocketCyberRequest -method GET -ResourceUri '/account' -UriFilter $UriFilter
+        Invoke-RocketCyberRequest -Method GET -ResourceURI '/v3/account' -UriFilter @{ accountId = 12345 }
 
-        Invoke a rest method against the defined resource using any of the provided parameters
+        Invoke a rest method against the defined resource using the provided query parameters
 
-        Example:
-            Name                           Value
-            ----                           -----
-            Method                         GET
-            Uri                            https://api-us.rocketcyber.com/v3/account?AccountId=12345&details=True
-            Headers                        {Authorization = Bearer 123456789}
-            Body
+    .EXAMPLE
+        Invoke-RocketCyberRequest -ResourceURI '/v3/agents' -UriFilter @{ pageSize = 1000 } -AllResults
 
+        Returns every agent by requesting every page of the results
 
     .NOTES
-        N\A
+        N/A
 
     .LINK
         https://celerium.github.io/Celerium.RocketCyber/site/Internal/Invoke-RocketCyberRequest.html
-
 #>
 
     [CmdletBinding()]
-    [alias("Invoke-RCRequest")]
+    [Alias('Invoke-RCRequest')]
     param (
-        [Parameter(Mandatory = $false) ]
+        [Parameter()]
         [ValidateSet('GET')]
-        [String]$Method = 'GET',
+        [string]$Method = 'GET',
 
         [Parameter(Mandatory = $true)]
-        [String]$ResourceUri,
+        [ValidateNotNullOrEmpty()]
+        [string]$ResourceURI,
 
-        [Parameter(Mandatory = $false) ]
-        [Hashtable]$UriFilter = $null,
+        [Parameter()]
+        [hashtable]$UriFilter,
 
-        [Parameter(Mandatory = $false) ]
-        [Switch]$AllResults
+        [Parameter()]
+        [hashtable]$Headers,
 
+        [Parameter()]
+        [switch]$AllResults
     )
 
     begin {
 
-        # Load Web assembly when needed as PowerShell Core has the assembly preloaded
-        if ( !("System.Web.HttpUtility" -as [Type]) ) {
-            Add-Type -Assembly System.Web
+        $FunctionName   = $MyInvocation.MyCommand.Name
+        $ParameterName  = $FunctionName + '_Parameters' -replace '-','_'
+
+        $BaseUri = Get-RocketCyberBaseURI -WarningAction SilentlyContinue
+        $ApiKey  = Get-RocketCyberAPIKey -AsPlainText -WarningAction SilentlyContinue
+        if (-not $BaseUri -or -not $ApiKey) {
+            throw "No authentication method or base uri found, please run Add-RocketCyberAPIKey & Add-RocketCyberBaseURI to continue"
         }
 
-        $FunctionName       = $MyInvocation.InvocationName
-        $ParameterName      = $functionName + '_Parameters'      -replace '-','_'
-        $QueryParameterName = $functionName + '_ParametersQuery' -replace '-','_'
+        # Windows PowerShell does not always negotiate TLS 1.2 by default
+        if ($PSEdition -eq 'Desktop') {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+        }
+
+        $RequestHeaders = @{ 'Accept' = 'application/json' }
+        foreach ($Key in $Headers.Keys) { $RequestHeaders[$Key] = $Headers[$Key] }
+        $RequestHeaders['Authorization'] = "Bearer $ApiKey"
+        $ApiKey = $null
+
+        $ResourceURI = '/' + $ResourceURI.TrimStart('/')
 
     }
 
     process {
 
-        $QueryString = ConvertTo-RocketCyberQueryString -UriFilter $UriFilter -ResourceUri $ResourceUri
+        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] parameterSet"
 
-        Set-Variable -Name $QueryParameterName -Value $QueryString -Scope Global -Force
+        $AllResponseData    = [System.Collections.Generic.List[object]]::new()
+        $LastResponse       = $null
+        $MorePages          = $false
+        $WasPaged           = $false
 
-        try {
-            $ApiToken = Get-RocketCyberApiKey -AsPlainText
+        $Filter = @{}
+        foreach ($Key in $UriFilter.Keys) { $Filter[$Key] = $UriFilter[$Key] }
 
-            $Parameters = [ordered] @{
-                "Method"    = $Method
-                "Uri"       = $QueryString.Uri
-                "Headers"   = @{ 'Authorization' = 'Bearer {0}' -f $ApiToken; 'Content-Type' = 'application/json' }
-            }
-            Set-Variable -Name $ParameterName -Value $Parameters -Scope Global -Force
+        $Page = if ($Filter['page']) { [int]$Filter['page'] } else { 1 }
 
-            if ($AllResults) {
+        do {
 
-                Write-Verbose "Gathering all items from [  $( $RocketCyberModuleBaseUri + $ResourceUri ) ] "
+            if ($AllResults) { $Filter['page'] = $Page }
 
-                $PageNumber = 1
-                $AllResponseData = [System.Collections.Generic.List[object]]::new()
+            $QueryString    = ConvertTo-RocketCyberQueryString -UriFilter $Filter
+            $TargetUri      = $BaseUri + $ResourceURI
+            if ($QueryString) { $TargetUri = $TargetUri + '?' + $QueryString }
 
-                do {
-
-                    $Parameters['Uri'] = $QueryString.Uri -replace '_page=\d+',"_page=$PageNumber"
-
-                    $CurrentPage = Invoke-RestMethod @Parameters -ErrorAction Stop
-
-                    Write-Verbose "[ $PageNumber ] of [ $($CurrentPage.totalPages) ] pages"
-
-                        foreach ($Item in $CurrentPage.data) {
-                            $AllResponseData.add($Item)
-                        }
-
-                    $PageNumber++
-
-                } while ( $CurrentPage.totalPages -ne $PageNumber - 1 -and $CurrentPage.totalPages -ne 0 )
-
-            }
-            else{
-                $ApiResponse = Invoke-RestMethod @parameters -ErrorAction Stop
+            $InvokeParams = @{
+                Method          = $Method
+                Uri             = $TargetUri
+                Headers         = $RequestHeaders
+                UserAgent       = $RocketCyberModuleUserAgent
+                UseBasicParsing = $true
+                ErrorAction     = 'Stop'
             }
 
-        }
-        catch {
+            # Keeps the API key & the values of additional headers out of the debug variable
+            $DebugParams = @{} + $InvokeParams
+            $DebugParams.Headers = @{}
+            foreach ($Key in $RequestHeaders.Keys) { $DebugParams.Headers[$Key] = if ($Key -eq 'Accept') { $RequestHeaders[$Key] } else { '*******' } }
+            $DebugParams.Headers['Authorization'] = 'Bearer *******'
+            Set-Variable -Name $ParameterName -Value $DebugParams -Scope Global -Force -Confirm:$false -WhatIf:$false
 
-            $ExceptionError = $_.Exception.Message
-            Write-Warning 'The [ Invoke_RocketCyberRequest_Parameters, Invoke_RocketCyberRequest_ParametersQuery, & CmdletName_Parameters ] variables can provide extra details'
+            $RetryCount = 0
+            $RetryMax   = 3
+            $Response   = $null
 
-            switch -Wildcard ($ExceptionError) {
-                '*404*' { Write-Error "Invoke-RocketCyberRequest : [ $ResourceUri ] not found!" }
-                '*429*' { Write-Error 'Invoke-RocketCyberRequest : API rate limited' }
-                '*504*' { Write-Error "Invoke-RocketCyberRequest : Gateway Timeout" }
-                default { Write-Error $_ }
-            }
+            while ($null -eq $Response) {
 
-        }
-        finally {
+                try {
+                    $WebResponse    = Invoke-WebRequest @InvokeParams
+                    $Bytes          = $WebResponse.RawContentStream.ToArray()
+                    $ContentType    = "$($WebResponse.Headers['Content-Type'])"
 
-            $Auth = $Invoke_RocketCyberRequest_Parameters['headers']['Authorization']
-            $Invoke_RocketCyberRequest_Parameters['headers']['Authorization'] = $Auth.Substring( 0, [Math]::Min($Auth.Length, 10) ) + '*******'
+                    # Windows PowerShell decodes responses without a charset as ISO-8859-1
+                    $Content = [System.Text.Encoding]::UTF8.GetString($Bytes)
 
-        }
+                    if ($ContentType -match 'json' -or $Content.TrimStart() -match '^[\{\[]') {
+                        if ($Content.Trim()) { $Response = $Content | ConvertFrom-Json }
 
+                        # An array with zero or one item is not returned as an array when it is converted from JSON
+                        if ($Content.TrimStart().StartsWith('[')) { $Response = @($Response | Where-Object { $null -ne $_ }) }
+                    }
+                    else { $Response = $Content }
 
-        if($AllResults) {
-
-            #Making output consistent
-            if( [string]::IsNullOrEmpty($AllResponseData.data) -and ($AllResponseData | Measure-Object).Count -eq 0 ) {
-                $ApiResponse = $null
-            }
-            else{
-                $count = ($AllResponseData | Measure-Object).Count
-
-                $ApiResponse = [PSCustomObject]@{
-                    totalCount  = $count
-                    currentPage = $null
-                    totalPages  = $null
-                    dataCount   = $count
-                    data        = $AllResponseData
+                    if ($null -eq $Response -or ($Response -is [string] -and -not $Response.Trim())) { $Response = [PSCustomObject]@{} }
                 }
+                catch {
+
+                    $ErrorRecord    = $_
+                    $StatusCode     = $null
+                    $RetryAfter     = $null
+
+                    if ($ErrorRecord.Exception.Response) {
+                        $StatusCode = [int]$ErrorRecord.Exception.Response.StatusCode
+                        try {
+                            $ResponseHeaders = $ErrorRecord.Exception.Response.Headers
+                            if ($ResponseHeaders.GetType().Name -eq 'HttpResponseHeaders') {
+                                if ($ResponseHeaders.RetryAfter.Delta) { $RetryAfter = [int]$ResponseHeaders.RetryAfter.Delta.TotalSeconds }
+                            }
+                            elseif ($ResponseHeaders['Retry-After']) { $RetryAfter = [int]$ResponseHeaders['Retry-After'] }
+                        }
+                        catch { Write-Verbose "[ $FunctionName ] - Unable to read the Retry-After header" }
+                    }
+
+                    # Prefer the error detail returned by the API
+                    $Detail = $ErrorRecord.Exception.Message
+                    if ($ErrorRecord.ErrorDetails.Message) {
+                        try {
+                            $ApiError = $ErrorRecord.ErrorDetails.Message | ConvertFrom-Json -ErrorAction Stop
+                            if ($ApiError.message)          { $Detail = "$($ApiError.message)" }
+                            elseif ($ApiError.error.message){ $Detail = "$($ApiError.error.message)" }
+                            elseif ($ApiError.error)        { $Detail = "$($ApiError.error)" }
+                            else                            { $Detail = $ErrorRecord.ErrorDetails.Message }
+                        }
+                        catch { $Detail = $ErrorRecord.ErrorDetails.Message }
+                    }
+
+                    $Retryable = ( $null -eq $StatusCode ) -or ( $StatusCode -in 429, 502, 503, 504 )
+
+                    if (-not $Retryable) {
+                        Write-Warning 'The [ Invoke_RocketCyberRequest_Parameters & CmdletName_Parameters ] variables can provide extra details'
+                        switch ($StatusCode) {
+                            401     { throw "Invoke-RocketCyberRequest : [ 401 ] Unauthorized, verify the API key - [ $ResourceURI ]" }
+                            403     { throw "Invoke-RocketCyberRequest : [ 403 ] Forbidden, the API key is not allowed to access this resource - [ $ResourceURI ]" }
+                            404     { throw "Invoke-RocketCyberRequest : [ 404 ] URI not found - [ $ResourceURI ]" }
+                            default { throw "Invoke-RocketCyberRequest : [ $StatusCode ] $Detail - [ $ResourceURI ]" }
+                        }
+                    }
+
+                    $RetryCount++
+                    if ($RetryCount -ge $RetryMax) {
+                        throw "Invoke-RocketCyberRequest : Maximum retry attempts reached [ $RetryCount/$RetryMax ] - [ $StatusCode ] $Detail - [ $ResourceURI ]"
+                    }
+
+                    $WaitTime = [Math]::Min( [Math]::Pow(2, $RetryCount) + (Get-Random -Minimum 0 -Maximum 5), 60 )
+                    if ($RetryAfter) { $WaitTime = [Math]::Min($RetryAfter, 120) }
+
+                    Write-Warning "Invoke-RocketCyberRequest : [ $StatusCode ] Retrying request [ $ResourceURI ] in [ $WaitTime ] seconds - Attempt [ $RetryCount/$RetryMax ]"
+                    Start-Sleep -Seconds $WaitTime
+
+                }
+
             }
 
-            return $ApiResponse
+            $LastResponse   = $Response
+            $MorePages      = $false
 
+            $IsPagedResponse = $Response -is [System.Management.Automation.PSCustomObject] -and $Response.PSObject.Properties['totalPages'] -and $Response.PSObject.Properties['data']
+
+            if ($AllResults -and $IsPagedResponse) {
+
+                $WasPaged   = $true
+                $TotalPages = [int]$Response.totalPages
+                Write-Verbose "[ $FunctionName ] - Processing page [ $Page ] of [ $TotalPages ]"
+
+                foreach ($Item in @($Response.data)) { if ($null -ne $Item) { $AllResponseData.Add($Item) } }
+
+                if ($Page -lt $TotalPages) {
+                    $Page++
+                    $MorePages = $true
+                }
+
+            }
+
+        } while ($MorePages)
+
+        if ($WasPaged) {
+            # The same response layout as a single page, with the data of every page
+            return [PSCustomObject]@{
+                totalCount  = $AllResponseData.Count
+                currentPage = $null
+                totalPages  = $null
+                dataCount   = $AllResponseData.Count
+                data        = $AllResponseData.ToArray()
+            }
         }
-        else{ return $ApiResponse }
+
+        return $LastResponse
 
     }
 

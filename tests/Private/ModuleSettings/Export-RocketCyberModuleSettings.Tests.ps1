@@ -1,163 +1,122 @@
 <#
-    .SYNOPSIS
-        Pester tests for the Celerium.RocketCyber ModuleSettings functions
+.NOTES
+    Copyright 1990-2027 Celerium
 
-    .DESCRIPTION
-        Pester tests for the Celerium.RocketCyber ModuleSettings functions
+    NAME: Export-RocketCyberModuleSettings.Tests.ps1
+    Type: PowerShell
 
-    .PARAMETER ModuleName
-        The name of the local module to import
+        AUTHOR:  David Schulte
+        EMAIL:   celerium@Celerium.org
 
-    .PARAMETER Version
-        The version of the local module to import
+.SYNOPSIS
+    Pester tests for the Export-RocketCyberModuleSettings function
 
-    .PARAMETER buildTarget
-        Which version of the module to run tests against
+.DESCRIPTION
+    Pester tests for the Export-RocketCyberModuleSettings function
 
-        Allowed values:
-            'Built', 'NotBuilt'
+    Invoke-WebRequest & Invoke-RestMethod are mocked to throw, so no real API calls are ever made
 
-    .EXAMPLE
-        Invoke-Pester -Path .\Tests\Private\ModuleSettings\Export-RocketCyberModuleSettings.Tests.ps1
+.PARAMETER ModuleName
+    The name of the local module to import
 
-        Runs a pester test and outputs simple results
+    Default value: Celerium.RocketCyber
 
-    .EXAMPLE
-        Invoke-Pester -Path .\Tests\Private\ModuleSettings\Export-RocketCyberModuleSettings.Tests.ps1 -Output Detailed
+.PARAMETER Version
+    The version of the local module to import
 
-        Runs a pester test and outputs detailed results
+.PARAMETER BuildTarget
+    Which version of the module to run tests against
 
-    .INPUTS
-        N\A
+    Allowed values:
+        'built', 'notBuilt'
 
-    .OUTPUTS
-        N\A
+.EXAMPLE
+    .\build\Invoke-PesterTests.ps1 -Version 2.0.0
 
-    .NOTES
-        N\A
-
-    .LINK
-        https://celerium.org
+.LINK
+    https://celerium.org
 
 #>
 
-<############################################################################################
-                                        Code
-############################################################################################>
 #Requires -Version 5.1
-#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.5.0' }
+#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='6.0.0' }
 
-#Region     [ Parameters ]
-
-#Available in Discovery & Run
 [CmdletBinding()]
 param (
-    [Parameter(Mandatory = $false) ]
+    [Parameter(Mandatory = $false)]
     [ValidateNotNullOrEmpty()]
-    [String]$ModuleName = 'Celerium.RocketCyber',
+    [string]$ModuleName = 'Celerium.RocketCyber',
 
     [Parameter(Mandatory=$true)]
     [ValidateNotNullOrEmpty()]
-    [String]$Version,
+    [string]$Version,
 
     [Parameter(Mandatory=$true)]
-    [ValidateSet('Built','NotBuilt')]
+    [ValidateSet('built','notBuilt')]
     [string]$BuildTarget
 )
 
-#EndRegion  [ Parameters ]
+BeforeDiscovery {
+    $PesterTestName = (Get-Item -Path $PSCommandPath).Name
+    $CommandName    = $PesterTestName -replace '.Tests.ps1',''
+}
 
-#Region     [ Prerequisites ]
+BeforeAll {
 
-#Available inside It but NOT Describe or Context
-    BeforeAll {
+    $TestsPath = $PSScriptRoot
+    while ($TestsPath -and -not (Test-Path -Path (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1'))) { $TestsPath = Split-Path -Path $TestsPath -Parent }
+    . (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1')
 
-        if ($IsWindows -or $PSEdition -eq 'Desktop') {
-            $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('\tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
-        else{
-            $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('/tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
+    Import-TestModule -ModuleName $ModuleName -Version $Version -BuildTarget $BuildTarget
+    Add-FakeHttpException
 
-        switch ($BuildTarget) {
-            'Built'     { $ModulePath = Join-Path -Path $RootPath -ChildPath "\build\$ModuleName\$Version" }
-            'NotBuilt'  { $ModulePath = Join-Path -Path $RootPath -ChildPath "$ModuleName" }
-        }
+    # Safety net so that a test without its own mock can never make a real request
+    Mock Invoke-WebRequest -ModuleName $ModuleName { throw 'Unexpected un-mocked request' }
+    Mock Invoke-RestMethod -ModuleName $ModuleName { throw 'Unexpected un-mocked request' }
+    Mock Start-Sleep -ModuleName $ModuleName {}
 
-        if (Get-Module -Name $ModuleName) {
-            Remove-Module -Name $ModuleName -Force
-        }
+}
 
-        $ModulePsd1 = Join-Path -Path $ModulePath -ChildPath "$ModuleName.psd1"
-        if ($IsWindows -or $PSEdition -eq 'Desktop') {
-            $ExportPath = $(Join-Path -Path $home -ChildPath "Celerium.RocketCyber_Test")
-        }
-        else{
-            $ExportPath = $(Join-Path -Path $home -ChildPath ".Celerium.RocketCyber_Test")
-        }
+AfterAll {
+    Remove-TestModule -ModuleName $ModuleName
+}
 
-        Import-Module -Name $ModulePsd1 -ErrorAction Stop -ErrorVariable moduleError *> $null
-
-        if ($ModuleError) {
-            $ModuleError
-            exit 1
-        }
-
+Describe "Testing [ $CommandName ] function with [ $PesterTestName ]" -Tag @('moduleSettings') {
+    BeforeEach {
+        $ExportPath = Join-Path -Path $TestDrive -ChildPath "Celerium.RocketCyber.Tests.$([guid]::NewGuid().ToString('N'))"
+        Add-RocketCyberBaseURI
+        Add-RocketCyberAPIKey -ApiKey '12345'
     }
-
-    AfterAll{
-
-        Remove-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath
-
-        if (Get-Module -Name $ModuleName) {
-            Remove-Module -Name $ModuleName -Force
-        }
-
-    }
-
-#Available in Describe and Context but NOT It
-#Can be used in [ It ] with [ -TestCases @{ VariableName = $VariableName } ]
-    BeforeDiscovery{
-
-        $PesterTestName = (Get-Item -Path $PSCommandPath).Name
-        $CommandName = $PesterTestName -replace '.Tests.ps1',''
-
-    }
-
-#EndRegion  [ Prerequisites ]
-
-Describe "Testing [ $CommandName ] function with [ $PesterTestName ]" -Tag @('ModuleSettings') {
 
     Context "[ $CommandName ] testing function" {
 
         It "Should export successfully" {
-            Add-RocketCyberBaseUri
-            Add-RocketCyberApiKey -ApiKey '12345'
-
-            Export-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath -ErrorVariable ModuleSettingsError -WarningAction SilentlyContinue
-
-            $ModuleSettingsError | Should -BeNullOrEmpty
+            Export-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath -WarningAction SilentlyContinue
+            Join-Path -Path $ExportPath -ChildPath 'config.psd1' | Should -Exist
         }
 
-        It "Configuration directory should be hidden" {
-            Add-RocketCyberBaseUri
-            Add-RocketCyberApiKey -ApiKey '12345'
-
-            Export-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath -ErrorVariable ModuleSettingsError -WarningAction SilentlyContinue
-
-            (Get-Item -Path $ExportPath -Force).Attributes | Should -BeLike "*Hidden*"
+        It "Configuration directory should be hidden" -Skip:(-not ($PSEdition -eq 'Desktop' -or $IsWindows)) {
+            Export-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath -WarningAction SilentlyContinue
+            (Get-Item -Path $ExportPath -Force).Attributes -band [System.IO.FileAttributes]::Hidden | Should -Be ([System.IO.FileAttributes]::Hidden)
         }
 
-        It "Configuration file should contain required values" {
-            Add-RocketCyberBaseUri
-            Add-RocketCyberApiKey -ApiKey '12345'
+        It "Configuration file should contain the base URI & an encrypted API key" {
+            Export-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath -RocketCyberConfigFile 'MyConfig.psd1' -WarningAction SilentlyContinue
+            $Config = Import-PowerShellDataFile -Path (Join-Path -Path $ExportPath -ChildPath 'MyConfig.psd1')
+            $Config.RocketCyberModuleBaseUri | Should -Be 'https://api-us.rocketcyber.com'
+            $Config.RocketCyberModuleApiKey | Should -Not -BeNullOrEmpty
+            $Config.RocketCyberModuleApiKey | Should -Not -Be '12345'
+        }
 
-            Export-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath -ErrorVariable ModuleSettingsError -WarningAction SilentlyContinue
+        It "Throws (and does not exit the session) when the API key is not set" {
+            Remove-RocketCyberAPIKey
+            { Export-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath -WarningAction SilentlyContinue } | Should -Throw '*RocketCyberModuleApiKey*'
+            $ExportPath | Should -Not -Exist
+        }
 
-            $ConfigFile = Import-LocalizedData -BaseDirectory $ExportPath -FileName "config.psd1"
-                $ConfigFile.Count                       | Should -BeGreaterOrEqual 2
-                $ConfigFile.RocketCyberModuleBaseUri    | Should -Not -BeNullOrEmpty
-                $ConfigFile.RocketCyberModuleApiKey     | Should -Not -BeNullOrEmpty
+        It "Keeps the 1.x parameter names as aliases" {
+            Export-RocketCyberModuleSettings -RocketCyberConfPath $ExportPath -RocketCyberConfFile 'old.psd1' -WarningAction SilentlyContinue
+            Join-Path -Path $ExportPath -ChildPath 'old.psd1' | Should -Exist
         }
 
     }

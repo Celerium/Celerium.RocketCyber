@@ -9,17 +9,19 @@ function Get-RocketCyberDefender {
 
         This includes various health & risk values
 
+        The Get-RocketCyberDefender cmdlet invokes the GET method of the /v3/defender endpoint
+
     .PARAMETER AccountId
         The account ID to pull data for
 
         If not provided, data will be pulled for all accounts
-        accessible by the key
+        accessible by the API key
 
     .EXAMPLE
         Get-RocketCyberDefender
 
-        Gets defender information all accounts accessible
-        by the key
+        Gets defender information from all accounts accessible
+        by the API key
 
     .EXAMPLE
         Get-RocketCyberDefender -AccountId 12345
@@ -27,50 +29,43 @@ function Get-RocketCyberDefender {
         Gets defender information from account 12345
 
     .NOTES
-        N\A
+        Endpoint : GET /v3/defender
 
     .LINK
         https://celerium.github.io/Celerium.RocketCyber/site/Defender/Get-RocketCyberDefender.html
-
 #>
 
     [CmdletBinding(DefaultParameterSetName = 'Index')]
-    [alias("Get-RCDefender")]
+    [Alias('Get-RCDefender')]
     Param (
-        [Parameter(Mandatory = $false)]
+        [Parameter(Mandatory = $false, ValueFromPipeline = $true)]
         [ValidateRange(1, [int64]::MaxValue)]
-        [Int64]$AccountId
+        [int64]$AccountId
     )
 
     begin {
 
-        $FunctionName       = $MyInvocation.InvocationName
-        $ParameterName      = $functionName + '_Parameters'      -replace '-','_'
-        $QueryParameterName = $functionName + '_ParametersQuery' -replace '-','_'
+        $FunctionName   = $MyInvocation.InvocationName
+        $ParameterName  = $FunctionName + '_Parameters' -replace '-','_'
 
     }
 
     process {
 
-        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] ParameterSet"
+        Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] parameterSet"
 
-        $ResourceUri = '/defender'
+        $InvokeParams = @{
+            Method      = 'GET'
+            ResourceURI = '/v3/defender'
+            UriFilter   = Get-RocketCyberUriParameter -BoundParameter $PSBoundParameters
+        }
 
-        $UriParameters = @{}
+        Set-Variable -Name $ParameterName -Value $InvokeParams -Scope Global -Force -Confirm:$false -WhatIf:$false
 
-        #Region     [ Parameter Translation ]
-
-        if ($AccountId) { $UriParameters['accountId']   = $AccountId }
-
-        #EndRegion  [ Parameter Translation ]
-
-        Set-Variable -Name $ParameterName -Value $PSBoundParameters -Scope Global -Force -Confirm:$false
-        Set-Variable -Name $QueryParameterName -Value $UriParameters -Scope Global -Force -Confirm:$false
-
-        return Invoke-RocketCyberRequest -Method GET -ResourceUri $ResourceUri -UriFilter $UriParameters
+        return Invoke-RocketCyberRequest @InvokeParams
 
     }
 
-    end{}
+    end {}
 
 }

@@ -1,161 +1,160 @@
 <#
-    .SYNOPSIS
-        Pester tests for the Celerium.RocketCyber ModuleSettings functions
+.NOTES
+    Copyright 1990-2027 Celerium
 
-    .DESCRIPTION
-        Pester tests for the Celerium.RocketCyber ModuleSettings functions
+    NAME: Import-RocketCyberModuleSettings.Tests.ps1
+    Type: PowerShell
 
-    .PARAMETER ModuleName
-        The name of the local module to import
+        AUTHOR:  David Schulte
+        EMAIL:   celerium@Celerium.org
 
-    .PARAMETER Version
-        The version of the local module to import
+.SYNOPSIS
+    Pester tests for the Import-RocketCyberModuleSettings function
 
-    .PARAMETER buildTarget
-        Which version of the module to run tests against
+.DESCRIPTION
+    Pester tests for the Import-RocketCyberModuleSettings function
 
-        Allowed values:
-            'Built', 'NotBuilt'
+    Invoke-WebRequest & Invoke-RestMethod are mocked to throw, so no real API calls are ever made
 
-    .EXAMPLE
-        Invoke-Pester -Path .\Tests\Private\ModuleSettings\Get-RocketCyberModuleSettings.Tests.ps1
+.PARAMETER ModuleName
+    The name of the local module to import
 
-        Runs a pester test and outputs simple results
+    Default value: Celerium.RocketCyber
 
-    .EXAMPLE
-        Invoke-Pester -Path .\Tests\Private\ModuleSettings\Get-RocketCyberModuleSettings.Tests.ps1 -Output Detailed
+.PARAMETER Version
+    The version of the local module to import
 
-        Runs a pester test and outputs detailed results
+.PARAMETER BuildTarget
+    Which version of the module to run tests against
 
-    .INPUTS
-        N\A
+    Allowed values:
+        'built', 'notBuilt'
 
-    .OUTPUTS
-        N\A
+.EXAMPLE
+    .\build\Invoke-PesterTests.ps1 -Version 2.0.0
 
-    .NOTES
-        N\A
-
-    .LINK
-        https://celerium.org
+.LINK
+    https://celerium.org
 
 #>
 
-<############################################################################################
-                                        Code
-############################################################################################>
 #Requires -Version 5.1
-#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.5.0' }
+#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='6.0.0' }
 
-#Region     [ Parameters ]
-
-#Available in Discovery & Run
 [CmdletBinding()]
 param (
-    [Parameter(Mandatory = $false) ]
+    [Parameter(Mandatory = $false)]
     [ValidateNotNullOrEmpty()]
-    [String]$ModuleName = 'Celerium.RocketCyber',
+    [string]$ModuleName = 'Celerium.RocketCyber',
 
     [Parameter(Mandatory=$true)]
     [ValidateNotNullOrEmpty()]
-    [String]$Version,
+    [string]$Version,
 
     [Parameter(Mandatory=$true)]
-    [ValidateSet('Built','NotBuilt')]
+    [ValidateSet('built','notBuilt')]
     [string]$BuildTarget
 )
 
-#EndRegion  [ Parameters ]
+BeforeDiscovery {
+    $PesterTestName = (Get-Item -Path $PSCommandPath).Name
+    $CommandName    = $PesterTestName -replace '.Tests.ps1',''
+}
 
-#Region     [ Prerequisites ]
+BeforeAll {
 
-#Available inside It but NOT Describe or Context
-    BeforeAll {
+    $TestsPath = $PSScriptRoot
+    while ($TestsPath -and -not (Test-Path -Path (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1'))) { $TestsPath = Split-Path -Path $TestsPath -Parent }
+    . (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1')
 
-        if ($IsWindows -or $PSEdition -eq 'Desktop') {
-            $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('\tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
-        else{
-            $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('/tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
+    Import-TestModule -ModuleName $ModuleName -Version $Version -BuildTarget $BuildTarget
+    Add-FakeHttpException
 
-        switch ($BuildTarget) {
-            'Built'     { $ModulePath = Join-Path -Path $RootPath -ChildPath "\build\$ModuleName\$Version" }
-            'NotBuilt'  { $ModulePath = Join-Path -Path $RootPath -ChildPath "$ModuleName" }
-        }
+    # Safety net so that a test without its own mock can never make a real request
+    Mock Invoke-WebRequest -ModuleName $ModuleName { throw 'Unexpected un-mocked request' }
+    Mock Invoke-RestMethod -ModuleName $ModuleName { throw 'Unexpected un-mocked request' }
+    Mock Start-Sleep -ModuleName $ModuleName {}
 
-        if (Get-Module -Name $ModuleName) {
-            Remove-Module -Name $ModuleName -Force
-        }
+}
 
-        $ModulePsd1 = Join-Path -Path $ModulePath -ChildPath "$ModuleName.psd1"
-        $invalidPath = $(Join-Path -Path $home -ChildPath "invalidApiPath")
-        if ($IsWindows -or $PSEdition -eq 'Desktop') {
-            $ExportPath = $(Join-Path -Path $home -ChildPath "Celerium.RocketCyber_Test")
-        }
-        else{
-            $ExportPath = $(Join-Path -Path $home -ChildPath ".Celerium.RocketCyber_Test")
-        }
+AfterAll {
+    Remove-TestModule -ModuleName $ModuleName
+}
 
-        Import-Module -Name $ModulePsd1 -ErrorAction Stop -ErrorVariable moduleError *> $null
-
-        if ($ModuleError) {
-            $ModuleError
-            exit 1
-        }
-
+Describe "Testing [ $CommandName ] function with [ $PesterTestName ]" -Tag @('moduleSettings') {
+    BeforeEach {
+        $ExportPath = Join-Path -Path $TestDrive -ChildPath "Celerium.RocketCyber.Tests.$([guid]::NewGuid().ToString('N'))"
     }
-
-    AfterAll{
-
-        Remove-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath
-
-        if (Get-Module -Name $ModuleName) {
-            Remove-Module -Name $ModuleName -Force
-        }
-
-    }
-
-#Available in Describe and Context but NOT It
-#Can be used in [ It ] with [ -TestCases @{ VariableName = $VariableName } ]
-    BeforeDiscovery{
-
-        $PesterTestName = (Get-Item -Path $PSCommandPath).Name
-        $CommandName = $PesterTestName -replace '.Tests.ps1',''
-
-    }
-
-#EndRegion  [ Prerequisites ]
-
-Describe "Testing [ $CommandName ] function with [ $PesterTestName ]" -Tag @('ModuleSettings') {
 
     Context "[ $CommandName ] testing function" {
 
-        It "No configuration should populate baseline variables" {
-            Import-RocketCyberModuleSettings -RocketCyberConfigPath $invalidPath -RocketCyberConfigFile 'invalid.psd1'
+        It "No configuration should populate the baseline variables" {
+            Remove-RocketCyberBaseURI -WarningAction SilentlyContinue
+            Import-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath -RocketCyberConfigFile 'invalid.psd1'
 
-            (Get-Variable -Name RocketCyberModuleBaseUri).Value | Should -Be $(Get-RocketCyberBaseUri)
+            Get-RocketCyberBaseURI | Should -Be 'https://api-us.rocketcyber.com'
+            $RocketCyberModuleUserAgent | Should -Match '^Celerium.RocketCyber/'
         }
 
-        It "Saved configuration session should contain required variables" {
-            Add-RocketCyberBaseUri
-            Add-RocketCyberApiKey -ApiKey '12345'
-
+        It "Saved configuration session should contain the required variables" {
+            Add-RocketCyberBaseURI -DataCenter EU
+            Add-RocketCyberAPIKey -ApiKey '12345'
             Export-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath -WarningAction SilentlyContinue
+
+            Remove-RocketCyberAPIKey
+            Remove-RocketCyberBaseURI
             Import-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath
 
-            (Get-Variable -Name RocketCyberModuleBaseUri).Value         | Should -Not -BeNullOrEmpty
-            (Get-Variable -Name RocketCyberModuleApiKey).Value    | Should -Not -BeNullOrEmpty
+            Get-RocketCyberBaseURI | Should -Be 'https://api-eu.rocketcyber.com'
+            Get-RocketCyberAPIKey -AsPlainText | Should -Be '12345'
+        }
+
+        It "Normalizes a saved 1.x base URI that includes the /v3 API path" {
+            New-Item -Path $ExportPath -ItemType Directory > $null
+            Set-Content -Path (Join-Path -Path $ExportPath -ChildPath 'config.psd1') -Value "@{ RocketCyberModuleBaseUri = 'https://api-eu.rocketcyber.com/v3' }"
+
+            Import-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath
+            Get-RocketCyberBaseURI | Should -Be 'https://api-eu.rocketcyber.com'
         }
 
         It "Saved configuration session should NOT contain temp variables" {
-            Add-RocketCyberBaseUri
-            Add-RocketCyberApiKey -ApiKey '12345'
-
+            Add-RocketCyberBaseURI
+            Add-RocketCyberAPIKey -ApiKey '12345'
             Export-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath -WarningAction SilentlyContinue
             Import-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath
 
-            (Get-Variable -Name TempConfig -ErrorAction SilentlyContinue).Value | Should -BeNullOrEmpty
+            Get-Variable -Name TempConfig -Scope Global -ErrorAction SilentlyContinue | Should -BeNullOrEmpty
+        }
+
+        It "Environment variables take precedence over the configuration file" {
+            Add-RocketCyberBaseURI
+            Add-RocketCyberAPIKey -ApiKey '12345'
+            Export-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath -WarningAction SilentlyContinue
+
+            try {
+                $env:ROCKETCYBER_BASE_URI = 'https://api-eu.rocketcyber.com'
+                $env:ROCKETCYBER_API_KEY  = 'from-environment'
+                Import-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath
+            }
+            finally {
+                Remove-Item -Path Env:\ROCKETCYBER_BASE_URI, Env:\ROCKETCYBER_API_KEY -ErrorAction SilentlyContinue
+            }
+
+            Get-RocketCyberBaseURI | Should -Be 'https://api-eu.rocketcyber.com'
+            Get-RocketCyberAPIKey -AsPlainText | Should -Be 'from-environment'
+        }
+
+        It "An invalid base URI environment variable only writes a warning" {
+            try {
+                $env:ROCKETCYBER_BASE_URI = 'http://not-https.example.org'
+                Import-RocketCyberModuleSettings -RocketCyberConfigPath $ExportPath -WarningAction SilentlyContinue -WarningVariable ImportWarning
+            }
+            finally {
+                Remove-Item -Path Env:\ROCKETCYBER_BASE_URI -ErrorAction SilentlyContinue
+            }
+
+            [bool]$ImportWarning | Should -BeTrue
+            Get-RocketCyberBaseURI | Should -Be 'https://api-us.rocketcyber.com'
         }
 
     }

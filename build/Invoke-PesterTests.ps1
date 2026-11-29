@@ -1,6 +1,6 @@
 <#
 .NOTES
-    Copyright 1990-2024 Celerium
+    Copyright 1990-2027 Celerium
 
     NAME: Invoke-PesterTests.ps1
     Type: PowerShell
@@ -8,7 +8,7 @@
         AUTHOR:  David Schulte
         DATE:    2023-04-1
         EMAIL:   celerium@Celerium.org
-        Updated: 2023-09-16
+        Updated: 2026-11-21
 
     TODO:
     Add public function testing with secrets
@@ -33,11 +33,17 @@
 .PARAMETER ExcludeTag
     Tags associated to test to skip
 
-.PARAMETER buildTarget
+    Default value: Live, Online
+
+    The 'Live' tests make real GET requests against a RocketCyber console and require the
+    ROCKETCYBER_API_KEY (RocketCyber_BASE_URI & RocketCyber_API_KEY environment variables optional ROCKETCYBER_BASE_URI) environment variables
+    The 'Online' tests require the GitHub pages documentation to be published
+
+.PARAMETER BuildTarget
     Which version of the module to run tests against
 
     Allowed values:
-        'Built', 'NotBuilt'
+        'built', 'notBuilt'
 
 .PARAMETER Output
     How detailed should the pester output be
@@ -52,15 +58,15 @@
     .\Invoke-PesterTests -ModuleName Celerium.RocketCyber -Version 1.2.3
 
     Runs various pester tests against all functions in the module
-    and outputs the results to the console
+    and outputs the results to the console.
 
     An XML of the tests is also output to the build directory
 
 .INPUTS
-    N\A
+    N/A
 
 .OUTPUTS
-    N\A
+    N/A
 
 .LINK
     https://celerium.org
@@ -71,13 +77,12 @@
                                         Code
 ############################################################################################>
 #Requires -Version 5.1
-#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.5.0' }
 
 #Region     [ Parameters ]
 
 [CmdletBinding()]
 param (
-    [Parameter(Mandatory = $false) ]
+    [Parameter(Mandatory = $false)]
     [ValidateNotNullOrEmpty()]
     [string]$ModuleName = 'Celerium.RocketCyber',
 
@@ -89,15 +94,15 @@ param (
     [string[]]$IncludeTag = @(),
 
     [Parameter(Mandatory=$false)]
-    [string[]]$ExcludeTag = 'PLACEHOLDER',
+    [string[]]$ExcludeTag = @('Live', 'Online'),
 
     [Parameter(Mandatory=$false)]
-    [ValidateSet('Built','NotBuilt')]
-    [string]$BuildTarget = 'NotBuilt',
+    [ValidateSet('built','notBuilt')]
+    [string]$BuildTarget = 'notBuilt',
 
     [Parameter(Mandatory=$false)]
     [ValidateSet('Detailed', 'Diagnostic', 'Minimal', 'None', 'Normal')]
-    [string]$output = 'Normal'
+    [string]$Output = 'Normal'
 )
 
 #EndRegion  [ Parameters ]
@@ -106,21 +111,12 @@ param (
 
 try {
 
-    if ($IsWindows -or $PSEdition -eq 'Desktop') {
-        $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('\build', [System.StringComparison]::OrdinalIgnoreCase)) )"
-    }
-    else{
-        $RootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('/build', [System.StringComparison]::OrdinalIgnoreCase)) )"
-    }
+    # Not a #Requires statement because that prevents the exit code from reaching the caller when run with -File
+    Import-Module -Name Pester -MinimumVersion 6.2.0 -ErrorAction Stop
 
-    switch ($BuildTarget) {
-        'Built'     { $ModulePath = Join-Path -Path $RootPath -ChildPath "\build\$ModuleName\$Version" }
-        'NotBuilt'  { $ModulePath = Join-Path -Path $RootPath -ChildPath "$ModuleName" }
-    }
+    $RootPath = Split-Path -Path $PSScriptRoot -Parent
 
-    $testPath = Join-Path -Path $RootPath -ChildPath "tests"
-
-    #$withoutAuth = $( [bool]$ApiKey_Public -eq $false -or [bool]$ApiKey_Secret -eq $false )
+    $TestPath = Join-Path -Path $RootPath -ChildPath "tests"
 
 }
 catch {
@@ -132,17 +128,17 @@ catch {
 
 #Region     [ Pester Configuration ]
 
-$pesterContainer_params = @{
+$PesterContainerParams = @{
     'ModuleName'        = $ModuleName;
-    'version'           = $Version;
-    'buildTarget'       = $BuildTarget
+    'Version'           = $Version;
+    'BuildTarget'       = $BuildTarget
 }
-    $pester_Container = New-PesterContainer -Path $testPath -Data $pesterContainer_params
+    $PesterContainer = New-PesterContainer -Path $TestPath -Data $PesterContainerParams
 
-$pester_Options = @{
+$PesterOptions = @{
 
     Run = @{
-        Container = $pester_Container
+        Container = $PesterContainer
         PassThru = $true
     }
 
@@ -154,7 +150,7 @@ $pester_Options = @{
     TestResult = @{
         Enabled = $true
         OutputFormat = 'NUnitXml'
-        OutputPath = Join-Path -Path . -ChildPath "build\$($ModuleName)_$($BuildTarget)_Results.xml"
+        OutputPath = Join-Path -Path (Join-Path -Path $RootPath -ChildPath 'build') -ChildPath "$($ModuleName)_$($BuildTarget)_Results.xml"
         OutputEncoding = 'UTF8'
     }
 
@@ -163,19 +159,24 @@ $pester_Options = @{
     }
 
     Output = @{
-        Verbosity = $output
+        Verbosity = $Output
     }
 
 }
 
-    $pester_Configuration = New-PesterConfiguration -Hashtable $pester_Options
+    $PesterConfiguration = New-PesterConfiguration -Hashtable $PesterOptions
 
 #EndRegion  [ Pester Configuration ]
 
 #Region     [ Pester Invoke ]
 
-$pester_Results = Invoke-Pester -Configuration $pester_Configuration
-    Set-Variable -Name Invoke_PesterResults -Value $pester_Results -Scope Global -Force
+$PesterResults = Invoke-Pester -Configuration $PesterConfiguration
+    Set-Variable -Name Invoke_PesterResults -Value $PesterResults -Scope Global -Force
+
+# Fail the calling process (CI) when any test or container fails
+if ($PesterResults.FailedCount -gt 0 -or $PesterResults.FailedContainersCount -gt 0 -or $PesterResults.FailedBlocksCount -gt 0) {
+    exit 1
+}
 
 #EndRegion  [ Pester Invoke ]
 

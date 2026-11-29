@@ -95,13 +95,30 @@ param (
 
         $ModulePath = Get-TestModulePath -ModuleName $ModuleName -Version $Version -BuildTarget $BuildTarget
 
+        # Analyze one file at a time with a retry. A single recursive run intermittently throws
+        # "Collection was modified; enumeration operation may not execute" in PSScriptAnalyzer on Windows PowerShell 5.1
         $AnalyzerParams = @{
-            Path        = $ModulePath
-            Recurse     = $true
             ExcludeRule = 'PSUseSingularNouns', 'PSAvoidUsingConvertToSecureStringWithPlainText', 'PSAvoidUsingPlainTextForPassword', 'PSAvoidUsingUsernameAndPasswordParams'
             Severity    = 'Warning', 'Error'
         }
-        $AnalyzerResults = @(Invoke-ScriptAnalyzer @AnalyzerParams)
+
+        $AnalyzerResults = foreach ($File in (Get-ChildItem -Path $ModulePath -Include *.ps1, *.psm1, *.psd1 -Recurse)) {
+
+            $Attempt = 0
+            while ($true) {
+                $Attempt++
+                try {
+                    Invoke-ScriptAnalyzer -Path $File.FullName @AnalyzerParams
+                    break
+                }
+                catch {
+                    if ($Attempt -ge 5) { throw }
+                    Start-Sleep -Milliseconds (250 * $Attempt)
+                }
+            }
+
+        }
+        $AnalyzerResults = @($AnalyzerResults)
 
     }
 

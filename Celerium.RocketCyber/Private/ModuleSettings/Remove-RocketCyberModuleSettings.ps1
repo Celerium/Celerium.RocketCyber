@@ -62,14 +62,20 @@ function Remove-RocketCyberModuleSettings {
 
         if (Test-Path -Path $RocketCyberConfigPath) {
 
-            Remove-Item -Path $RocketCyberConfigPath -Recurse -Force -WhatIf:$WhatIfPreference
+            if ($PSCmdlet.ShouldProcess($RocketCyberConfigPath, 'Remove the Celerium.RocketCyber configuration folder')) {
 
-            if ($AndVariables) {
-                Remove-RocketCyberAPIKey -WhatIf:$WhatIfPreference
-                Remove-RocketCyberBaseURI -WhatIf:$WhatIfPreference
-            }
+                try {
+                    Remove-Item -Path $RocketCyberConfigPath -Recurse -Force -ErrorAction Stop
+                }
+                catch {
+                    Write-Error "The Celerium.RocketCyber configuration folder could not be removed from [ $RocketCyberConfigPath ]: $($_.Exception.Message)"
+                    return
+                }
 
-            if ($WhatIfPreference -eq $false) {
+                if ($AndVariables) {
+                    Remove-RocketCyberAPIKey
+                    Remove-RocketCyberBaseURI
+                }
 
                 if (-not (Test-Path -Path $RocketCyberConfigPath)) {
                     Write-Output "The Celerium.RocketCyber configuration folder has been removed successfully from [ $RocketCyberConfigPath ]"

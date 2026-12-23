@@ -23,7 +23,7 @@ Gets RocketCyber agents from an account
 ```
 Get-RocketCyberAgent [-AccountId <long[]>] [-ID <string[]>] [-Hostname <string[]>] [-IP <string[]>]
  [-Created <string>] [-OS <string>] [-Version <string>] [-Connectivity <string[]>] [-Config]
- [-Page <int>] [-PageSize <int>] [-Sort <string[]>] [-AllResults]
+ [-Page <int>] [-PageSize <int>] [-Sort <string[]>] [-AllResults] [<CommonParameters>]
 ```
 
 ### IndexByCustomTime
@@ -32,7 +32,7 @@ Get-RocketCyberAgent [-AccountId <long[]>] [-ID <string[]>] [-Hostname <string[]
 Get-RocketCyberAgent [-AccountId <long[]>] [-ID <string[]>] [-Hostname <string[]>] [-IP <string[]>]
  [-StartDate <datetime>] [-EndDate <datetime>] [-OS <string>] [-Version <string>]
  [-Connectivity <string[]>] [-Config] [-Page <int>] [-PageSize <int>] [-Sort <string[]>]
- [-AllResults]
+ [-AllResults] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,7 +22,7 @@ Removes the stored RocketCyber configuration folder
 
 ```
 Remove-RocketCyberModuleSettings [[-RocketCyberConfigPath] <string>] [-AndVariables] [-WhatIf]
- [-Confirm]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,7 +22,7 @@ Exports the RocketCyber BaseURI & API key information to file
 
 ```
 Export-RocketCyberModuleSettings [[-RocketCyberConfigPath] <string>]
- [[-RocketCyberConfigFile] <string>]
+ [[-RocketCyberConfigFile] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

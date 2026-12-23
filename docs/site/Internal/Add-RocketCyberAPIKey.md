@@ -21,13 +21,13 @@ Sets the API key used to authenticate all API calls
 ### AsPlainText (Default)
 
 ```
-Add-RocketCyberAPIKey [[-ApiKey] <string>]
+Add-RocketCyberAPIKey [[-ApiKey] <string>] [<CommonParameters>]
 ```
 
 ### AsSecureString
 
 ```
-Add-RocketCyberAPIKey -ApiKeySecureString <securestring>
+Add-RocketCyberAPIKey -ApiKeySecureString <securestring> [<CommonParameters>]
 ```
 
 ## ALIASES

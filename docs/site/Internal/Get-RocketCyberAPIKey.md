@@ -21,7 +21,7 @@ Gets the RocketCyber API key
 ### Index (Default)
 
 ```
-Get-RocketCyberAPIKey [-AsPlainText]
+Get-RocketCyberAPIKey [-AsPlainText] [<CommonParameters>]
 ```
 
 ## ALIASES

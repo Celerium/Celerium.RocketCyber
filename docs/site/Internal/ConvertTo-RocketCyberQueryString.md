@@ -21,7 +21,7 @@ Converts uri filter parameters into a query string
 ### __AllParameterSets
 
 ```
-ConvertTo-RocketCyberQueryString [[-UriFilter] <hashtable>]
+ConvertTo-RocketCyberQueryString [[-UriFilter] <hashtable>] [<CommonParameters>]
 ```
 
 ## ALIASES

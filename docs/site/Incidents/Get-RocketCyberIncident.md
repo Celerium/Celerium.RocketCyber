@@ -25,6 +25,7 @@ Get-RocketCyberIncident [[-ID] <int[]>] [[-Title] <string[]>] [[-AccountId] <lon
  [[-Description] <string[]>] [[-Remediation] <string>] [[-ResolvedAt] <string>]
  [[-CreatedAt] <string>] [[-PublishedAt] <string>] [[-Status] <string[]>] [[-Page] <int>]
  [[-PageSize] <int>] [[-Sort] <string[]>] [[-Order] <string>] [-Config] [-AllResults]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

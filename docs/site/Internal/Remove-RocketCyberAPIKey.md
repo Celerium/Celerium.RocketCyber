@@ -21,7 +21,7 @@ Removes the RocketCyber API key from the global variable
 ### Destroy (Default)
 
 ```
-Remove-RocketCyberAPIKey [-WhatIf] [-Confirm]
+Remove-RocketCyberAPIKey [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

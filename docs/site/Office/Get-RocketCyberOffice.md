@@ -21,7 +21,7 @@ Gets office information from the RocketCyber API
 ### Index (Default)
 
 ```
-Get-RocketCyberOffice [[-AccountId] <long[]>]
+Get-RocketCyberOffice [[-AccountId] <long[]>] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -23,7 +23,7 @@ Gets RocketCyber firewalls from an account
 ```
 Get-RocketCyberFirewall [[-AccountId] <long[]>] [[-DeviceId] <string>] [[-IPAddress] <string>]
  [[-MACAddress] <string[]>] [[-Type] <string[]>] [[-Page] <int>] [[-PageSize] <int>]
- [[-Sort] <string[]>] [-Counters] [-Config] [-AllResults]
+ [[-Sort] <string[]>] [-Counters] [-Config] [-AllResults] [<CommonParameters>]
 ```
 
 ## ALIASES

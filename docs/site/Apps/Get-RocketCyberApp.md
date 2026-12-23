@@ -22,6 +22,7 @@ Gets an accounts apps from the RocketCyber API
 
 ```
 Get-RocketCyberApp [[-AccountId] <long>] [[-Status] <string>] [[-Sort] <string>] [[-Order] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

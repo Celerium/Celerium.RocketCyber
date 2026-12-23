@@ -22,7 +22,7 @@ Imports the RocketCyber BaseURI & API key information to the current session
 
 ```
 Import-RocketCyberModuleSettings [[-RocketCyberConfigPath] <string>]
- [[-RocketCyberConfigFile] <string>]
+ [[-RocketCyberConfigFile] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

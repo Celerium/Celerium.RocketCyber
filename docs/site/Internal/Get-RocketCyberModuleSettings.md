@@ -22,7 +22,7 @@ Gets the saved RocketCyber configuration settings
 
 ```
 Get-RocketCyberModuleSettings [[-RocketCyberConfigPath] <string>]
- [[-RocketCyberConfigFile] <string>] [-OpenConfigFile]
+ [[-RocketCyberConfigFile] <string>] [-OpenConfigFile] [<CommonParameters>]
 ```
 
 ## ALIASES

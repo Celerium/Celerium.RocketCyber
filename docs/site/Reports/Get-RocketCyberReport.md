@@ -25,7 +25,7 @@ Get-RocketCyberReport [-UserId] <long> [-FileType] <string> [-ItemType] <string>
  [[-AccountId] <long[]>] [[-AppId] <int>] [[-ID] <string[]>] [[-Title] <string>]
  [[-Description] <string>] [[-Remediation] <string>] [[-CreatedAt] <string>] [[-Dates] <string>]
  [[-RuleName] <string>] [[-IPAddress] <string>] [[-DeviceId] <string>] [[-EventId] <long>]
- [[-CreatorId] <long>] [[-SourceKey] <string>]
+ [[-CreatorId] <long>] [[-SourceKey] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

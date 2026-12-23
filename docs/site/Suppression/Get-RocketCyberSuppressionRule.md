@@ -24,12 +24,13 @@ Gets suppression rules from the RocketCyber API
 Get-RocketCyberSuppressionRule [-AccountId <long[]>] [-UserId <long>] [-RuleId <long[]>]
  [-RuleName <string[]>] [-Status <string>] [-StopDate <string>] [-UpdatedAt <string>]
  [-ModifiedBy <long[]>] [-Config] [-Page <int>] [-PageSize <int>] [-Sort <string[]>] [-AllResults]
+ [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-RocketCyberSuppressionRule -ID <long> -UserId <long> [-AccountId <long[]>]
+Get-RocketCyberSuppressionRule -ID <long> -UserId <long> [-AccountId <long[]>] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Test the RocketCyber API key
 ### Test (Default)
 
 ```
-Test-RocketCyberAPIKey [[-BaseUri] <string>]
+Test-RocketCyberAPIKey [[-BaseUri] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Gets defender information from the RocketCyber API
 ### Index (Default)
 
 ```
-Get-RocketCyberDefender [[-AccountId] <long>]
+Get-RocketCyberDefender [[-AccountId] <long>] [<CommonParameters>]
 ```
 
 ## ALIASES

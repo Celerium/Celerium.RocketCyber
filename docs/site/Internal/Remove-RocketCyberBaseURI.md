@@ -21,7 +21,7 @@ Removes the RocketCyber base URI global variable
 ### Destroy (Default)
 
 ```
-Remove-RocketCyberBaseURI [-WhatIf] [-Confirm]
+Remove-RocketCyberBaseURI [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

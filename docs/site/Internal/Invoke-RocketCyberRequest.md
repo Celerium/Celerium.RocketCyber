@@ -22,7 +22,7 @@ Makes an API request to the RocketCyber API
 
 ```
 Invoke-RocketCyberRequest [[-Method] <string>] [-ResourceURI] <string> [[-UriFilter] <hashtable>]
- [[-Headers] <hashtable>] [-AllResults]
+ [[-Headers] <hashtable>] [-AllResults] [<CommonParameters>]
 ```
 
 ## ALIASES

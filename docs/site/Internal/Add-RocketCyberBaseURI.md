@@ -21,13 +21,13 @@ Sets the base URI for the RocketCyber API connection
 ### CustomUri (Default)
 
 ```
-Add-RocketCyberBaseURI [[-BaseURI] <string>]
+Add-RocketCyberBaseURI [[-BaseURI] <string>] [<CommonParameters>]
 ```
 
 ### DataCenter
 
 ```
-Add-RocketCyberBaseURI -DataCenter <string>
+Add-RocketCyberBaseURI -DataCenter <string> [<CommonParameters>]
 ```
 
 ## ALIASES

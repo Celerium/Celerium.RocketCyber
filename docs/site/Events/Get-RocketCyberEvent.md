@@ -23,13 +23,13 @@ Gets app event information from the RocketCyber API
 ```
 Get-RocketCyberEvent -AppId <int> [-Verdict <string[]>] [-AccountId <long[]>] [-UserId <long>]
  [-DeviceId <string>] [-Details <string>] [-Dates <string>] [-Config] [-Page <int>]
- [-PageSize <int>] [-Sort <string[]>] [-AllResults]
+ [-PageSize <int>] [-Sort <string[]>] [-AllResults] [<CommonParameters>]
 ```
 
 ### IndexByEventSummary
 
 ```
-Get-RocketCyberEvent -EventSummary [-AccountId <long[]>]
+Get-RocketCyberEvent -EventSummary [-AccountId <long[]>] [<CommonParameters>]
 ```
 
 ## ALIASES

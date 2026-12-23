@@ -21,7 +21,7 @@ Shows the RocketCyber base URI
 ### Index (Default)
 
 ```
-Get-RocketCyberBaseURI
+Get-RocketCyberBaseURI [<CommonParameters>]
 ```
 
 ## ALIASES

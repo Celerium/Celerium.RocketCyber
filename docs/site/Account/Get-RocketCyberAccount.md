@@ -21,7 +21,7 @@ Gets account information from the RocketCyber API
 ### Index (Default)
 
 ```
-Get-RocketCyberAccount [[-AccountId] <long>] [-Details]
+Get-RocketCyberAccount [[-AccountId] <long>] [-Details] [<CommonParameters>]
 ```
 
 ## ALIASES
